@@ -145,16 +145,47 @@ const $ = s => document.querySelector(s);
   el.addEventListener("pointerleave", () => hold = false);
 })();
 
-/* footer art, loaded from footer-art.json next to this script */
+/* footer art: three ridgelines drawn in characters. They drift slightly with the cursor. */
 (() => {
   const f = document.querySelector("footer");
-  const s = [...document.scripts].find(x => /app\.js/.test(x.src));
-  if (!f || !s) return;
-  fetch(s.src.replace(/app\.js.*$/, "footer-art.json")).then(r => r.json()).then(d => {
-    const pre = document.createElement("pre");
-    pre.className = "ascii"; pre.setAttribute("aria-hidden", "true");
-    pre.style.setProperty("--cols", d.cols);
-    pre.innerHTML = d.html;
-    f.parentNode.insertBefore(pre, f);
-  }).catch(() => {});
+  if (!f) return;
+  const COLS = 150, ROWS = 24;
+  const pre = document.createElement("pre");
+  pre.className = "ascii"; pre.setAttribute("aria-hidden", "true");
+  pre.style.setProperty("--cols", COLS);
+  f.parentNode.insertBefore(pre, f);
+  const layers = [
+    { base: 9,  amp: [3.2, 1.6, .7], fr: [.035, .09, .21], ph: [1.1, 2.3, .4], ramp: ["-", ":", ".", ".", ",", " "], cls: "l1" },
+    { base: 13, amp: [3.0, 1.4, .6], fr: [.028, .075, .18], ph: [4.0, .7, 3.1], ramp: ["+", "=", "-", ":", ".", " "], cls: "l2" },
+    { base: 17, amp: [2.4, 1.2, .5], fr: [.022, .06, .16], ph: [2.2, 5.1, 1.7], ramp: ["#", "%", "*", "+", "=", "-", ":", "."], cls: "l3" }
+  ];
+  const top = (L, x, shift) => L.base + L.amp.reduce((s, a, k) => s + a * Math.sin(x * L.fr[k] + L.ph[k] + shift * (k + 1) * .6), 0);
+  const draw = shift => {
+    const tops = layers.map((L, i) => Array.from({ length: COLS }, (_, x) => top(L, x, shift * (i + 1) * .5)));
+    let out = "";
+    for (let r = 0; r < ROWS; r++) {
+      let line = "", run = "", cur = "";
+      for (let x = 0; x < COLS; x++) {
+        let cls = "", ch = " ";
+        for (let i = layers.length - 1; i >= 0; i--) {
+          const t = tops[i][x];
+          if (r >= Math.floor(t)) { const rp = layers[i].ramp; cls = layers[i].cls; ch = rp[Math.min(rp.length - 1, Math.floor((r - Math.floor(t)) * .85))]; break; }
+        }
+        if (cls !== cur) { if (run) line += cur ? `<i class="${cur}">${run}</i>` : run; run = ""; cur = cls; }
+        run += ch;
+      }
+      if (run) line += cur ? `<i class="${cur}">${run}</i>` : run;
+      out += line + "\n";
+    }
+    pre.innerHTML = out;
+  };
+  let shift = 0, target = 0, raf = 0;
+  draw(0);
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const step = () => {
+    shift += (target - shift) * .08;
+    draw(shift);
+    raf = Math.abs(target - shift) > .002 ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener("pointermove", e => { target = (e.clientX / innerWidth - .5) * 4; if (!raf) raf = requestAnimationFrame(step); });
 })();
