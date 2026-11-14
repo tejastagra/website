@@ -206,88 +206,96 @@ const $ = s => document.querySelector(s);
   }
 })();
 
-/* home: an exploded technical drawing of a computer, in hairlines */
+/* home: the circuit that capital travels. A hairline schematic with pulses of flow. */
 (() => {
   const cv = $("#fig");
   if (!cv) return;
   const ctx = cv.getContext("2d");
-  const INK = "rgba(27,26,24,.85)", SOFT = "rgba(27,26,24,.38)", BLUE = "#0071e3";
-  let W = 0, H = 0, S = 1, OX = 0, OY = 0, e = 1, tgt = 1, t = 0, raf = 0, visible = true;
-  const A = 200, B = 140;               /* footprint of every layer */
-  const pt = (x, y, z) => [OX + (x - y) * .866 * S, OY + (x + y) * .5 * S - z * S];
-  const poly = (pts, fill, stroke, lw = .9, dash) => {
-    ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); }
+  const INK = "rgba(27,26,24,.85)", SOFT = "rgba(27,26,24,.32)", BLUE = "#0071e3";
+  let W = 0, H = 0, raf = 0, visible = true, t0 = performance.now();
+  const rnd = n => Math.floor(Math.random() * n);
+  const ys = [.16, .38, .62, .84];
+  const outlier = rnd(4); let dead = rnd(4); if (dead === outlier) dead = (dead + 1) % 4;
+  const P = (u, v) => [PAD + u * (W - 2 * PAD), PAD + v * (H - 2 * PAD)];
+  let PAD = 28;
+  const chamfer = (pts, r = 9) => {
+    const out = [pts[0]];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      const d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+      const k = Math.min(r, d1 / 2, d2 / 2);
+      out.push([b[0] - (b[0] - a[0]) / d1 * k, b[1] - (b[1] - a[1]) / d1 * k]);
+      out.push([b[0] + (c[0] - b[0]) / d2 * k, b[1] + (c[1] - b[1]) / d2 * k]);
+    }
+    out.push(pts[pts.length - 1]); return out;
   };
-  const quad = (x, y, w, d, z, fill, stroke, lw) => poly([pt(x, y, z), pt(x + w, y, z), pt(x + w, y + d, z), pt(x, y + d, z)], fill, stroke, lw);
-  const line = (a, b, stroke, lw = .9, dash) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
-  const slab = (x, y, w, d, z, th, fill = "#fff") => {
-    poly([pt(x, y + d, z), pt(x + w, y + d, z), pt(x + w, y + d, z + th), pt(x, y + d, z + th)], fill, INK);       /* front left */
-    poly([pt(x + w, y + d, z), pt(x + w, y, z), pt(x + w, y, z + th), pt(x + w, y + d, z + th)], fill, INK);       /* front right */
-    quad(x, y, w, d, z + th, fill, INK);                                                                           /* top */
-  };
-  const labels = [];
-  const draw = () => {
-    ctx.clearRect(0, 0, W, H);
-    const gap = 52 * e, th = 5;
-    const zs = [0, 1, 2, 3, 4].map(i => i * gap);
-    /* assembly lines */
-    [[0, 0], [A, 0], [A, B], [0, B]].forEach(([x, y]) => line(pt(x, y, zs[0] + th), pt(x, y, zs[4]), SOFT, .7, [3, 4]));
-    labels.length = 0;
-    /* 0 enclosure */
-    slab(0, 0, A, B, zs[0], th);
-    [[10, 10], [A - 14, 10], [A - 14, B - 14], [10, B - 14]].forEach(([x, y]) => quad(x, y, 4, 4, zs[0] + th, null, SOFT, .8));
-    labels.push(["05  ENCLOSURE", pt(A, B / 2, zs[0] + th / 2)]);
-    /* 1 battery */
-    slab(0, 0, A, B, zs[1], th);
-    for (let c = 0; c < 3; c++) quad(14, 14 + c * 38, A - 28, 32, zs[1] + th, null, INK, .8);
-    for (let c = 0; c < 3; c++) for (let k = 1; k < 5; k++) { const x = 14 + k * (A - 28) / 5; line(pt(x, 14 + c * 38, zs[1] + th), pt(x, 46 + c * 38, zs[1] + th), SOFT, .6); }
-    labels.push(["04  BATTERY", pt(A, B / 2, zs[1] + th / 2)]);
-    /* 2 logic board */
-    slab(0, 0, A, B, zs[2], th);
-    const zb = zs[2] + th;
-    quad(12, 12, A - 24, B - 24, zb, null, SOFT, .8);
-    [[24, 20, 34, 6], [24, 40, 60, 6], [100, 20, 70, 6], [120, 100, 50, 6], [30, 110, 40, 6]].forEach(([x, y, w, d]) => quad(x, y, w, d, zb, null, SOFT, .7));
-    [[60, 30], [60, 60], [140, 60], [150, 110]].forEach(([x, y]) => quad(x, y, 18, 12, zb, null, INK, .8));
-    slab(84, 50, 40, 40, zb, 6, "#fff");
-    quad(92, 58, 24, 24, zb + 6, null, BLUE, 1.2);
-    labels.push(["03  LOGIC BOARD", pt(A, B / 2, zs[2] + th / 2), true]);
-    /* 3 keyboard */
-    slab(0, 0, A, B, zs[3], th);
-    const zk = zs[3] + th;
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 13; c++) quad(10 + c * 14.4, 10 + r * 11.6, 11.4, 9, zk, null, INK, .7);
-    quad(62, 78, 76, 52, zk, null, INK, .9);
-    labels.push(["02  KEYBOARD", pt(A, B / 2, zs[3] + th / 2)]);
-    /* 4 display */
-    slab(0, 0, A, B, zs[4], 3);
-    const zd = zs[4] + 3;
-    quad(8, 8, A - 16, B - 16, zd, null, INK, .8);
-    quad(14, 18, A - 28, B - 32, zd, null, SOFT, .7);
-    quad(A / 2 - 3, 11, 6, 3, zd, null, INK, .7);
-    labels.push(["01  DISPLAY", pt(A, B / 2, zs[4] + 1.5)]);
-    /* labels with leader lines */
-    const lx = W - 118;
-    ctx.font = "10px Inter, system-ui, sans-serif"; ctx.letterSpacing = ".08em"; ctx.textAlign = "left";
-    const ys = labels.map(l => l[1][1]);
-    labels.forEach(([txt, p, hot], i) => {
-      const y = p[1];
-      const c = hot ? BLUE : INK;
-      line([p[0] + 6, y], [lx - 8, y], hot ? BLUE : SOFT, hot ? 1 : .7);
-      ctx.fillStyle = c; ctx.fillText(txt, lx, y + 3.5);
+  const stroke = (pts, style, w, dash) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.strokeStyle = style; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
+  const lengths = pts => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return L; };
+  const at = (pts, L, s) => { s = Math.max(0, Math.min(L[L.length - 1] - .001, s)); let i = 1; while (L[i] < s) i++; const k = (s - L[i - 1]) / (L[i] - L[i - 1] || 1); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k]; };
+  let geo = null;
+  const build = () => {
+    PAD = Math.max(22, W * .05);
+    const lp = P(.06, .5), fl = P(.30, .5), fr = P(.40, .5), ret = P(.92, .5);
+    const back = chamfer([ret, P(.96, .5), P(.96, .95), P(.06, .95), P(.06, .5)], 12);
+    const branches = ys.map(y => ({
+      y,
+      out: chamfer([fr, P(.47, .5), P(.47, y), P(.64, y)], 10),
+      tail: chamfer([P(.64, y), P(.82, y), P(.82, .5), ret], 10)
+    }));
+    geo = { lp, fl, fr, ret, back, branches, node: ys.map(y => P(.64, y)) };
+    geo.routes = branches.map((b, i) => {
+      const lead = [lp, fl], pts = i === dead ? lead.concat(b.out) : lead.concat(b.out, b.tail.slice(1), back.slice(1));
+      const L = lengths(pts); return { pts, L, i };
     });
   };
-  const size = () => {
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    S = Math.min(W * .0021, H * .0019); OX = W * .04 + B * .866 * S; OY = H - 18 - (A + B) * .5 * S;
+  const size = () => { const dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); build(); };
+  const label = (s, x, y, align = "left", c = INK) => { ctx.fillStyle = c; ctx.textAlign = align; ctx.font = "10px Inter, system-ui, sans-serif"; ctx.letterSpacing = ".08em"; ctx.lineWidth = 4; ctx.strokeStyle = "#fff"; ctx.strokeText(s, x, y); ctx.fillText(s, x, y); };
+  const ring = (p, r, c = INK, w = 1.2) => { ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(); };
+  const draw = now => {
+    ctx.clearRect(0, 0, W, H);
+    const g = geo;
+    /* traces */
+    stroke([g.lp, g.fl], INK, 1.1);
+    g.branches.forEach((b, i) => {
+      const hot = i === outlier, gone = i === dead;
+      stroke(b.out, hot ? BLUE : INK, hot ? 1.8 : 1);
+      stroke(b.tail, hot ? BLUE : SOFT, hot ? 2 : .9, gone ? [3, 4] : null);
+    });
+    stroke(g.back, BLUE, 1.2);
+    /* arrowhead into LPs */
+    const a = g.lp; ctx.beginPath(); ctx.moveTo(a[0] - 4, a[1] + 14); ctx.lineTo(a[0], a[1] + 8); ctx.lineTo(a[0] + 4, a[1] + 14); ctx.strokeStyle = BLUE; ctx.lineWidth = 1.2; ctx.stroke();
+    /* fund block */
+    ctx.beginPath(); ctx.rect(g.fl[0], g.fl[1] - (H - 2 * PAD) * .12, g.fr[0] - g.fl[0], (H - 2 * PAD) * .24); ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke();
+    label("FUND", (g.fl[0] + g.fr[0]) / 2, g.fl[1] + 3.5, "center");
+    /* nodes */
+    ring(g.lp, 5);
+    g.node.forEach((p, i) => ring(p, 5, i === outlier ? BLUE : INK, i === outlier ? 1.8 : 1.2));
+    ring(g.ret, 5);
+    /* labels */
+    label("LIMITED PARTNERS", g.lp[0] - 6, g.lp[1] - 16, "left");
+    label("PORTFOLIO", g.node[0][0], g.node[0][1] - 16, "center");
+    label("RETURNS", g.ret[0], g.ret[1] - 16, "center");
+    label("DISTRIBUTIONS", P(.5, .95)[0], g.back[g.back.length - 2][1] - 8, "center", BLUE);
+    label("OUTLIER", g.node[outlier][0], g.node[outlier][1] - 13, "center", BLUE);
+    label("WRITTEN OFF", g.node[dead][0], g.node[dead][1] - 13, "center", "rgba(27,26,24,.55)");
+    /* pulses of flow */
+    if (now !== undefined) {
+      const el = (now - t0) / 1000;
+      g.routes.forEach(r => {
+        const total = r.L[r.L.length - 1], hot = r.i === outlier, n = hot ? 7 : 3, v = hot ? 95 : 70;
+        for (let k = 0; k < n; k++) {
+          const s = (el * v + k * total / n) % total;
+          const p = at(r.pts, r.L, s), q = at(r.pts, r.L, s - 12);
+          ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(p[0], p[1]);
+          ctx.strokeStyle = hot ? "rgba(0,113,227,.95)" : "rgba(27,26,24,.55)"; ctx.lineWidth = hot ? 2.2 : 1.4; ctx.lineCap = "round"; ctx.stroke(); ctx.lineCap = "butt";
+        }
+      });
+    }
   };
-  const loop = () => { t += .012; e += (tgt - e) * .06; draw(); raf = visible ? requestAnimationFrame(loop) : 0; };
+  const loop = now => { draw(now); raf = visible ? requestAnimationFrame(loop) : 0; };
   size(); draw();
   addEventListener("resize", () => { size(); draw(); });
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  addEventListener("pointermove", ev => { tgt = .55 + 1.05 * (ev.clientY / innerHeight); });
   new IntersectionObserver(en => { visible = en[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
-  e = 0.2; tgt = 1;
   raf = requestAnimationFrame(loop);
 })();
