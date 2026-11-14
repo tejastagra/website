@@ -542,3 +542,20 @@ body[data-home] > .wrap{margin-top:auto;width:min(860px,90vw)}
 .flow{margin-top:18px !important}
 footer.none{display:none}
 .home .reach{justify-content:flex-start}
+
+/* uniform type and alignment */
+header:not(.hh) .mark{font-size:16px;font-weight:500}
+header:not(.hh) nav a{font-size:16px}
+.home .say{margin:0 0 28px}
+.home .intro .now,.home .about,.home .c-br .clock{font-size:16px;line-height:1.5;letter-spacing:-.011em}
+.home .intro .now{margin:0 0 12px;color:var(--mute)}
+.home .intro .now + .now{margin-top:0}
+.home .intro .now .sv{gap:12px;align-items:center}
+.home .intro .now .sv img,.home .intro .now #anu img{width:20px;height:20px;margin:0;object-fit:contain;flex:none;border-radius:0}
+.home .intro .now .sv img[src*="sv"]{border-radius:5px}
+.home .intro .now .sv span{white-space:normal}
+.home .about{margin:28px 0 0;max-width:none;color:var(--mute)}
+.home .reach{margin:28px 0 0}
+.home .c-br .clock{display:flex;gap:20px;color:var(--mute)}
+.home .c-br .clock .t{color:var(--ink)}
+.home .c-br .clock button{gap:8px}
