@@ -605,7 +605,7 @@ header:not(.hh) .tools .pill{padding:4px 5px 4px 12px;gap:8px}
 .co b{display:block;font-weight:500;font-size:19px;letter-spacing:-.015em}
 .co .d{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .tl{list-style:none;margin:18px 0 0 4px;padding:0 0 0 22px;position:relative}
-.tl::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:var(--line,#e5e3de)}
+.tl::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:#d4d2cc}
 .tl li{position:relative;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;padding:8px 0}
 .tl li::before{content:"";position:absolute;left:-22px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--bg,#fff);border:1px solid var(--faint,#c9c7c1)}
 .tl li.cur::before{background:var(--ink);border-color:var(--ink)}
