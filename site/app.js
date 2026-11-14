@@ -247,3 +247,159 @@ const $ = s => document.querySelector(s);
     a.addEventListener("pointerleave", () => { shown = false; ts = .9; pv.classList.remove("show"); if (!raf) raf = requestAnimationFrame(loop); });
   });
 })();
+
+/* home: jelly objects you can pick up, throw and watch bounce */
+(() => {
+  const host = $("#jellies"), hero = $("#hero");
+  if (!host || !hero) return;
+  const variant = hero.dataset.variant || "1";
+  const ids = [0];
+  const GLOSS = variant === "1" ? .22 : .12;
+  const gradient = (id, c1, c2) => `<linearGradient id="g${id}" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+  const shapes = {
+    cap: '<path d="M50 14 96 36 50 58 4 36Z" stroke-linejoin="round" stroke-width="5" stroke="currentColor"/><path d="M22 50V70C22 84 78 84 78 70V50L50 64Z"/>',
+    chart: '<rect x="10" y="58" width="22" height="32" rx="7"/><rect x="39" y="38" width="22" height="52" rx="7"/><rect x="68" y="12" width="22" height="78" rx="7"/>',
+    iphone: '<rect x="25" y="4" width="50" height="92" rx="14"/>',
+    airpod: '<circle cx="40" cy="34" r="25"/><path d="M52 40 72 46 64 91Q62 98 55 96 48 94 50 87Z"/>',
+    tower: '<path d="M49 3H51L52.5 30H47.5Z"/><ellipse cx="50" cy="30" rx="16" ry="7"/><ellipse cx="50" cy="42" rx="26" ry="10"/><path d="M44 50H56L58 97H42Z"/>',
+    press: '<rect x="20" y="34" width="54" height="58" rx="9"/><rect x="16" y="26" width="62" height="12" rx="6"/><rect x="44" y="6" width="6" height="22" rx="3"/><circle cx="47" cy="8" r="7"/><path d="M74 46H86Q96 46 96 57V68Q96 79 86 79H74V72H85Q89 72 89 68V57Q89 53 85 53H74Z"/>',
+    vinyl: '<circle cx="50" cy="50" r="42"/>',
+    laptop: '<rect x="14" y="16" width="72" height="52" rx="7"/><path d="M4 71H96L92 80Q91 85 86 85H14Q9 85 8 80Z"/>'
+  };
+  const extras = {
+    cap: '<path d="M88 40V68" stroke="#e7b53a" stroke-width="4" stroke-linecap="round"/><circle cx="88" cy="70" r="5" fill="#e7b53a"/><path d="M50 14 96 36 50 58 4 36Z" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>',
+    chart: '<path d="M16 46 42 26 58 34 86 6" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+    iphone: '<rect x="31" y="10" width="38" height="26" rx="9" fill="#2a2c31"/><circle cx="41" cy="19" r="4.6" fill="#555a63"/><circle cx="59" cy="19" r="4.6" fill="#555a63"/><circle cx="50" cy="28" r="4.6" fill="#555a63"/><circle cx="40" cy="19" r="1.6" fill="#9aa0ab"/><circle cx="58" cy="19" r="1.6" fill="#9aa0ab"/><circle cx="49" cy="28" r="1.6" fill="#9aa0ab"/>',
+    airpod: '<circle cx="29" cy="40" r="8" fill="#c9ccd3"/><circle cx="29" cy="40" r="4" fill="#2a2c31"/>',
+    tower: '<g stroke="#fff" stroke-opacity=".45" stroke-width="1.4"><path d="M30 42H70"/><path d="M36 36 64 48"/></g>',
+    press: '<rect x="20" y="58" width="54" height="34" rx="9" fill="#5a3320"/><rect x="16" y="26" width="62" height="12" rx="6" fill="#c9ccd3"/><rect x="44" y="6" width="6" height="22" rx="3" fill="#8e929b"/><circle cx="47" cy="8" r="7" fill="#1b1a18"/>',
+    vinyl: '<g fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.4"><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="24"/></g><circle cx="50" cy="50" r="13" fill="#e8553d"/><circle cx="50" cy="50" r="2.6" fill="#fff"/>',
+    laptop: '<rect x="19" y="21" width="62" height="42" rx="4" fill="#15161b"/><rect x="19" y="21" width="62" height="42" rx="4" fill="url(#wp)" opacity=".9"/><path d="M4 71H96" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>'
+  };
+  const make = (shape, c1, c2) => {
+    const id = ids[0]++;
+    const els = shapes[shape];
+    const wp = shape === "laptop" ? '<linearGradient id="wp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>' : "";
+    return `<svg viewBox="0 0 100 100" style="color:${c2};filter:drop-shadow(0 12px 10px rgba(0,0,0,.2))"><defs>${wp}${gradient(id, c1, c2)}<clipPath id="c${id}">${els}</clipPath><filter id="b${id}"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+      <g fill="url(#g${id})">${els}</g>
+      <g clip-path="url(#c${id})">${extras[shape] || ""}
+        <g fill="none" stroke="#000" stroke-opacity=".16" stroke-width="7">${els.replace(/fill="[^"]*"/g, "")}</g>
+        <ellipse cx="34" cy="26" rx="21" ry="9" fill="#fff" opacity="${GLOSS}" filter="url(#b${id})" transform="rotate(-28 34 26)"/>
+      </g></svg>`;
+  };
+  const SPECS = {
+    "1": [["cap", "#4b5578", "#12172a", 46, 30, -12],
+    ["chart", "#7be0a4", "#0f9d58", 54, 32, 8],
+    ["airpod", "#ffffff", "#c9ccd3", 44, 49, 14],
+    ["iphone", "#ffffff", "#cfd2d9", 50, 50, -8],
+    ["vinyl", "#4a4a4a", "#0b0b0b", 56, 52, 10],
+    ["tower", "#fff1d6", "#d3b98c", 50, 70, 0],
+    ["press", "#d6edfa", "#7fb6d8", 43, 68, -10],
+    ["laptop", "#f1f2f5", "#aeb2bb", 57, 70, 6]],
+    "2": [["cap", "#4b5578", "#12172a", 9, 72, -6],
+    ["chart", "#7be0a4", "#0f9d58", 20, 72, 8],
+    ["airpod", "#ffffff", "#c9ccd3", 31, 72, -4],
+    ["iphone", "#ffffff", "#cfd2d9", 42, 72, 6],
+    ["vinyl", "#4a4a4a", "#0b0b0b", 53, 72, -8],
+    ["tower", "#fff1d6", "#d3b98c", 64, 72, 4],
+    ["press", "#d6edfa", "#7fb6d8", 75, 72, -6],
+    ["laptop", "#f1f2f5", "#aeb2bb", 86, 72, 8]],
+    "3": [["cap", "#4b5578", "#12172a", 62, 24, -10],
+    ["chart", "#7be0a4", "#0f9d58", 74, 30, 8],
+    ["airpod", "#ffffff", "#c9ccd3", 83, 22, -6],
+    ["iphone", "#ffffff", "#cfd2d9", 66, 44, 12],
+    ["vinyl", "#4a4a4a", "#0b0b0b", 78, 50, -8],
+    ["tower", "#fff1d6", "#d3b98c", 60, 64, 6],
+    ["press", "#d6edfa", "#7fb6d8", 72, 68, -12],
+    ["laptop", "#f1f2f5", "#aeb2bb", 84, 62, 10]]
+  };
+  const spec = SPECS[variant] || SPECS["1"];
+
+  const items = spec.map((s, i) => {
+    const el = document.createElement("div");
+    el.className = "jelly";
+    el.innerHTML = make(s[0], s[1], s[2]);
+    el.style.left = s[3] + "%"; el.style.top = s[4] + "%";
+    el.style.setProperty("--r", s[5] + "deg"); el.style.setProperty("--d", (-i * .8) + "s");
+    el.style.marginLeft = variant === "1" ? "-4.2vw" : "-2.5vw";
+    host.appendChild(el);
+    return { el, x: 0, y: 0, vx: 0, vy: 0, held: false, r: s[5] };
+  });
+  /* the text on the page is solid: objects slide around it instead of over it */
+  const obstacles = () => [...hero.querySelectorAll(".word span, header .mark, header nav a, header .pill, .c-bl, .c-br, .stmt")]
+    .map(e => e.getBoundingClientRect()).filter(r => r.width > 2 && r.height > 2)
+    .map(r => ({ l: r.left - 4, t: r.top - 4, r: r.right + 4, b: r.bottom + 4 }));
+  const boxOf = o => {
+    const hr = host.getBoundingClientRect(), w = o.el.offsetWidth, ins = w * .1, s = w * .8;
+    const l = hr.left + o.el.offsetLeft + o.x + ins, t = hr.top + o.el.offsetTop + o.y + ins;
+    return { l, t, r: l + s, b: t + s };
+  };
+  const collide = (o, bounce) => {
+    for (let pass = 0; pass < 2; pass++) {
+      for (const ob of obstacles()) {
+        const b = boxOf(o);
+        const ox = Math.min(b.r, ob.r) - Math.max(b.l, ob.l), oy = Math.min(b.b, ob.b) - Math.max(b.t, ob.t);
+        if (ox <= 0 || oy <= 0) continue;
+        if (ox < oy) { const dir = (b.l + b.r) / 2 < (ob.l + ob.r) / 2 ? -1 : 1; o.x += dir * ox; if (bounce) o.vx = Math.abs(o.vx) * .5 * dir; }
+        else { const dir = (b.t + b.b) / 2 < (ob.t + ob.b) / 2 ? -1 : 1; o.y += dir * oy; if (bounce) o.vy = Math.abs(o.vy) * .45 * dir; }
+      }
+    }
+  };
+  const apply = o => { o.el.style.setProperty("--x", o.x + "px"); o.el.style.setProperty("--y", o.y + "px"); o.el.style.setProperty("--r", o.r + "deg"); };
+  let raf = 0, last = 0;
+  const bounds = o => {
+    const hr = hero.getBoundingClientRect(), er = o.el.getBoundingClientRect();
+    const baseL = er.left - o.x, baseT = er.top - o.y;
+    const floorY = variant === "2" ? hr.top + hr.height * .84 : hr.bottom - 6;
+    return { minX: hr.left + 6 - baseL, maxX: hr.right - 6 - er.width - baseL, minY: hr.top + 6 - baseT, maxY: floorY - er.height - baseT };
+  };
+  const tick = ts => {
+    const dt = Math.min(32, ts - (last || ts)) / 16.7; last = ts;
+    let moving = false;
+    items.forEach(o => {
+      if (o.held) return;
+      if (Math.abs(o.vx) < .05 && Math.abs(o.vy) < .05) { o.vx = o.vy = 0; return; }
+      const b = bounds(o);
+      o.x += o.vx * dt; o.y += o.vy * dt;
+      if (o.x < b.minX) { o.x = b.minX; o.vx *= -.6; }
+      if (o.x > b.maxX) { o.x = b.maxX; o.vx *= -.6; }
+      if (o.y < b.minY) { o.y = b.minY; o.vy *= -.6; }
+      if (o.y > b.maxY) { o.y = b.maxY; o.vy *= -.6; o.vx *= .9; }
+      o.vx *= Math.pow(.965, dt); o.vy = o.vy * Math.pow(.965, dt) + .28 * dt * (o.y < b.maxY ? 1 : 0);
+      o.r += o.vx * .6 * dt;
+      collide(o, true);
+      apply(o); moving = true;
+    });
+    last = moving ? ts : 0;
+    raf = moving ? requestAnimationFrame(tick) : 0;
+  };
+  const settle = () => items.forEach(o => { collide(o, false); apply(o); });
+  settle(); addEventListener("resize", settle);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+  addEventListener("load", settle);
+  const hint = hero.querySelector(".hint-drag");
+  items.forEach(o => {
+    let px, py, hist = [];
+    o.el.addEventListener("pointerdown", e => {
+      o.el.setPointerCapture(e.pointerId); o.held = true; o.el.classList.add("drag");
+      px = e.clientX; py = e.clientY; hist = []; o.vx = o.vy = 0;
+      if (hint) hint.classList.add("gone");
+    });
+    o.el.addEventListener("pointermove", e => {
+      if (!o.held) return;
+      const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+      o.x += dx; o.y += dy; hist.push([performance.now(), dx, dy]); if (hist.length > 5) hist.shift();
+      collide(o, false);
+      apply(o);
+    });
+    const up = () => {
+      if (!o.held) return;
+      o.held = false; o.el.classList.remove("drag");
+      const now = performance.now(), rec = hist.filter(h => now - h[0] < 90);
+      o.vx = rec.reduce((s, h) => s + h[1], 0) / Math.max(1, rec.length);
+      o.vy = rec.reduce((s, h) => s + h[2], 0) / Math.max(1, rec.length);
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    o.el.addEventListener("pointerup", up); o.el.addEventListener("pointercancel", up);
+  });
+})();

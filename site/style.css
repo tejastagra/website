@@ -397,3 +397,19 @@ body[data-home] .hero header{display:flex;justify-content:space-between}
 @media(hover:none),(max-width:700px){.pv{display:none}.idx{top:46%}.idx a{font-size:clamp(40px,13vw,72px)}}
 .idx a,.idx a:hover{background:none;border-radius:0;padding:0 0 0 .42em}
 .idx a[aria-current]{background:none;color:var(--ink)}
+
+/* three calmer takes on the stage with icons you can pick up */
+.opt-label{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;font-size:12px;color:var(--mute);display:flex;gap:10px;align-items:center;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px var(--line)}
+.opt-label a{padding:1px 7px;border-radius:99px}
+.opt-label a.cur{background:var(--ink);color:#fff}
+.hero[data-variant="1"] .word{font-size:clamp(80px,16vw,230px);font-weight:400;gap:clamp(90px,21vw,320px);letter-spacing:-.06em}
+.hero[data-variant="1"] .jelly{width:clamp(48px,7vw,98px)}
+.hero[data-variant="2"] .stmt{top:20vh;bottom:auto;max-width:min(780px,62vw);font-size:clamp(28px,3.8vw,56px)}
+.hero[data-variant="2"] .jelly{width:clamp(50px,7.8vw,104px)}
+.floor{position:absolute;left:5vw;right:5vw;top:84%;height:1px;background:var(--line);z-index:1}
+.hero[data-variant="3"] .stmt{top:50%;bottom:auto;transform:translateY(-50%);max-width:min(500px,36vw);font-size:clamp(26px,3.3vw,48px)}
+.hero[data-variant="3"] .jelly{width:clamp(54px,8vw,108px)}
+@media(max-width:700px){.hero[data-variant] .stmt{max-width:88vw;top:22vh;transform:none;font-size:clamp(24px,6.5vw,34px)}.opt-label{top:6px}}
+.opt-label{top:auto;bottom:12px;white-space:nowrap}
+.opt-label{line-height:1;padding:7px 12px;gap:8px}
+.opt-label a{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px}
