@@ -658,3 +658,5 @@ h2.first{margin-top:40px}
 
 /* white tiles */
 .tile .art{background:#fff;box-shadow:inset 0 0 0 1px #ececea}
+.tile .art{box-shadow:none}
+.tile .art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ececea;pointer-events:none}
