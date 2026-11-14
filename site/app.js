@@ -187,3 +187,41 @@ const $ = s => document.querySelector(s);
   if (window.MUSIC) build();
   else { const sc = document.createElement("script"); sc.src = base + "things/music.js?v=1"; sc.onload = build; document.head.appendChild(sc); }
 })();
+
+/* name: each letter's weight follows the cursor, with one sweep on load */
+(() => {
+  const el = $("#name");
+  if (!el) return;
+  const text = el.textContent;
+  el.innerHTML = [...text].map(ch => ch === " " ? '<span style="width:.28em"> </span>' : `<span>${ch}</span>`).join("");
+  const L = [...el.querySelectorAll("span")];
+  const BASE = 500, LO = 300, HI = 800;
+  const set = (i, w) => { L[i].style.fontWeight = Math.round(w); };
+  L.forEach((_, i) => set(i, BASE));
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  let t0 = null;
+  const sweep = ts => {
+    if (t0 === null) t0 = ts;
+    const p = (ts - t0) / 1400;
+    if (p > 1.6) { L.forEach((_, i) => set(i, BASE)); return; }
+    L.forEach((_, i) => { const x = i / L.length, d = Math.abs(x - (p - .3)); set(i, BASE + (HI - BASE) * Math.max(0, 1 - d * 5) * .8); });
+    requestAnimationFrame(sweep);
+  };
+  setTimeout(() => requestAnimationFrame(sweep), 500);
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  let mx = null, my = null, raf = 0, cur = L.map(() => BASE);
+  const frame = () => {
+    raf = 0; let moving = false;
+    L.forEach((s, i) => {
+      const r = s.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const d = mx === null ? 1e9 : Math.hypot(mx - cx, (my - cy) * .6);
+      const target = mx === null ? BASE : BASE + (HI - BASE) * Math.exp(-Math.pow(d / 130, 2)) - (BASE - LO) * (1 - Math.exp(-Math.pow(d / 130, 2))) * 0 ;
+      cur[i] += (target - cur[i]) * .18;
+      if (Math.abs(target - cur[i]) > .6) moving = true;
+      set(i, cur[i]);
+    });
+    if (moving) raf = requestAnimationFrame(frame);
+  };
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(frame); });
+  document.addEventListener("pointerleave", () => { mx = null; if (!raf) raf = requestAnimationFrame(frame); });
+})();

@@ -265,3 +265,12 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .coll a[style*="--c"]:hover,.coll a[style*="--c"]:focus-visible{background:var(--card)}
 .coll a[style*="--c"]{padding:15px 12px;gap:14px}
 .stage .bio{font-size:clamp(24px,3.4vw,40px);letter-spacing:-.028em;line-height:1.28;max-width:22em}
+
+/* the name as a typographic moment: letters swell towards the cursor */
+.top{align-items:flex-end;margin-bottom:36px}
+h1.name{font-size:clamp(52px,11vw,132px);line-height:.95;letter-spacing:-.045em;font-weight:500;margin:0;white-space:nowrap}
+h1.name span{display:inline-block;font-weight:inherit;will-change:font-weight}
+.clock{padding-bottom:.9em}
+.stage .bio{font-size:clamp(20px,2.5vw,30px);letter-spacing:-.02em;line-height:1.35;max-width:26em}
+@media(max-width:560px){.top{align-items:flex-start}.clock{padding-bottom:0}}
+@media(min-width:561px){.top{flex-wrap:nowrap}.clock{margin-left:auto}}
