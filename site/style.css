@@ -646,3 +646,4 @@ header,header.rise{animation:none !important;opacity:1 !important;transform:none
 .tl ~ *{}
 h2 + .rise .exp.long:first-child{padding-top:12px}
 .exp.long .d{color:var(--ink);font-weight:500}
+h2.first{margin-top:40px}
