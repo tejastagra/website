@@ -508,5 +508,23 @@ window.MUSIC=[
   "a": "Osho Jain",
   "url": "https://music.apple.com/us/album/dekha-hi-nahi/1770529182?i=1770529491&uo=4",
   "img": "things/img/n21.jpg"
+ },
+ {
+  "t": "Victory Lap",
+  "a": "Fred again..",
+  "url": "https://music.apple.com/search?term=Victory%20Lap%20Fred%20again..%20Skepta%20PlaqueBoyMax",
+  "img": "things/img/victory-lap-fred.jpg"
+ },
+ {
+  "t": "American Cliché",
+  "a": "FINNEAS",
+  "url": "https://music.apple.com/us/album/american-clich%C3%A9/1720938053?i=1720938065&uo=4",
+  "img": "things/img/n90.jpg"
+ },
+ {
+  "t": "Magsafe",
+  "a": "Podcast Mobo",
+  "url": "https://music.apple.com/us/album/magsafe/1683741998?i=1683742001&uo=4",
+  "img": "things/img/n91.jpg"
  }
 ];
