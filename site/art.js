@@ -83,7 +83,7 @@ const $ = s => document.querySelector(s);
   apply(location.hash.slice(1));
 })();
 
-/* two local times, ticking. Hover for the difference. */
+/* two local times, ticking */
 (() => {
   const box = $("#clock");
   if (!box) return;
@@ -107,14 +107,6 @@ const $ = s => document.querySelector(s);
     btns[i].querySelector(".t").textContent = new Intl.DateTimeFormat("en-GB", { timeZone: z.tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
   });
   tick(); setInterval(tick, 10000);
-  btns.forEach((b, i) => {
-    const n = b.querySelector(".n");
-    const swap = text => { n.style.opacity = 0; setTimeout(() => { n.textContent = text; n.style.opacity = 1; }, 120); };
-    b.addEventListener("pointerenter", () => swap(zones[i].n + ", " + gap(i)));
-    b.addEventListener("pointerleave", () => swap(zones[i].n));
-    b.addEventListener("focus", () => swap(zones[i].n + ", " + gap(i)));
-    b.addEventListener("blur", () => swap(zones[i].n));
-  });
 })();
 
 /* "currently" line: cycles through what I am reading, listening to and using.

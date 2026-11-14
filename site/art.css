@@ -209,7 +209,6 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .top h1{margin:0}
 .clock{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:baseline;white-space:nowrap}
 .clock button{all:unset;cursor:default;display:inline-flex;gap:6px;color:var(--mute);transition:color .2s}
-.clock button:hover{color:var(--ink)}
 .clock .t{font-variant-numeric:tabular-nums;color:var(--ink)}
 .clock .n{display:inline-block;transition:opacity .2s}
 .clock .sep{opacity:.5}
