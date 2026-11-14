@@ -559,3 +559,13 @@ header:not(.hh) nav a{font-size:16px}
 .home .c-br .clock{display:flex;gap:20px;color:var(--mute)}
 .home .c-br .clock .t{color:var(--ink)}
 .home .c-br .clock button{gap:8px}
+
+/* centred home */
+.home .intro,.home .about,.home .reach{text-align:center}
+.home .say{margin-left:auto;margin-right:auto;text-align:center}
+.home .intro .now{display:flex;justify-content:center}
+.home .intro .now .sv{justify-content:center}
+.home .about{margin-left:auto;margin-right:auto}
+.home .reach{display:flex;justify-content:center}
+.home .reach .c-br{display:flex;justify-content:center}
+.home .c-br .clock{justify-content:center}
