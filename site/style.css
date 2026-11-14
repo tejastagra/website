@@ -649,3 +649,9 @@ h2 + .rise .exp.long:first-child{padding-top:12px}
 h2.first{margin-top:40px}
 .edu + .rise .co,.edu + div .co{margin-top:56px}
 .edu.rise + .rise{margin-top:56px}
+
+/* consistent section headings */
+.co{padding:0}
+.co .d{margin:0 0 4px}
+.tl{margin-top:10px}
+.edu.rise + h2,.edu + h2,.rise + h2{margin-top:64px}
