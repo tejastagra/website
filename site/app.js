@@ -36,17 +36,12 @@ const $ = s => document.querySelector(s);
   });
 })();
 
-/* things: unvalley-style grid. [category, title, subtitle, image] */
+/* things: unvalley-style grid. Music comes from things/music.js (title, artist, link, cover). */
 (() => {
   const grid = $("#grid");
   if (!grid) return;
-  const items = [
-    ["music", "Daingad Daingad", "Sachin-Jigar", "things/img/daingad.jpg"],
-    ["music", "Longing", "Nusrat Fateh Ali Khan", "things/img/longing.jpg"],
-    ["music", "Rani", "Ranjit Bawa", "things/img/rani.jpg"],
-    ["music", "Iski Uski", "Akriti Kakar", "things/img/iski.jpg"],
-    ["music", "Piya Ghar Aaya", "Fareed Ayaz", "things/img/piya.jpg"],
-    ["music", "Victory Lap", "Nipsey Hussle", "things/img/victory-lap.jpg"],
+  const music = (window.MUSIC || []).map(m => ({ c: "music", t: m.t, s: m.a, img: m.img, href: m.url }));
+  const items = music.concat([
     ["objects", "AirPods Pro 2", "Apple"],
     ["objects", "MacBook Pro M4", "Apple"],
     ["objects", "iPhone 17 Pro, white", "Apple"],
@@ -55,11 +50,15 @@ const $ = s => document.querySelector(s);
     ["tools", "Instinct", ""],
     ["tools", "Apple Music", "Apple", "things/img/apple-music.png"],
     ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png"]
-  ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3] }));
+  ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", music: "Music" };
   const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", music: "#9bbbd0" };
   const filters = $("#filters");
-  grid.innerHTML = items.map((it, i) => `<div class="tile" data-c="${it.c}" style="--dot:${dots[it.c]};animation-delay:${i * 30}ms"><div class="art">${it.img ? `<img src="${it.img}" alt="${it.t}">` : `<em>${it.t[0]}</em>`}</div><b>${it.t}</b><span>${it.s}</span></div>`).join("");
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  grid.innerHTML = items.map((it, i) => {
+    const tag = it.href ? `a href="${esc(it.href)}" target="_blank" rel="noopener" aria-label="${esc(it.t)} on Apple Music"` : "div";
+    return `<${tag} class="tile" data-c="${it.c}" style="--dot:${dots[it.c]};animation-delay:${Math.min(i, 24) * 30}ms"><div class="art">${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.t)}" ${i > 11 ? 'loading="lazy"' : ""}>` : `<em>${esc(it.t[0])}</em>`}${it.href ? "<i>↗</i>" : ""}</div><b>${esc(it.t)}</b><span>${esc(it.s)}</span></${it.href ? "a" : "div"}>`;
+  }).join("");
   const cats = Object.keys(labels).filter(k => k === "all" || items.some(i => i.c === k));
   filters.innerHTML = cats.map(k => {
     const c = k === "all" ? items.length : items.filter(i => i.c === k).length;
@@ -72,7 +71,7 @@ const $ = s => document.querySelector(s);
     grid.querySelectorAll(".tile").forEach(t => {
       const show = f === "all" || t.dataset.c === f;
       t.classList.toggle("hide", !show);
-      if (show) { t.style.animation = "none"; t.offsetHeight; t.style.animation = ""; t.style.animationDelay = (k++ * 30) + "ms"; }
+      if (show) { t.style.animation = "none"; t.offsetHeight; t.style.animation = ""; t.style.animationDelay = (Math.min(k++, 24) * 30) + "ms"; }
     });
   };
   filters.addEventListener("click", e => {
@@ -144,4 +143,18 @@ const $ = s => document.querySelector(s);
   setInterval(next, 4200);
   el.addEventListener("pointerenter", () => hold = true);
   el.addEventListener("pointerleave", () => hold = false);
+})();
+
+/* footer art, loaded from footer-art.json next to this script */
+(() => {
+  const f = document.querySelector("footer");
+  const s = [...document.scripts].find(x => /app\.js/.test(x.src));
+  if (!f || !s) return;
+  fetch(s.src.replace(/app\.js.*$/, "footer-art.json")).then(r => r.json()).then(d => {
+    const pre = document.createElement("pre");
+    pre.className = "ascii"; pre.setAttribute("aria-hidden", "true");
+    pre.style.setProperty("--cols", d.cols);
+    pre.innerHTML = d.html;
+    f.parentNode.insertBefore(pre, f);
+  }).catch(() => {});
 })();

@@ -214,3 +214,10 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .tile .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile .art:has(img)::before{display:none}
 .tile span:empty{display:none}
+
+/* footer art: The Creation of Adam, drawn in coloured characters */
+body{overflow-x:clip}
+.ascii{display:block;width:100vw;margin:96px 0 0 calc(50% - 50vw);padding:0;text-align:center;white-space:pre;overflow:hidden;user-select:none;pointer-events:none;
+  font:400 calc(min(100vw,1500px)/(var(--cols)*.62))/1 ui-monospace,"SF Mono",Menlo,monospace;animation:rise 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
+.ascii i{font-style:normal}
+.ascii + footer{margin-top:40px}
