@@ -570,3 +570,14 @@ header:not(.hh) nav a{font-size:16px}
 .home .reach .c-br{display:flex;justify-content:center}
 .home .c-br .clock{justify-content:center}
 .home header{margin-bottom:clamp(52px,10.5vh,96px)}
+
+/* set the about line apart from the credential lines */
+.home .about{position:relative;margin-top:44px;padding-top:32px;color:var(--ink)}
+.home .about::before{content:"";position:absolute;top:0;left:50%;width:36px;height:1px;background:var(--faint);transform:translateX(-50%)}
+.home .reach{margin-top:36px}
+.home{padding-top:28px}
+.home .say{margin-bottom:24px}
+.home .intro .now{margin-bottom:10px}
+.home .about{margin-top:30px;padding-top:24px}
+.home .reach{margin-top:26px}
+.flow{margin-top:14px !important}
