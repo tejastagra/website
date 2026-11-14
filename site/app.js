@@ -145,7 +145,7 @@ const $ = s => document.querySelector(s);
   el.addEventListener("pointerleave", () => hold = false);
 })();
 
-/* footer: Telstra Tower on Black Mountain in characters, above a row of covers from my music */
+/* footer: the Telstra Tower photo redrawn in coloured characters, above a row of covers from my music */
 (() => {
   const f = document.querySelector("footer");
   const s = [...document.scripts].find(x => /app\.js/.test(x.src));
@@ -153,11 +153,15 @@ const $ = s => document.querySelector(s);
   const base = s.src.replace(/app\.js.*$/, "");
   const art = document.createElement("pre");
   art.className = "tower"; art.setAttribute("aria-hidden", "true");
-  art.textContent = "\n                                                       |\n                                                       |\n                                                       |\n                                                      _|_\n                                                     /   \\\n                                                     |===|\n                                                     |___|\n                                                      \\_/\n                                                       |\n                                                       |\n                                                       |\n                                                       |\n                                               /_______________\\\n                                       /______/    .     .     .\\______\\\n                                 /____/   .     .     .     .     .     \\____\\\n                           /____/.     .     .     .     .     .     .     .  \\____\\\n                    /_____/   .     .     .     .     .     .     .     .     .     \\_____\\\n        /__________/ .     .     .     .     .     .     .     .     .     .     .     .   \\__________\\\n_______/    .     .     .     .     .     .     .     .     .     .     .     .     .     .     .     .\\______";
   const wrap = document.createElement("div");
   wrap.className = "covers-foot";
   wrap.innerHTML = '<div class="strip" id="strip"></div><div class="strip-cap"><span>Canberra. Covers from my music: hover to swap, click to open on Apple Music.</span><a href="' + base + 'things.html#music">All music ↗</a></div>';
   f.parentNode.insertBefore(art, f);
+  fetch(base + "footer-art.json").then(r => r.json()).then(d => {
+    art.innerHTML = d.html;
+    const fit = () => { art.style.fontSize = (Math.min(art.parentNode.clientWidth, 440) / (d.cols * .6)) + "px"; };
+    fit(); addEventListener("resize", fit);
+  }).catch(() => art.remove());
   f.parentNode.insertBefore(wrap, f);
   const build = () => {
     const m = (window.MUSIC || []).filter(x => x.img);
