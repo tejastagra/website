@@ -502,3 +502,5 @@ header:not(.hh) nav a[aria-current]{background:none;color:var(--ink)}
 .home .reach{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .home header{margin-bottom:84px}
 .home .reach{margin-top:72px}
+.home .cols{margin:72px 0 0}
+.home .reach{margin-top:56px}

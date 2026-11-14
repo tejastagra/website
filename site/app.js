@@ -430,3 +430,14 @@ const $ = s => document.querySelector(s);
   };
   bind("sv", "svp"); bind("anu", "anup");
 })();
+
+
+/* home: a random song in the "Listening to" row */
+(() => {
+  const row = $("#listen");
+  if (!row || !window.MUSIC || !window.MUSIC.length) return;
+  const m = window.MUSIC[Math.floor(Math.random() * window.MUSIC.length)];
+  row.href = m.url || "things.html#music";
+  if (m.url) { row.target = "_blank"; row.rel = "noopener"; }
+  row.querySelector("em").textContent = m.t + ", " + m.a;
+})();
