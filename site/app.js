@@ -59,7 +59,7 @@ const $ = s => document.querySelector(s);
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", music: "Music" };
   const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", music: "#9bbbd0" };
   const filters = $("#filters");
-  grid.innerHTML = items.map((it, i) => `<div class="tile" data-c="${it.c}" style="--dot:${dots[it.c]};animation-delay:${i * 30}ms"><div class="art">${it.img ? `<img src="${it.img}" alt="" loading="lazy">` : `<em>${it.t[0]}</em>`}</div><b>${it.t}</b><span>${it.s}</span></div>`).join("");
+  grid.innerHTML = items.map((it, i) => `<div class="tile" data-c="${it.c}" style="--dot:${dots[it.c]};animation-delay:${i * 30}ms"><div class="art">${it.img ? `<img src="${it.img}" alt="${it.t}">` : `<em>${it.t[0]}</em>`}</div><b>${it.t}</b><span>${it.s}</span></div>`).join("");
   const cats = Object.keys(labels).filter(k => k === "all" || items.some(i => i.c === k));
   filters.innerHTML = cats.map(k => {
     const c = k === "all" ? items.length : items.filter(i => i.c === k).length;
