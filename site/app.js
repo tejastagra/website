@@ -144,3 +144,42 @@ const $ = s => document.querySelector(s);
   el.addEventListener("pointerenter", () => hold = true);
   el.addEventListener("pointerleave", () => hold = false);
 })();
+
+/* footer: Telstra Tower on Black Mountain in characters, above a row of covers from my music */
+(() => {
+  const f = document.querySelector("footer");
+  const s = [...document.scripts].find(x => /app\.js/.test(x.src));
+  if (!f || !s || $("#grid")) return;
+  const base = s.src.replace(/app\.js.*$/, "");
+  const art = document.createElement("pre");
+  art.className = "tower"; art.setAttribute("aria-hidden", "true");
+  art.textContent = "\n                                                       |\n                                                       |\n                                                       |\n                                                      _|_\n                                                     /   \\\n                                                     |===|\n                                                     |___|\n                                                      \\_/\n                                                       |\n                                                       |\n                                                       |\n                                                       |\n                                               /_______________\\\n                                       /______/    .     .     .\\______\\\n                                 /____/   .     .     .     .     .     \\____\\\n                           /____/.     .     .     .     .     .     .     .  \\____\\\n                    /_____/   .     .     .     .     .     .     .     .     .     \\_____\\\n        /__________/ .     .     .     .     .     .     .     .     .     .     .     .   \\__________\\\n_______/    .     .     .     .     .     .     .     .     .     .     .     .     .     .     .     .\\______";
+  const wrap = document.createElement("div");
+  wrap.className = "covers-foot";
+  wrap.innerHTML = '<div class="strip" id="strip"></div><div class="strip-cap"><span>Canberra. Covers from my music: hover to swap, click to open on Apple Music.</span><a href="' + base + 'things.html#music">All music ↗</a></div>';
+  f.parentNode.insertBefore(art, f);
+  f.parentNode.insertBefore(wrap, f);
+  const build = () => {
+    const m = (window.MUSIC || []).filter(x => x.img);
+    if (!m.length) return;
+    const strip = wrap.querySelector(".strip"), N = innerWidth < 720 ? 8 : 12;
+    strip.style.setProperty("--n", N);
+    const order = m.map((_, i) => i).sort(() => Math.random() - .5);
+    const shown = order.slice(0, N), pool = order.slice(N);
+    const esc = t => t.replace(/"/g, "&quot;");
+    strip.innerHTML = shown.map(i => `<button type="button" aria-label="${esc(m[i].t)} on Apple Music"><img src="${base}${m[i].img}" alt=""><img class="off" alt=""></button>`).join("");
+    [...strip.children].forEach((b, k) => {
+      let cur = shown[k];
+      b.addEventListener("click", () => window.open(m[cur].url, "_blank", "noopener"));
+      b.addEventListener("pointerenter", () => {
+        if (!pool.length) return;
+        const next = pool.shift(); pool.push(cur);
+        const im = b.querySelectorAll("img");
+        im[1].src = base + m[next].img; im[1].classList.remove("off");
+        setTimeout(() => { im[0].src = base + m[next].img; im[1].classList.add("off"); cur = next; b.setAttribute("aria-label", m[next].t + " on Apple Music"); }, 520);
+      });
+    });
+  };
+  if (window.MUSIC) build();
+  else { const sc = document.createElement("script"); sc.src = base + "things/music.js?v=1"; sc.onload = build; document.head.appendChild(sc); }
+})();

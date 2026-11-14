@@ -238,3 +238,18 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .back{margin-bottom:48px}
 .grid{gap:44px 28px}
 @media(max-width:720px){header{margin-bottom:56px}h2{margin-top:72px}}
+
+/* footer: tower art and cover strip */
+.tower{margin:136px 0 0;text-align:center;white-space:pre;overflow:hidden;color:#b4b0a6;font:400 clamp(6px,1.05vw,12px)/1.15 ui-monospace,"SF Mono",Menlo,monospace;user-select:none;
+  display:block;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;text-align:left}
+.covers-foot{margin-top:48px}
+.strip{display:grid;grid-template-columns:repeat(var(--n,12),1fr);gap:10px}
+.strip button{all:unset;display:block;position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--card);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.strip button:hover,.strip button:focus-visible{transform:translateY(-6px);box-shadow:0 18px 30px -20px rgba(0,0,0,.4)}
+.strip button:active{transform:scale(.96)}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.strip img.off{opacity:0}
+.strip-cap{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--mute);margin-top:20px}
+.strip-cap a{transition:color .2s;white-space:nowrap}.strip-cap a:hover{color:var(--ink)}
+.covers-foot + footer{margin-top:56px}
+@media(max-width:720px){.strip{gap:8px}.strip-cap{flex-direction:column;gap:6px}}
