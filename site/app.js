@@ -153,81 +153,122 @@ const $ = s => document.querySelector(s);
   if (!f || !s) return;
   const base = s.src.replace(/app\.js.*$/, "");
 
-  /* Mumbai on the left, Australia on the right: the Gateway of India and a kangaroo against a sunrise over water.
+  /* Mumbai on the left, Australia on the right: the Gateway of India and a red kangaroo either side of a sunrise over water.
      Drawn in coloured characters across the full width. The sun follows the cursor. */
   const pre = document.createElement("pre");
   pre.className = "flow"; pre.setAttribute("aria-hidden", "true");
   f.parentNode.appendChild(pre);
   const small = innerWidth < 720;
-  const COLS = small ? 140 : 300, ROWS = small ? 25 : 36;
+  const COLS = small ? 200 : 400, ROWS = small ? 52 : 74;
   pre.style.setProperty("--cols", COLS);
-  const k = COLS / 200, AS = 1.83;               /* a text cell is about 1.83 times taller than it is wide */
-  const G = Math.round(ROWS * .66);              /* last row above the water */
-  const gv = (G + 1) * AS / k;                   /* ground height in square units */
+  const k = COLS / 200, AS = 1.83, CW = 1 / k, CH = AS / k;   /* a text cell is about 1.83 times taller than wide; sizes are in units of 1/200 of the width */
+  const G = Math.round(ROWS * .66);                           /* last row above the water */
+  const gv = (G + 1) * CH;                                    /* ground height in units */
   const hex = c => "#" + c.map(n => Math.max(0, Math.min(255, Math.round(n / 17) * 17)).toString(16).padStart(2, "0")).join("");
   const mixc = (A, B, q) => A.map((v, n) => v + (B[n] - v) * q);
-  const SUN_A = [255, 200, 40], SUN_B = [240, 90, 70], INK = [48, 38, 38];
+  const SUN_A = [255, 200, 40], SUN_B = [240, 90, 70];
   const cap = (px, py, ax, ay, bx, by, ra, rb) => {
     const dx = bx - ax, dy = by - ay; let t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1);
     t = Math.max(0, Math.min(1, t));
     return Math.hypot(px - ax - t * dx, py - ay - t * dy) <= ra + (rb - ra) * t;
   };
+  /* codes: 0 empty, 1 body, 2 light detail, 3 inner detail, 4 dark spot */
   const gateway = (x, y) => {                    /* x from the centre, y up from the ground */
     const ax = Math.abs(x);
-    if (y < 0) return false;
-    const arch = ax <= 3.6 && (y <= 7 || x * x + (y - 7) * (y - 7) <= 12.96);
-    if (arch) return false;
-    if (ax <= 14 && y <= 5) return true;
-    if (ax <= 9.8 && y <= 12.8) return true;
-    if (ax <= 10.4 && y > 12.8 && y <= 14) return true;
-    if (y > 14 && (x / 4.8) ** 2 + ((y - 14) / 4.2) ** 2 <= 1) return true;
-    if (ax <= .5 && y > 18 && y <= 20.8) return true;
-    for (const tx of [6.4, 9.2]) {
-      const dx = ax - tx;
-      if (Math.abs(dx) <= 1 && y > 14 && y <= 17) return true;
-      if (y > 17 && (dx / 1.1) ** 2 + ((y - 17) / 1.7) ** 2 <= 1) return true;
+    if (y < 0) return 0;
+    const AT = 7, AR = 3.7;
+    if (ax <= AR && (y <= AT || x * x + (y - AT) * (y - AT) <= AR * AR)) return 0;               /* the great arch */
+    if (y <= .8 && ax <= 15.2) return 1;                                                           /* steps */
+    if (y <= 1.6 && ax <= 14.4) return 1;
+    const ring = y > AT ? Math.hypot(x, y - AT) : ax;                                              /* moulding round the arch */
+    if (ax <= 9.8 && y <= 12.8 && ring > AR && ring <= AR + .75) return 2;
+    if (ax <= 14.4 && y <= 5.2) {                                                                  /* low wings with small arched windows */
+      if (Math.abs(ax - 11.6) <= .8 && y >= 2 && (y <= 3.5 || (ax - 11.6) ** 2 + (y - 3.5) ** 2 <= .64)) return 3;
+      if (y >= 4.4 && y <= 4.7) return 2;
+      return 1;
     }
-    return false;
+    if (ax <= 9.8 && y <= 12.8) {                                                                  /* main block with carved lattice panels */
+      if (ax >= 5.5 && ax <= 8.9 && y >= 6 && y <= 11.6 && (Math.floor(ax * 2.2) + Math.floor(y * 2.2)) % 2 === 0) return 3;
+      if (y >= 5.2 && y <= 5.55) return 2;
+      if (y >= 12.1 && y <= 12.4) return 2;
+      return 1;
+    }
+    if (ax <= 10.4 && y > 12.8 && y <= 14.3) { if (y > 13.7 && Math.floor((ax + 20) / .9) % 2 === 0) return 0; return 1; }   /* parapet with crenels */
+    if (ax <= 2.6 && y > 14.3 && y <= 15.5) return (ax <= .5 && y > 14.6 && y < 15.2) ? 3 : 1;     /* drum */
+    if (y > 15.5 && (x / 4.9) ** 2 + ((y - 15.5) / 4.7) ** 2 <= 1) return (Math.abs(Math.sin(x * 1.5)) > .94 && y < 19.5) ? 2 : 1;   /* dome with ribs */
+    if (ax <= .4 && y > 20 && y <= 22.8) return 1;                                                 /* finial */
+    if (x > 0 && x <= 2.8 && y >= 21.7 && y <= 22.6 - x * .12 + Math.sin(x * 2) * .3) return 2;    /* flag */
+    for (const tx of [6.1, 9.1]) {                                                                 /* four turrets */
+      const dx = ax - tx;
+      if (Math.abs(dx) <= 1 && y > 14.3 && y <= 17.4) return (Math.abs(dx) <= .32 && y > 15.2 && y <= 16.5) ? 3 : 1;
+      if (y > 17.4 && (dx / 1.3) ** 2 + ((y - 17.4) / 2.1) ** 2 <= 1) return 1;
+      if (Math.abs(dx) <= .25 && y > 19.4 && y <= 20.7) return 1;
+    }
+    return 0;
   };
   const roo = (x, y) => {                        /* facing left, x from the feet, y up from the ground */
-    if (y < 0) return false;
-    if (Math.hypot(x + 4.2, y - 20.2) < .5) return false;            /* eye */
-    return cap(x, y, 6.5, 9, 1.2, 15.5, 4.2, 2.6)                      /* body */
-      || cap(x, y, 1.2, 15.5, -1.6, 19.4, 1.7, 1.5)                    /* neck */
-      || cap(x, y, -1.4, 20.2, -7.4, 18.6, 2, .7)                      /* head and snout */
-      || cap(x, y, -.6, 21.5, .6, 26, .7, .45)                         /* ear */
-      || cap(x, y, 1.2, 21, 3, 25.2, .7, .45)
-      || cap(x, y, .4, 14, -4.6, 11.8, .9, .6)                         /* arm */
-      || cap(x, y, 6.5, 9, 2.6, 5.4, 3.2, 2)                           /* thigh */
-      || cap(x, y, 2.6, 5.4, 6, 1.3, 1.4, 1)                           /* shin */
-      || cap(x, y, 6, 1, -2.4, .7, 1, .7)                              /* foot */
-      || cap(x, y, 9, 7, 16, 4, 2.8, 1.6)                              /* tail */
-      || cap(x, y, 16, 4, 24, .9, 1.6, .5);
+    if (y < 0) return 0;
+    const body = cap(x, y, 6.5, 9, 1.2, 15.5, 4.3, 2.7)                                            /* body */
+      || cap(x, y, 1.2, 15.5, -1.6, 19.4, 1.8, 1.55)                                              /* neck */
+      || cap(x, y, -1.4, 20.2, -7.6, 18.6, 2.1, .75)                                              /* head and snout */
+      || cap(x, y, -.6, 21.6, .5, 26.4, .8, .5)                                                   /* ears */
+      || cap(x, y, 1.3, 21.1, 3.1, 25.6, .8, .5)
+      || cap(x, y, .6, 14.2, -4.6, 11.8, .95, .6)                                                 /* forearms */
+      || cap(x, y, 1.6, 13.4, -3.6, 10.2, .85, .5)
+      || cap(x, y, 6.5, 9, 2.6, 5.4, 3.3, 2.1)                                                    /* thigh */
+      || cap(x, y, 2.6, 5.4, 6, 1.3, 1.5, 1)                                                      /* shin */
+      || cap(x, y, 6, 1, -2.6, .7, 1.05, .7)                                                      /* long hind foot */
+      || cap(x, y, 9, 7, 16, 4, 2.9, 1.7)                                                         /* tail */
+      || cap(x, y, 16, 4, 25, .9, 1.7, .5);
+    if (!body) return 0;
+    if (Math.hypot(x + 4.3, y - 20.3) < .55) return 4;                                             /* eye */
+    if (Math.hypot(x + 8, y - 18.5) < .7) return 4;                                                /* nose */
+    if (cap(x, y, -.5, 22, .3, 25.3, .38, .22) || cap(x, y, 1.4, 21.8, 2.7, 24.8, .38, .22)) return 3;   /* inner ears */
+    if (cap(x, y, -2.4, 19.6, -7, 18.6, .8, .35)) return 2;                                        /* pale muzzle */
+    if (cap(x, y, 3.8, 12.2, 1.2, 15.6, 2.3, 1.5)) return 2;                                       /* pale chest and belly */
+    if (cap(x, y, 4.2, 9.6, 4.4, 7.6, 1.6, 1.4) && x < 3.6) return 2;
+    return 1;
   };
-  const GX = 46, KX = 148, GS = 1.3, KS = 1.08;
-  const sil = (ux, up) => gateway((ux - GX) / GS, up / GS) ? 1 : roo((ux - KX) / KS, up / KS) ? 2 : 0;
+  const GX = 48, KX = 146, GS = 1.62, KS = 1.38;
+  const sil = (ux, up) => { const g = gateway((ux - GX) / GS, up / GS); if (g) return g; const r = roo((ux - KX) / KS, up / KS); return r ? r + 10 : 0; };
+  const paint = (c, edge, x, y) => {
+    if (c < 10) {                                /* the Gateway: basalt stone, golden where carved */
+      if (c === 2) return [(x + y) % 3 ? "%" : "#", [198, 158, 96]];
+      if (c === 3) return [(x + y) % 2 ? "+" : "=", [232, 196, 124]];
+      return edge ? ["@", [30, 24, 24]] : [((x * 7 + y * 13) % 4 === 0) ? "#" : "@", [72, 60, 54]];
+    }
+    c -= 10;                                     /* the kangaroo: red fur, pale chest and muzzle */
+    if (c === 4) return ["@", [18, 14, 14]];
+    if (c === 3) return ["%", [236, 140, 130]];
+    if (c === 2) return [((x * 3 + y * 5) % 3 === 0) ? "#" : "%", [240, 196, 140]];
+    return edge ? ["@", [100, 40, 22]] : [((x * 3 + y * 7) % 4 < 2) ? "#" : "@", [190, 80, 44]];
+  };
   const render = (cx, t) => {
-    const cxu = cx / k, SRu = 10;
+    const cxu = cx / k, SRu = 11;
     let out = "";
     for (let y = 0; y < ROWS; y++) {
       let run = "", cur = "";
       for (let x = 0; x < COLS; x++) {
         let ch = " ", col = null;
-        const ux = (x + .5) / k, up = gv - (y + .5) * AS / k;
+        const ux = (x + .5) * CW, up = gv - (y + .5) * CH;
         const dx = ux - cxu, d = Math.hypot(dx, up);
         if (y <= G) {
-          if (sil(ux, up)) { ch = ((x * 7 + y * 13) % 4 === 0) ? "#" : "@"; col = INK; }
+          const c = sil(ux, up);
+          if (c) {
+            const edge = !sil(ux - CW, up) || !sil(ux + CW, up) || !sil(ux, up + CH) || !sil(ux, up - CH);
+            [ch, col] = paint(c, edge, x, y);
+          }
           else if (d <= SRu) { const q = d / SRu; ch = q < .45 ? "@" : q < .75 ? "%" : "*"; col = mixc(SUN_A, SUN_B, q); }
-          else if (d > SRu + 1 && d < SRu + 9 && Math.abs(Math.sin(Math.atan2(up, dx) * 9)) > .94) { ch = d < SRu + 5 ? ":" : "."; col = [236, 170, 40]; }
-          else if (y < G - 12) {
-            const cl = Math.sin(x / k * .09 + y * 2.1 + 1.3) + Math.sin(x / k * .21 + y + 2.2);
-            if (cl > 1.55 && y > 1) { ch = "-"; col = [168, 196, 232]; }
+          else if (d > SRu + 1 && d < SRu + 10 && Math.abs(Math.sin(Math.atan2(up, dx) * 9)) > .94) { ch = d < SRu + 5 ? ":" : "."; col = [236, 170, 40]; }
+          else if (y < G - 30) {
+            const cl = Math.sin(x / k * .09 + y * CH * 1.15 + 1.3) + Math.sin(x / k * .21 + y * CH * .5 + 2.2);
+            if (cl > 1.55 && y > 2) { ch = "-"; col = [168, 196, 232]; }
           }
         } else {
-          const w = Math.sin(x / k * .33 + y * 1.9 + t * 1.5);
-          const refl = w > -.1 && sil(ux, -up);
-          if (refl) { ch = w > .5 ? "=" : "~"; col = [120, 108, 120]; }
-          else if (Math.abs(x - cx) < ((y - G) * 1.8 + 3) * k && w > -.3) { ch = w > .4 ? "=" : "-"; col = mixc([240, 150, 60], [240, 90, 70], (y - G) / (ROWS - G)); }
+          const w = Math.sin(x / k * .33 + (y - G) * CH * 1.05 + t * 1.5);
+          const c = w > -.1 ? sil(ux, -up) : 0;
+          if (c) { ch = w > .5 ? "=" : "~"; col = c < 10 ? [128, 112, 100] : [190, 116, 100]; }
+          else if (Math.abs(x - cx) < ((y - G) * CH + 3) * k && w > -.3) { ch = w > .4 ? "=" : "-"; col = mixc([240, 150, 60], [240, 90, 70], (y - G) / (ROWS - G)); }
           else if (w > .35) { ch = "~"; col = [90, 150, 225]; }
         }
         const c = col ? hex(col) : "";

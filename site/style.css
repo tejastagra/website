@@ -542,3 +542,4 @@ body[data-home] > .wrap{margin-top:auto;width:min(860px,90vw)}
 .flow{margin-top:18px !important}
 footer.none{display:none}
 .home .reach{justify-content:flex-start}
+.flow{font-weight:700}
