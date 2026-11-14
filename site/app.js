@@ -43,9 +43,9 @@ const $ = s => document.querySelector(s);
   const shuffled = (window.MUSIC || []).map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
   const music = shuffled.map(m => ({ c: "music", t: m.t, s: m.a, img: m.img, href: m.url }));
   const items = music.concat([
-    ["objects", "AirPods Pro 2", "Apple"],
-    ["objects", "MacBook Pro M4", "Apple"],
-    ["objects", "iPhone 17 Pro, white", "Apple"],
+    ["objects", "AirPods Pro 2", "Apple", "things/img/airpods-pro-2.jpg"],
+    ["objects", "MacBook Pro M4", "Apple", "things/img/macbook-pro-m4.jpg"],
+    ["objects", "iPhone 17 Pro, white", "Apple", "things/img/iphone-17-pro.jpg"],
     ["objects", "Apple Watch SE", "Apple"],
     ["objects", "French press", "IKEA"],
     ["tools", "Instinct", ""],
