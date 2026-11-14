@@ -234,6 +234,6 @@ const $ = s => document.querySelector(s);
     });
   };
   if (window.MUSIC) build();
-  else { const sc = document.createElement("script"); sc.src = base + "things/music.js?v=1"; sc.onload = build; document.head.appendChild(sc); }
+  else { const sc = document.createElement("script"); sc.src = base + "things/music.js?v=4"; sc.onload = build; document.head.appendChild(sc); }
 })();
 
