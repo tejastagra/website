@@ -343,3 +343,8 @@ h2.first{margin-top:96px}
 .fig figcaption{justify-content:center}
 
 .fig{width:min(48vw,760px)}
+
+.fig{width:min(52vw,820px)}
+.fig canvas{aspect-ratio:1.5}
+.hero .stmt{max-width:min(520px,36vw)}
+@media(max-width:820px){.fig{width:90vw}.hero .stmt{max-width:88vw}}

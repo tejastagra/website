@@ -206,91 +206,88 @@ const $ = s => document.querySelector(s);
   }
 })();
 
-/* home: the circuit that capital travels. A hairline schematic with pulses of flow. */
+/* home: the route so far, drawn as a hairline circuit with pulses of flow. */
 (() => {
   const cv = $("#fig");
   if (!cv) return;
   const ctx = cv.getContext("2d");
-  const INK = "rgba(27,26,24,.85)", SOFT = "rgba(27,26,24,.32)", BLUE = "#0071e3";
-  let W = 0, H = 0, raf = 0, visible = true, t0 = performance.now();
-  const rnd = n => Math.floor(Math.random() * n);
-  const ys = [.16, .38, .62, .84];
-  const outlier = rnd(4); let dead = rnd(4); if (dead === outlier) dead = (dead + 1) % 4;
+  const INK = "rgba(27,26,24,.85)", SOFT = "rgba(27,26,24,.34)", MUTE = "rgba(27,26,24,.55)", BLUE = "#0071e3";
+  let W = 0, H = 0, PAD = 28, raf = 0, visible = true, geo = null;
+  const t0 = performance.now();
   const P = (u, v) => [PAD + u * (W - 2 * PAD), PAD + v * (H - 2 * PAD)];
-  let PAD = 28;
-  const chamfer = (pts, r = 9) => {
+  const chamfer = (pts, r = 10) => {
     const out = [pts[0]];
     for (let i = 1; i < pts.length - 1; i++) {
       const a = pts[i - 1], b = pts[i], c = pts[i + 1];
       const d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
       const k = Math.min(r, d1 / 2, d2 / 2);
-      out.push([b[0] - (b[0] - a[0]) / d1 * k, b[1] - (b[1] - a[1]) / d1 * k]);
-      out.push([b[0] + (c[0] - b[0]) / d2 * k, b[1] + (c[1] - b[1]) / d2 * k]);
+      out.push([b[0] - (b[0] - a[0]) / d1 * k, b[1] - (b[1] - a[1]) / d1 * k], [b[0] + (c[0] - b[0]) / d2 * k, b[1] + (c[1] - b[1]) / d2 * k]);
     }
     out.push(pts[pts.length - 1]); return out;
   };
-  const stroke = (pts, style, w, dash) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.strokeStyle = style; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
+  const stroke = (pts, style, w) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.strokeStyle = style; ctx.lineWidth = w; ctx.stroke(); };
   const lengths = pts => { const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return L; };
   const at = (pts, L, s) => { s = Math.max(0, Math.min(L[L.length - 1] - .001, s)); let i = 1; while (L[i] < s) i++; const k = (s - L[i - 1]) / (L[i] - L[i - 1] || 1); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k]; };
-  let geo = null;
+  const tracks = [
+    { y: .17, t: "ENTREPRENEURSHIP", s: "founded a club" },
+    { y: .5, t: "TECHNOLOGY", s: "computing, AI, security" },
+    { y: .83, t: "COMMUNICATION", s: "a blog, research" }
+  ];
   const build = () => {
-    PAD = Math.max(22, W * .05);
-    const lp = P(.06, .5), fl = P(.30, .5), fr = P(.40, .5), ret = P(.92, .5);
-    const back = chamfer([ret, P(.96, .5), P(.96, .95), P(.06, .95), P(.06, .5)], 12);
-    const branches = ys.map(y => ({
-      y,
-      out: chamfer([fr, P(.47, .5), P(.47, y), P(.64, y)], 10),
-      tail: chamfer([P(.64, y), P(.82, y), P(.82, .5), ret], 10)
+    PAD = Math.max(24, W * .05);
+    const mum = P(.06, .5), al = P(.22, .5), ar = P(.34, .5), vc = P(.92, .5);
+    const bx = .62, busx = .8;
+    const bs = tracks.map(k => ({
+      node: P(bx, k.y),
+      out: chamfer([ar, P(.42, .5), P(.42, k.y), P(bx, k.y)], 11),
+      tail: chamfer([P(bx, k.y), P(busx, k.y), P(busx, .5), vc], 11)
     }));
-    geo = { lp, fl, fr, ret, back, branches, node: ys.map(y => P(.64, y)) };
-    geo.routes = branches.map((b, i) => {
-      const lead = [lp, fl], pts = i === dead ? lead.concat(b.out) : lead.concat(b.out, b.tail.slice(1), back.slice(1));
-      const L = lengths(pts); return { pts, L, i };
-    });
+    geo = { mum, al, ar, vc, bs };
+    geo.routes = bs.map(b => { const pts = [mum, al].concat(b.out, b.tail.slice(1)); return { pts, L: lengths(pts) }; });
   };
   const size = () => { const dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); build(); };
-  const label = (s, x, y, align = "left", c = INK) => { ctx.fillStyle = c; ctx.textAlign = align; ctx.font = "10px Inter, system-ui, sans-serif"; ctx.letterSpacing = ".08em"; ctx.lineWidth = 4; ctx.strokeStyle = "#fff"; ctx.strokeText(s, x, y); ctx.fillText(s, x, y); };
+  const text = (s, x, y, o = {}) => {
+    ctx.font = (o.size || 10) + "px Inter, system-ui, sans-serif"; ctx.letterSpacing = o.ls || ".08em"; ctx.textAlign = o.align || "center";
+    ctx.lineWidth = 4; ctx.strokeStyle = "#fff"; ctx.strokeText(s, x, y); ctx.fillStyle = o.color || INK; ctx.fillText(s, x, y);
+  };
   const ring = (p, r, c = INK, w = 1.2) => { ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(); };
   const draw = now => {
     ctx.clearRect(0, 0, W, H);
     const g = geo;
-    /* traces */
-    stroke([g.lp, g.fl], INK, 1.1);
-    g.branches.forEach((b, i) => {
-      const hot = i === outlier, gone = i === dead;
-      stroke(b.out, hot ? BLUE : INK, hot ? 1.8 : 1);
-      stroke(b.tail, hot ? BLUE : SOFT, hot ? 2 : .9, gone ? [3, 4] : null);
-    });
-    stroke(g.back, BLUE, 1.2);
-    /* arrowhead into LPs */
-    const a = g.lp; ctx.beginPath(); ctx.moveTo(a[0] - 4, a[1] + 14); ctx.lineTo(a[0], a[1] + 8); ctx.lineTo(a[0] + 4, a[1] + 14); ctx.strokeStyle = BLUE; ctx.lineWidth = 1.2; ctx.stroke();
-    /* fund block */
-    ctx.beginPath(); ctx.rect(g.fl[0], g.fl[1] - (H - 2 * PAD) * .12, g.fr[0] - g.fl[0], (H - 2 * PAD) * .24); ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke();
-    label("FUND", (g.fl[0] + g.fr[0]) / 2, g.fl[1] + 3.5, "center");
-    /* nodes */
-    ring(g.lp, 5);
-    g.node.forEach((p, i) => ring(p, 5, i === outlier ? BLUE : INK, i === outlier ? 1.8 : 1.2));
-    ring(g.ret, 5);
-    /* labels */
-    label("LIMITED PARTNERS", g.lp[0] - 6, g.lp[1] - 16, "left");
-    label("PORTFOLIO", g.node[0][0], g.node[0][1] - 16, "center");
-    label("RETURNS", g.ret[0], g.ret[1] - 16, "center");
-    label("DISTRIBUTIONS", P(.5, .95)[0], g.back[g.back.length - 2][1] - 8, "center", BLUE);
-    label("OUTLIER", g.node[outlier][0], g.node[outlier][1] - 13, "center", BLUE);
-    label("WRITTEN OFF", g.node[dead][0], g.node[dead][1] - 13, "center", "rgba(27,26,24,.55)");
-    /* pulses of flow */
+    stroke([g.mum, g.al], INK, 1.1);
+    g.bs.forEach(b => { stroke(b.out, INK, 1); stroke(b.tail, BLUE, 1.4); });
+    /* pulses */
     if (now !== undefined) {
       const el = (now - t0) / 1000;
-      g.routes.forEach(r => {
-        const total = r.L[r.L.length - 1], hot = r.i === outlier, n = hot ? 7 : 3, v = hot ? 95 : 70;
+      g.routes.forEach((r, j) => {
+        const total = r.L[r.L.length - 1], n = 4;
         for (let k = 0; k < n; k++) {
-          const s = (el * v + k * total / n) % total;
-          const p = at(r.pts, r.L, s), q = at(r.pts, r.L, s - 12);
+          const s = (el * 78 + k * total / n + j * 37) % total;
+          const p = at(r.pts, r.L, s), q = at(r.pts, r.L, s - 13);
           ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(p[0], p[1]);
-          ctx.strokeStyle = hot ? "rgba(0,113,227,.95)" : "rgba(27,26,24,.55)"; ctx.lineWidth = hot ? 2.2 : 1.4; ctx.lineCap = "round"; ctx.stroke(); ctx.lineCap = "butt";
+          ctx.strokeStyle = "rgba(0,113,227,.95)"; ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.stroke(); ctx.lineCap = "butt";
         }
       });
     }
+    /* ANU block */
+    const bh = (H - 2 * PAD) * .2;
+    ctx.beginPath(); ctx.rect(g.al[0], g.al[1] - bh / 2, g.ar[0] - g.al[0], bh); ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke();
+    text("ANU", (g.al[0] + g.ar[0]) / 2, g.al[1] + 3.5);
+    text("2023", (g.al[0] + g.ar[0]) / 2, g.al[1] - bh / 2 - 9, { color: MUTE });
+    text("computing, finance", (g.al[0] + g.ar[0]) / 2, g.al[1] + bh / 2 + 16, { size: 10.5, ls: ".01em", color: MUTE });
+    /* nodes and labels */
+    ring(g.mum, 5);
+    text("MUMBAI", g.mum[0], g.mum[1] - 16);
+    text("school, 2021", g.mum[0], g.mum[1] + 21, { size: 10.5, ls: ".01em", color: MUTE });
+    g.bs.forEach((b, i) => {
+      ring(b.node, 5);
+      text(tracks[i].t, b.node[0], b.node[1] - 14);
+      text(tracks[i].s, b.node[0], b.node[1] + 20, { size: 10.5, ls: ".01em", color: MUTE });
+    });
+    ring(g.vc, 7, BLUE, 2);
+    text("DEEP TECH VC", g.vc[0], g.vc[1] - 18, { color: BLUE });
+    text("Significant Ventures", g.vc[0], g.vc[1] + 25, { size: 10.5, ls: ".01em", color: MUTE });
+    text("2025, now", g.vc[0], g.vc[1] + 40, { size: 10.5, ls: ".01em", color: MUTE });
   };
   const loop = now => { draw(now); raf = visible ? requestAnimationFrame(loop) : 0; };
   size(); draw();
