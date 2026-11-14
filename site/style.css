@@ -589,3 +589,6 @@ header:not(.hh) nav a{font-size:16px}
 .home .about{margin-left:0;margin-right:0}
 .home .reach,.home .reach .c-br,.home .c-br .clock{justify-content:flex-start}
 .home .about::before{left:0;transform:none}
+
+/* nav and wordmark one size */
+header:not(.hh) .mark,header:not(.hh) nav a{font-size:15px}
