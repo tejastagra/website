@@ -151,13 +151,12 @@ const $ = s => document.querySelector(s);
   const f = document.querySelector("footer");
   const s = [...document.scripts].find(x => /app\.js/.test(x.src));
   if (!f || !s) return;
-  const onHome = document.body.hasAttribute("data-home"), onThings = !!$("#grid");
   const base = s.src.replace(/app\.js.*$/, "");
 
   /* a sunrise over hills and water, drawn in coloured characters across the full width. The sun follows the cursor. */
   const pre = document.createElement("pre");
   pre.className = "flow"; pre.setAttribute("aria-hidden", "true");
-  f.parentNode.insertBefore(pre, f);
+  f.parentNode.appendChild(pre);
   const small = innerWidth < 720;
   const COLS = small ? 100 : 200, ROWS = small ? 22 : 30;
   pre.style.setProperty("--cols", COLS);
@@ -193,7 +192,7 @@ const $ = s => document.querySelector(s);
         run += ch;
       }
       if (run) out += cur ? `<i style="color:${cur}">${run}</i>` : run;
-      out += "\n";
+      out += y < ROWS - 1 ? "\n" : "";
     }
     pre.innerHTML = out;
   };
@@ -205,35 +204,5 @@ const $ = s => document.querySelector(s);
     const step = () => { cx += (tgt - cx) * .1; t += .05; render(cx, t); raf = Math.abs(tgt - cx) > .3 ? requestAnimationFrame(step) : 0; };
     addEventListener("pointermove", e => { tgt = COLS * (.1 + .8 * e.clientX / innerWidth); if (!raf) raf = requestAnimationFrame(step); });
   }
-
-  /* the cover strip (not on home or Things) */
-  if (onHome || onThings) return;
-  const wrap = document.createElement("div");
-  wrap.className = "covers-foot";
-  wrap.innerHTML = '<div class="strip" id="strip"></div><div class="strip-cap"><span>Covers from my music: hover to swap, click to open on Apple Music.</span><a href="' + base + 'things.html#music">All music ↗</a></div>';
-  f.parentNode.insertBefore(wrap, f);
-  const build = () => {
-    const m = (window.MUSIC || []).filter(x => x.img);
-    if (!m.length) return;
-    const strip = wrap.querySelector(".strip"), N2 = innerWidth < 720 ? 8 : 12;
-    strip.style.setProperty("--n", N2);
-    const order = m.map((_, i) => i).sort(() => Math.random() - .5);
-    const shown = order.slice(0, N2), pool = order.slice(N2);
-    const esc = t => t.replace(/"/g, "&quot;");
-    strip.innerHTML = shown.map(i => `<button type="button" aria-label="${esc(m[i].t)} on Apple Music"><img src="${base}${m[i].img}" alt=""><img class="off" alt=""></button>`).join("");
-    [...strip.children].forEach((b, k) => {
-      let cur = shown[k];
-      b.addEventListener("click", () => window.open(m[cur].url, "_blank", "noopener"));
-      b.addEventListener("pointerenter", () => {
-        if (!pool.length) return;
-        const next = pool.shift(); pool.push(cur);
-        const im = b.querySelectorAll("img");
-        im[1].src = base + m[next].img; im[1].classList.remove("off");
-        setTimeout(() => { im[0].src = base + m[next].img; im[1].classList.add("off"); cur = next; b.setAttribute("aria-label", m[next].t + " on Apple Music"); }, 520);
-      });
-    });
-  };
-  if (window.MUSIC) build();
-  else { const sc = document.createElement("script"); sc.src = base + "things/music.js?v=4"; sc.onload = build; document.head.appendChild(sc); }
 })();
 
