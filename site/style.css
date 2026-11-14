@@ -498,3 +498,6 @@ header:not(.hh) nav a{font-size:14px;color:var(--mute);padding:5px 12px}
 header:not(.hh) nav a:hover{background:#efeeec;color:var(--ink)}
 header:not(.hh) nav a[aria-current]{background:none;color:var(--ink)}
 @media(max-width:560px){header:not(.hh) .mark{display:none}header:not(.hh){justify-content:flex-end}}
+
+.home .reach{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.home header{margin-bottom:84px}
