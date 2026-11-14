@@ -206,3 +206,103 @@ const $ = s => document.querySelector(s);
   }
 })();
 
+
+/* home: jelly objects you can pick up, throw and watch bounce */
+(() => {
+  const host = $("#jellies"), hero = $("#hero");
+  if (!host || !hero) return;
+  const ids = [0];
+  const gradient = (id, c1, c2) => `<linearGradient id="g${id}" x1=".15" y1=".05" x2=".85" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;
+  const shapes = {
+    heart: '<path d="M50 90C8 60 4 32 22 19 37 9 50 21 50 30 50 21 63 9 78 19 96 32 92 60 50 90Z"/>',
+    star: '<path d="M50 8 61 38 93 38 67 57 77 89 50 70 23 89 33 57 7 38 39 38Z" stroke-linejoin="round" stroke-width="6" stroke="currentColor"/>',
+    globe: '<circle cx="50" cy="50" r="42"/>',
+    vinyl: '<circle cx="50" cy="50" r="42"/>',
+    flower: '<g><circle cx="50" cy="22" r="20"/><circle cx="76" cy="41" r="20"/><circle cx="66" cy="72" r="20"/><circle cx="34" cy="72" r="20"/><circle cx="24" cy="41" r="20"/><circle cx="50" cy="50" r="20"/></g>',
+    bean: '<path d="M30 14C54 6 86 22 86 52 86 84 52 94 34 82 14 70 22 52 36 46 50 40 38 28 22 28 12 28 14 17 30 14Z"/>'
+  };
+  const extras = {
+    globe: '<g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"><ellipse cx="50" cy="50" rx="18" ry="42"/><path d="M8 50H92M14 30H86M14 70H86"/></g>',
+    vinyl: '<g fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1.4"><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="24"/></g><circle cx="50" cy="50" r="13" fill="#e8553d"/><circle cx="50" cy="50" r="2.6" fill="#fff"/>',
+    flower: '<circle cx="50" cy="50" r="9" fill="#fff" fill-opacity=".55"/>'
+  };
+  const make = (shape, c1, c2) => {
+    const id = ids[0]++;
+    const els = shapes[shape];
+    return `<svg viewBox="0 0 100 100" style="color:${c2};filter:drop-shadow(0 12px 10px rgba(0,0,0,.2))"><defs>${gradient(id, c1, c2)}<clipPath id="c${id}">${els}</clipPath><filter id="b${id}"><feGaussianBlur stdDeviation="2.4"/></filter></defs>
+      <g fill="url(#g${id})">${els}</g>
+      <g clip-path="url(#c${id})">${extras[shape] || ""}
+        <g fill="none" stroke="#000" stroke-opacity=".2" stroke-width="8">${els.replace(/fill="[^"]*"/g, "")}</g>
+        <ellipse cx="34" cy="27" rx="21" ry="9" fill="#fff" opacity=".7" filter="url(#b${id})" transform="rotate(-28 34 27)"/>
+        <ellipse cx="70" cy="80" rx="14" ry="5" fill="#fff" opacity=".22" filter="url(#b${id})" transform="rotate(-28 70 80)"/>
+      </g></svg>`;
+  };
+  const spec = [
+    ["heart", "#ff8fa8", "#e0264f", 47, 33, -12],
+    ["vinyl", "#4a4a4a", "#0b0b0b", 40, 56, 8],
+    ["flower", "#ffe27a", "#f0a30a", 52, 58, 14],
+    ["globe", "#8fc2ff", "#2560d6", 59, 40, -6],
+    ["star", "#9be8b0", "#17a05a", 45, 70, 10],
+    ["bean", "#d9b8ff", "#8a4fe0", 57, 72, -16]
+  ];
+  const items = spec.map((s, i) => {
+    const el = document.createElement("div");
+    el.className = "jelly";
+    el.innerHTML = make(s[0], s[1], s[2]);
+    el.style.left = s[3] + "%"; el.style.top = s[4] + "%";
+    el.style.setProperty("--r", s[5] + "deg"); el.style.setProperty("--d", (-i * .8) + "s");
+    el.style.marginLeft = "-5.5vw";
+    host.appendChild(el);
+    return { el, x: 0, y: 0, vx: 0, vy: 0, held: false, r: s[5] };
+  });
+  const apply = o => { o.el.style.setProperty("--x", o.x + "px"); o.el.style.setProperty("--y", o.y + "px"); o.el.style.setProperty("--r", o.r + "deg"); };
+  let raf = 0, last = 0;
+  const bounds = o => {
+    const hr = hero.getBoundingClientRect(), er = o.el.getBoundingClientRect();
+    const baseL = er.left - o.x, baseT = er.top - o.y;
+    return { minX: hr.left + 6 - baseL, maxX: hr.right - 6 - er.width - baseL, minY: hr.top + 6 - baseT, maxY: hr.bottom - 6 - er.height - baseT };
+  };
+  const tick = ts => {
+    const dt = Math.min(32, ts - (last || ts)) / 16.7; last = ts;
+    let moving = false;
+    items.forEach(o => {
+      if (o.held) return;
+      if (Math.abs(o.vx) < .05 && Math.abs(o.vy) < .05) { o.vx = o.vy = 0; return; }
+      const b = bounds(o);
+      o.x += o.vx * dt; o.y += o.vy * dt;
+      if (o.x < b.minX) { o.x = b.minX; o.vx *= -.6; }
+      if (o.x > b.maxX) { o.x = b.maxX; o.vx *= -.6; }
+      if (o.y < b.minY) { o.y = b.minY; o.vy *= -.6; }
+      if (o.y > b.maxY) { o.y = b.maxY; o.vy *= -.6; o.vx *= .9; }
+      o.vx *= Math.pow(.965, dt); o.vy = o.vy * Math.pow(.965, dt) + .28 * dt * (o.y < b.maxY ? 1 : 0);
+      o.r += o.vx * .6 * dt;
+      apply(o); moving = true;
+    });
+    last = moving ? ts : 0;
+    raf = moving ? requestAnimationFrame(tick) : 0;
+  };
+  const hint = hero.querySelector(".hint-drag");
+  items.forEach(o => {
+    let px, py, hist = [];
+    o.el.addEventListener("pointerdown", e => {
+      o.el.setPointerCapture(e.pointerId); o.held = true; o.el.classList.add("drag");
+      px = e.clientX; py = e.clientY; hist = []; o.vx = o.vy = 0;
+      if (hint) hint.classList.add("gone");
+    });
+    o.el.addEventListener("pointermove", e => {
+      if (!o.held) return;
+      const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+      o.x += dx; o.y += dy; hist.push([performance.now(), dx, dy]); if (hist.length > 5) hist.shift();
+      apply(o);
+    });
+    const up = () => {
+      if (!o.held) return;
+      o.held = false; o.el.classList.remove("drag");
+      const now = performance.now(), rec = hist.filter(h => now - h[0] < 90);
+      o.vx = rec.reduce((s, h) => s + h[1], 0) / Math.max(1, rec.length);
+      o.vy = rec.reduce((s, h) => s + h[2], 0) / Math.max(1, rec.length);
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    o.el.addEventListener("pointerup", up); o.el.addEventListener("pointercancel", up);
+  });
+})();
