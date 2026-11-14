@@ -240,7 +240,8 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 @media(max-width:720px){header{margin-bottom:56px}h2{margin-top:72px}}
 
 /* footer: tower art and cover strip */
-.flow{display:block;width:100vw;height:clamp(150px,22vw,260px);margin:128px 0 0 calc(50% - 50vw)}
+.flow{display:block;width:100vw;margin:128px 0 0 calc(50% - 50vw);white-space:pre;overflow:hidden;text-align:left;font-family:ui-monospace,"SF Mono",Menlo,monospace;line-height:1.1;user-select:none;pointer-events:none}
+.flow i{font-style:normal}
 .covers-foot{margin-top:56px}
 .flow + footer{margin-top:48px}
 .strip{display:grid;grid-template-columns:repeat(var(--n,12),1fr);gap:10px}

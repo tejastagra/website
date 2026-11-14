@@ -153,40 +153,45 @@ const $ = s => document.querySelector(s);
   const onHome = document.body.hasAttribute("data-home"), onThings = !!$("#grid");
   const base = s.src.replace(/app\.js.*$/, "");
 
-  /* the line field */
-  const cv = document.createElement("canvas");
-  cv.className = "flow"; cv.setAttribute("aria-hidden", "true");
-  f.parentNode.insertBefore(cv, f);
-  const ctx = cv.getContext("2d");
-  const palette = ["#1b1a18", "#e8553d", "#d98a00", "#1f9d62", "#3b7ddd", "#c2417f"];
-  const N = 46, R = Math.random;
-  const waves = Array.from({ length: 3 }, () => ({ f: .0016 + R() * .0045, p: R() * 6.28, a: 18 + R() * 34, v: (R() < .5 ? -1 : 1) * (.15 + R() * .25) }));
-  const hueAt = u => { const x = u * (palette.length - 1), i = Math.floor(x), t = x - i; return [palette[i], palette[Math.min(i + 1, palette.length - 1)], t]; };
-  const mix = (c1, c2, t) => { const p = c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)); const A = p(c1), B = p(c2); return "rgb(" + A.map((v, k) => Math.round(v + (B[k] - v) * t)).join(",") + ")"; };
-  let W = 0, H = 0, dpr = 1, mx = .5, tgt = .5, t = 0, raf = 0, visible = false;
-  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  const draw = () => {
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = 1.1;
-    for (let i = 0; i < N; i++) {
-      const u = i / (N - 1), [c1, c2, k] = hueAt(u);
-      ctx.strokeStyle = mix(c1, c2, k); ctx.globalAlpha = .5;
-      ctx.beginPath();
-      for (let x = 0; x <= W; x += 6) {
-        let y = H * (.18 + .64 * u);
-        for (const w of waves) y += w.a * Math.sin(x * w.f + w.p + t * w.v + u * 2.4 + (mx - .5) * 1.2) * (.45 + .55 * Math.sin(u * Math.PI));
-        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  /* generative character art across the full width: coloured characters, like the earlier tower piece */
+  const pre = document.createElement("pre");
+  pre.className = "flow"; pre.setAttribute("aria-hidden", "true");
+  f.parentNode.insertBefore(pre, f);
+  const COLS = innerWidth < 720 ? 96 : 200, ROWS = innerWidth < 720 ? 18 : 28;
+  pre.style.setProperty("--cols", COLS);
+  const R = Math.random, ramp = " .,:;-=+*#%@";
+  const pal = [[27, 26, 24], [232, 85, 61], [217, 138, 0], [31, 157, 98], [59, 125, 221], [194, 65, 127]];
+  const P = { p1: R() * 6.28, p2: R() * 6.28, p3: R() * 6.28, p4: R(), a1: 7 + R() * 9, b1: 2 + R() * 3, c1: 1.2 + R() * 1.6, a2: 5 + R() * 7, b2: 4 + R() * 6 };
+  const col = t => { t = ((t % 1) + 1) % 1; const x = t * (pal.length - 1), i = Math.floor(x), k = x - i, A = pal[i], B = pal[Math.min(i + 1, pal.length - 1)]; return A.map((v, n) => Math.round((v + (B[n] - v) * k) / 36) * 36); };
+  const render = shift => {
+    let out = "";
+    for (let y = 0; y < ROWS; y++) {
+      const v = y / (ROWS - 1), env = Math.pow(Math.sin(v * Math.PI), .7);
+      let run = "", cur = "";
+      for (let x = 0; x < COLS; x++) {
+        const u = x / (COLS - 1);
+        const a = Math.sin(u * P.a1 + Math.sin(v * P.b1 * 3 + P.p3 + shift) * P.c1 + P.p1 + shift * .6);
+        const b = Math.sin(v * P.a2 + u * P.b2 + P.p2 - shift * .7);
+        const val = (a + b) / 4 + .5;
+        const idx = Math.floor(val * env * (ramp.length - 1) * 1.25);
+        const ch = ramp[Math.min(ramp.length - 1, Math.max(0, idx))];
+        let c = "";
+        if (ch !== " ") { const [r, g, bl] = col(u + P.p4 + val * .22); c = "#" + [r, g, bl].map(n => Math.min(255, n).toString(16).padStart(2, "0")).join(""); }
+        if (c !== cur) { if (run) out += cur ? `<i style="color:${cur}">${run}</i>` : run; run = ""; cur = c; }
+        run += ch;
       }
-      ctx.stroke();
+      if (run) out += cur ? `<i style="color:${cur}">${run}</i>` : run;
+      out += "\n";
     }
-    ctx.globalAlpha = 1;
+    pre.innerHTML = out;
   };
-  const loop = () => { mx += (tgt - mx) * .05; t += .012; draw(); raf = visible ? requestAnimationFrame(loop) : 0; };
-  size(); draw();
-  addEventListener("resize", () => { size(); draw(); });
+  const fit = () => { pre.style.fontSize = (document.documentElement.clientWidth / (COLS * .6)) + "px"; };
+  fit(); addEventListener("resize", fit);
+  let shift = 0, tgt = 0, raf = 0;
+  render(0);
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
-    addEventListener("pointermove", e => { tgt = e.clientX / innerWidth; });
-    new IntersectionObserver(en => { visible = en[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
+    const step = () => { shift += (tgt - shift) * .12; render(shift); raf = Math.abs(tgt - shift) > .004 ? requestAnimationFrame(step) : 0; };
+    addEventListener("pointermove", e => { tgt = (e.clientX / innerWidth - .5) * 1.6; if (!raf) raf = requestAnimationFrame(step); });
   }
 
   /* the cover strip (not on home or Things) */
