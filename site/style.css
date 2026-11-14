@@ -170,3 +170,5 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .feat b{display:block;font-weight:500}
 .feat small{display:block;color:var(--mute);font-size:14px;line-height:1.5;margin-top:2px}
 .feat .year:first-child{margin-top:0}
+.feat a:not([href]){cursor:default}
+.feat a:not([href]):active{transform:none}
