@@ -206,78 +206,88 @@ const $ = s => document.querySelector(s);
   }
 })();
 
-/* home: a field of ventures drawn as hairlines. Most end early, one compounds. */
+/* home: an exploded technical drawing of a computer, in hairlines */
 (() => {
   const cv = $("#fig");
   if (!cv) return;
   const ctx = cv.getContext("2d");
-  const rnd = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
-  const N = 46, T = 140;
-  let W = 0, H = 0, paths = [], best = 0, p = 1, raf = 0, visible = true;
-  const make = () => {
-    paths = [];
-    for (let i = 0; i < N; i++) {
-      const pts = [0]; let x = 0;
-      const mu = -.006 + Math.random() * .004, sg = .05 + Math.random() * .05;
-      for (let k = 1; k < T; k++) {
-        x += mu + sg * rnd() * .6;
-        if (Math.random() < .012) x += .22 + Math.random() * .3;
-        if (x < -1.6) break;                  /* the company ends here */
-        pts.push(x);
-      }
-      paths.push(pts);
-    }
-    let bi = 0, bv = -9;
-    paths.forEach((pt, i) => { if (pt.length === T && pt[T - 1] > bv) { bv = pt[T - 1]; bi = i; } });
-    best = bi;
+  const INK = "rgba(27,26,24,.85)", SOFT = "rgba(27,26,24,.38)", BLUE = "#0071e3";
+  let W = 0, H = 0, S = 1, OX = 0, OY = 0, e = 1, tgt = 1, t = 0, raf = 0, visible = true;
+  const A = 200, B = 140;               /* footprint of every layer */
+  const pt = (x, y, z) => [OX + (x - y) * .866 * S, OY + (x + y) * .5 * S - z * S];
+  const poly = (pts, fill, stroke, lw = .9, dash) => {
+    ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); }
+  };
+  const quad = (x, y, w, d, z, fill, stroke, lw) => poly([pt(x, y, z), pt(x + w, y, z), pt(x + w, y + d, z), pt(x, y + d, z)], fill, stroke, lw);
+  const line = (a, b, stroke, lw = .9, dash) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
+  const slab = (x, y, w, d, z, th, fill = "#fff") => {
+    poly([pt(x, y + d, z), pt(x + w, y + d, z), pt(x + w, y + d, z + th), pt(x, y + d, z + th)], fill, INK);       /* front left */
+    poly([pt(x + w, y + d, z), pt(x + w, y, z), pt(x + w, y, z + th), pt(x + w, y + d, z + th)], fill, INK);       /* front right */
+    quad(x, y, w, d, z + th, fill, INK);                                                                           /* top */
+  };
+  const labels = [];
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    const gap = 52 * e, th = 5;
+    const zs = [0, 1, 2, 3, 4].map(i => i * gap);
+    /* assembly lines */
+    [[0, 0], [A, 0], [A, B], [0, B]].forEach(([x, y]) => line(pt(x, y, zs[0] + th), pt(x, y, zs[4]), SOFT, .7, [3, 4]));
+    labels.length = 0;
+    /* 0 enclosure */
+    slab(0, 0, A, B, zs[0], th);
+    [[10, 10], [A - 14, 10], [A - 14, B - 14], [10, B - 14]].forEach(([x, y]) => quad(x, y, 4, 4, zs[0] + th, null, SOFT, .8));
+    labels.push(["05  ENCLOSURE", pt(A, B / 2, zs[0] + th / 2)]);
+    /* 1 battery */
+    slab(0, 0, A, B, zs[1], th);
+    for (let c = 0; c < 3; c++) quad(14, 14 + c * 38, A - 28, 32, zs[1] + th, null, INK, .8);
+    for (let c = 0; c < 3; c++) for (let k = 1; k < 5; k++) { const x = 14 + k * (A - 28) / 5; line(pt(x, 14 + c * 38, zs[1] + th), pt(x, 46 + c * 38, zs[1] + th), SOFT, .6); }
+    labels.push(["04  BATTERY", pt(A, B / 2, zs[1] + th / 2)]);
+    /* 2 logic board */
+    slab(0, 0, A, B, zs[2], th);
+    const zb = zs[2] + th;
+    quad(12, 12, A - 24, B - 24, zb, null, SOFT, .8);
+    [[24, 20, 34, 6], [24, 40, 60, 6], [100, 20, 70, 6], [120, 100, 50, 6], [30, 110, 40, 6]].forEach(([x, y, w, d]) => quad(x, y, w, d, zb, null, SOFT, .7));
+    [[60, 30], [60, 60], [140, 60], [150, 110]].forEach(([x, y]) => quad(x, y, 18, 12, zb, null, INK, .8));
+    slab(84, 50, 40, 40, zb, 6, "#fff");
+    quad(92, 58, 24, 24, zb + 6, null, BLUE, 1.2);
+    labels.push(["03  LOGIC BOARD", pt(A, B / 2, zs[2] + th / 2), true]);
+    /* 3 keyboard */
+    slab(0, 0, A, B, zs[3], th);
+    const zk = zs[3] + th;
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 13; c++) quad(10 + c * 14.4, 10 + r * 11.6, 11.4, 9, zk, null, INK, .7);
+    quad(62, 78, 76, 52, zk, null, INK, .9);
+    labels.push(["02  KEYBOARD", pt(A, B / 2, zs[3] + th / 2)]);
+    /* 4 display */
+    slab(0, 0, A, B, zs[4], 3);
+    const zd = zs[4] + 3;
+    quad(8, 8, A - 16, B - 16, zd, null, INK, .8);
+    quad(14, 18, A - 28, B - 32, zd, null, SOFT, .7);
+    quad(A / 2 - 3, 11, 6, 3, zd, null, INK, .7);
+    labels.push(["01  DISPLAY", pt(A, B / 2, zs[4] + 1.5)]);
+    /* labels with leader lines */
+    const lx = W - 118;
+    ctx.font = "10px Inter, system-ui, sans-serif"; ctx.letterSpacing = ".08em"; ctx.textAlign = "left";
+    const ys = labels.map(l => l[1][1]);
+    labels.forEach(([txt, p, hot], i) => {
+      const y = p[1];
+      const c = hot ? BLUE : INK;
+      line([p[0] + 6, y], [lx - 8, y], hot ? BLUE : SOFT, hot ? 1 : .7);
+      ctx.fillStyle = c; ctx.fillText(txt, lx, y + 3.5);
+    });
   };
   const size = () => {
     const dpr = Math.min(2, devicePixelRatio || 1);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    S = Math.min(W * .0021, H * .0019); OX = W * .04 + B * .866 * S; OY = H - 18 - (A + B) * .5 * S;
   };
-  const draw = () => {
-    ctx.clearRect(0, 0, W, H);
-    const L = 34, B = H - 30, Tp = 22, Rr = W - 30;
-    let lo = -1.7, hi = 0;
-    paths.forEach(pt => pt.forEach(v => { if (v > hi) hi = v; }));
-    hi = Math.max(hi, 1.2);
-    const X = k => L + (k / (T - 1)) * (Rr - L), Y = v => B - ((v - lo) / (hi - lo)) * (B - Tp);
-    /* axes and the cost line */
-    ctx.strokeStyle = "rgba(27,26,24,.35)"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L, B); ctx.lineTo(Rr, B); ctx.stroke();
-    ctx.strokeStyle = "rgba(27,26,24,.22)"; ctx.setLineDash([2, 4]);
-    ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(Rr, Y(0)); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = "rgba(27,26,24,.55)"; ctx.font = "10px Inter, system-ui, sans-serif"; ctx.letterSpacing = ".04em";
-    const lab = (s, x, y) => { ctx.lineWidth = 4; ctx.strokeStyle = "#fff"; ctx.strokeText(s, x, y); ctx.fillText(s, x, y); };
-    ctx.textAlign = "left"; lab("COST", L + 6, Y(0) - 6);
-    ctx.fillText("VALUE, LOG SCALE", L + 6, 12);
-    ctx.textAlign = "right"; ctx.fillText("TIME", Rr, B + 20);
-    const upto = Math.floor(p * (T - 1));
-    paths.forEach((pt, i) => {
-      if (i === best) return;
-      ctx.strokeStyle = "rgba(27,26,24,.42)"; ctx.lineWidth = .8;
-      ctx.beginPath();
-      const n = Math.min(pt.length - 1, upto);
-      for (let k = 0; k <= n; k++) { const x = X(k), y = Y(pt[k]); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.stroke();
-      if (pt.length - 1 <= upto) { const k = pt.length - 1; ctx.strokeStyle = "rgba(27,26,24,.6)"; ctx.beginPath(); ctx.moveTo(X(k), Y(pt[k]) - 3); ctx.lineTo(X(k), Y(pt[k]) + 3); ctx.stroke(); }
-    });
-    const bp = paths[best], n = Math.min(bp.length - 1, upto);
-    ctx.strokeStyle = "#0071e3"; ctx.lineWidth = 1.6; ctx.lineJoin = "round";
-    ctx.beginPath();
-    for (let k = 0; k <= n; k++) { const x = X(k), y = Y(bp[k]); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-    ctx.stroke();
-    if (p >= 1) { ctx.fillStyle = "#0071e3"; ctx.textAlign = "right"; lab("THE OUTLIER", X(T - 1), Math.max(30, Y(bp[T - 1]) - 12)); }
-  };
-  const run = () => {
-    make(); p = 0; cancelAnimationFrame(raf);
-    const t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion:reduce)").matches ? 1 : 4200;
-    const step = now => { p = Math.min(1, (now - t0) / dur); draw(); if (p < 1) raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step);
-  };
-  size(); run();
+  const loop = () => { t += .012; e += (tgt - e) * .06; draw(); raf = visible ? requestAnimationFrame(loop) : 0; };
+  size(); draw();
   addEventListener("resize", () => { size(); draw(); });
-  const btn = $("#redraw"); if (btn) btn.addEventListener("click", run);
-  cv.addEventListener("click", run);
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  addEventListener("pointermove", ev => { tgt = .55 + 1.05 * (ev.clientY / innerHeight); });
+  new IntersectionObserver(en => { visible = en[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
+  e = 0.2; tgt = 1;
+  raf = requestAnimationFrame(loop);
 })();

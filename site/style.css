@@ -331,10 +331,13 @@ h2.first{margin-top:96px}
 @media(max-width:820px){.hero .stmt{max-width:88vw;bottom:14vh;font-size:clamp(26px,7vw,40px)}.c-br{bottom:28px;top:auto}}
 
 .fig{position:absolute;right:5vw;top:50%;transform:translateY(-50%);width:min(46vw,740px);margin:0;z-index:1}
-.fig canvas{display:block;width:100%;aspect-ratio:1.18;cursor:pointer}
+.fig canvas{display:block;width:100%;aspect-ratio:.95}
 .fig figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:12px;color:var(--mute)}
 .fig figcaption button{all:unset;cursor:pointer;color:var(--ink);transition:color .2s}
 .fig figcaption button:hover{color:#0071e3}
 .hero + .wrap{padding-top:0}
 .hero + .wrap footer{margin-top:40px}
 @media(max-width:820px){.fig{width:88vw;right:6vw;top:34%}.fig figcaption{flex-direction:column;gap:2px}}
+
+.fig{width:min(44vw,640px)}
+.fig figcaption{justify-content:center}
