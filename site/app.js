@@ -153,30 +153,41 @@ const $ = s => document.querySelector(s);
   const onHome = document.body.hasAttribute("data-home"), onThings = !!$("#grid");
   const base = s.src.replace(/app\.js.*$/, "");
 
-  /* generative character art across the full width: coloured characters, like the earlier tower piece */
+  /* a sunrise over hills and water, drawn in coloured characters across the full width. The sun follows the cursor. */
   const pre = document.createElement("pre");
   pre.className = "flow"; pre.setAttribute("aria-hidden", "true");
   f.parentNode.insertBefore(pre, f);
-  const COLS = innerWidth < 720 ? 96 : 200, ROWS = innerWidth < 720 ? 18 : 28;
+  const small = innerWidth < 720;
+  const COLS = small ? 100 : 200, ROWS = small ? 22 : 30;
   pre.style.setProperty("--cols", COLS);
-  const R = Math.random, ramp = " .,:;-=+*#%@";
-  const pal = [[27, 26, 24], [232, 85, 61], [217, 138, 0], [31, 157, 98], [59, 125, 221], [194, 65, 127]];
-  const P = { p1: R() * 6.28, p2: R() * 6.28, p3: R() * 6.28, p4: R(), a1: 7 + R() * 9, b1: 2 + R() * 3, c1: 1.2 + R() * 1.6, a2: 5 + R() * 7, b2: 4 + R() * 6 };
-  const col = t => { t = ((t % 1) + 1) % 1; const x = t * (pal.length - 1), i = Math.floor(x), k = x - i, A = pal[i], B = pal[Math.min(i + 1, pal.length - 1)]; return A.map((v, n) => Math.round((v + (B[n] - v) * k) / 36) * 36); };
-  const render = shift => {
+  const H0 = Math.round(ROWS * .66), SR = Math.round(ROWS * .27);
+  const R = Math.random, hex = c => "#" + c.map(n => Math.max(0, Math.min(255, Math.round(n / 17) * 17)).toString(16).padStart(2, "0")).join("");
+  const ph = [R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28];
+  const mixc = (A, B, k) => A.map((v, n) => v + (B[n] - v) * k);
+  const SUN_A = [255, 200, 40], SUN_B = [240, 90, 70];
+  const render = (cx, t) => {
+    const k = COLS / 200;
+    const far = x => H0 - 2 - 2.6 * Math.sin(x / k * .03 + ph[0]) - 1.6 * Math.sin(x / k * .07 + ph[1]);
+    const near = x => H0 + .2 - 3.1 * Math.sin(x / k * .021 + ph[2]) - 1.7 * Math.sin(x / k * .058 + ph[3]) - .8 * Math.sin(x / k * .14 + ph[4]);
     let out = "";
     for (let y = 0; y < ROWS; y++) {
-      const v = y / (ROWS - 1), env = Math.pow(Math.sin(v * Math.PI), .7);
       let run = "", cur = "";
       for (let x = 0; x < COLS; x++) {
-        const u = x / (COLS - 1);
-        const a = Math.sin(u * P.a1 + Math.sin(v * P.b1 * 3 + P.p3 + shift) * P.c1 + P.p1 + shift * .6);
-        const b = Math.sin(v * P.a2 + u * P.b2 + P.p2 - shift * .7);
-        const val = (a + b) / 4 + .5;
-        const idx = Math.floor(val * env * (ramp.length - 1) * 1.25);
-        const ch = ramp[Math.min(ramp.length - 1, Math.max(0, idx))];
-        let c = "";
-        if (ch !== " ") { const [r, g, bl] = col(u + P.p4 + val * .22); c = "#" + [r, g, bl].map(n => Math.min(255, n).toString(16).padStart(2, "0")).join(""); }
+        let ch = " ", col = null;
+        const dx = (x - cx) / 2, dy = y - H0, d = Math.hypot(dx, dy);
+        if (y <= H0 + 1 && y >= near(x)) { ch = ((x * 7 + y * 13) % 5 === 0) ? "%" : "#"; col = [38, 92, 70]; }
+        else if (y <= H0 + 1 && y >= far(x)) { ch = ((x * 3 + y * 5) % 4 === 0) ? "=" : "+"; col = [120, 168, 138]; }
+        else if (y <= H0 + 1 && d <= SR) { const q = d / SR; ch = q < .45 ? "@" : q < .75 ? "%" : "*"; col = mixc(SUN_A, SUN_B, q); }
+        else if (y <= H0 + 1 && d > SR + 1 && d < SR + 6 && Math.abs(Math.sin(Math.atan2(dy, dx) * 9)) > .94) { ch = d < SR + 3 ? ":" : "."; col = [236, 170, 40]; }
+        else if (y > H0 + 1) {
+          const w = Math.sin(x / k * .33 + y * 1.9 + t * 1.5);
+          if (Math.abs(dx) < (y - H0) * .9 + 1.5 && w > -.3) { ch = w > .4 ? "=" : "-"; col = mixc([240, 150, 60], [240, 90, 70], (y - H0) / (ROWS - H0)); }
+          else if (w > .35) { ch = "~"; col = [90, 150, 225]; }
+        } else if (y < H0 - SR - 3) {
+          const cl = Math.sin(x / k * .09 + ph[0] * 2 + y * 2.1) + Math.sin(x / k * .21 + ph[3] + y);
+          if (cl > 1.55 && y > 1 && y < H0 - SR - 4) { ch = "-"; col = [168, 196, 232]; }
+        }
+        const c = col ? hex(col) : "";
         if (c !== cur) { if (run) out += cur ? `<i style="color:${cur}">${run}</i>` : run; run = ""; cur = c; }
         run += ch;
       }
@@ -187,11 +198,11 @@ const $ = s => document.querySelector(s);
   };
   const fit = () => { pre.style.fontSize = (document.documentElement.clientWidth / (COLS * .6)) + "px"; };
   fit(); addEventListener("resize", fit);
-  let shift = 0, tgt = 0, raf = 0;
-  render(0);
+  let cx = COLS * (.3 + R() * .4), tgt = cx, raf = 0, t = 0;
+  render(cx, 0);
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
-    const step = () => { shift += (tgt - shift) * .12; render(shift); raf = Math.abs(tgt - shift) > .004 ? requestAnimationFrame(step) : 0; };
-    addEventListener("pointermove", e => { tgt = (e.clientX / innerWidth - .5) * 1.6; if (!raf) raf = requestAnimationFrame(step); });
+    const step = () => { cx += (tgt - cx) * .1; t += .05; render(cx, t); raf = Math.abs(tgt - cx) > .3 ? requestAnimationFrame(step) : 0; };
+    addEventListener("pointermove", e => { tgt = COLS * (.1 + .8 * e.clientX / innerWidth); if (!raf) raf = requestAnimationFrame(step); });
   }
 
   /* the cover strip (not on home or Things) */
