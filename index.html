@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tejastagra.com iterations</title>
+<style>
+  :root{--bg:#f6f4ef;--ink:#1c1b19;--mute:#6f6b63;--line:#dcd8cf;--card:#fffdf8;--acc:#b4411f}
+  @media (prefers-color-scheme:dark){:root{--bg:#15140f;--ink:#ece8de;--mute:#9a958a;--line:#2e2b24;--card:#1c1a14;--acc:#e0804f}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:48px 16px 96px}
+  h1{font:italic 400 40px/1.1 "Libre Caslon Text",Georgia,serif;margin:0 0 8px}
+  .sub{color:var(--mute);margin:0 0 32px;max-width:60ch}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:40px}
+  .fact{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card);font-size:14px}
+  .fact b{display:block;font:12px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:4px}
+  .it{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:28px;padding:32px 0;border-top:1px solid var(--line)}
+  @media(max-width:820px){.it{grid-template-columns:1fr}}
+  .shot{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .shot iframe{position:absolute;top:0;left:0;width:1200px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+  .when{font:12px "Space Mono",monospace;color:var(--acc);letter-spacing:.06em;text-transform:uppercase}
+  h2{margin:4px 0 6px;font-size:20px;font-weight:600}
+  .meta{font-size:13px;color:var(--mute);margin:0 0 10px}
+  .quote{font:italic 15px/1.5 "Libre Caslon Text",Georgia,serif;border-left:2px solid var(--line);padding-left:12px;margin:10px 0}
+  a{color:inherit}
+  .fb{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .opts{display:flex;gap:6px;flex-wrap:wrap}
+  .opts label{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;background:var(--card)}
+  .opts input{display:none}
+  .opts label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--ink);font:14px/1.4 inherit;resize:vertical}
+  .bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:center}
+  button{font:inherit;font-size:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:7px 16px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink)}
+  #status{font-size:13px;color:var(--mute)}
+  .general{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Five years of tejastagra.com</h1>
+  <p class="sub">Eight snapshots from the Internet Archive, from the April 2021 Wix page to the current Typedream page. Mark each one, add a line, then copy the lot back to me. Notes save in this browser only.</p>
+
+  <section class="facts">
+    <div class="fact"><b>Platforms</b>Wix (Apr 2021), then Typedream from Nov 2021 to now</div>
+    <div class="fact"><b>Constant</b>Nov 2021 was a black hero page with a colour accent. Since Jun 2022 it has been one narrow text column with no imagery. Typedream fonts: Inter, Space Mono, Libre Caslon.</div>
+    <div class="fact"><b>What changed</b>The bio only: who you are (school, university, work), plus the blog link</div>
+    <div class="fact"><b>Subpages</b>/projects (from Mar 2024), /venture (Aug 2025), /portfolio (Oct 2025), /links</div>
+  </section>
+
+  <div id="list"></div>
+
+  <section class="general">
+    <h2>Overall</h2>
+    <p class="meta">What should survive into the next site, and what should not?</p>
+    <textarea id="general" data-key="general" placeholder="Anything across the iterations: tone, structure, what felt most like you…"></textarea>
+  </section>
+</main>
+<div class="bar">
+  <button id="copy">Copy feedback</button>
+  <button id="clear" class="ghost">Clear</button>
+  <span id="status"></span>
+</div>
+
+<script>
+const IT=[
+ {ts:"20210404030108",d:"Apr 2021",t:"Wix, personal intro",m:"Wix Website Builder. Pages: Home, About me, Projects, Contact. The preview may stay blank (Wix does not render in the archive here), so use Open snapshot.",q:"An aspiring productivity geek who is still figuring out what to do in life. Currently, UI design is my passion."},
+ {ts:"20211124162829",d:"Nov 2021",t:"Move to Typedream, newsletter first",m:"Typedream. Inter, Libre Caslon Text, Quicksand, Space Mono. Mumbai, IBDP student. Dark hero with a coloured name and a call-to-action button.",q:"I am currently brewing some fresh tech news for you."},
+ {ts:"20220621183929",d:"Jun 2022",t:"Slimmed to a bullet-list page",m:"Wordmark “tejastagra.”, The Tech Garamond in the nav. School MUN lead.",q:"I'm currently an IBDP Year 2 student at Don Bosco International School."},
+ {ts:"20230511231228",d:"May 2023",t:"University-application season",m:"Same layout. Led a first-ever interschool MUN.",q:"I'm exploring career options and applying to universities!"},
+ {ts:"20240110163325",d:"Jan 2024",t:"Arrival at ANU",m:"Nav label becomes “My Tech Blog”. Blog still live at this point.",q:"I'm currently an UG student in Advanced Computing at The Australian National University."},
+ {ts:"20241114222258",d:"Nov 2024",t:"Founder era",m:"More fonts loaded (Permanent Marker, Raleway, Space Grotesk, AR One Sans). Emoji appear.",q:"Building the ANU Entrepreneurship Club as its Founding President 🚀"},
+ {ts:"20250806061623",d:"Aug 2025",t:"Venture capital turn",m:"First line states a taste: consumer tech, business and design. /venture appears this month.",q:"I have a keen eye for consumer tech, business and design."},
+ {ts:"20260810114243",d:"Aug 2026",t:"Now",m:"Blog described as “very occasionally”. The blog domain itself is now offline.",q:"Working at the Investment Team at Significant Ventures (Early-stage deep tech VC)."}
+ ,{sec:"Subpages",ts:"20260810105516",u:"https://tejastagra.com/projects",d:"/projects · Aug 2026",t:"Projects list",m:"Twelve links, most of them out to Notion, GitHub or the blog. Ranges from the early Student Planner prototype to an ETF arbitrage bot. Last updated 23 Dec 2025.",q:"Throughout high school and university, I have had the chance to work on some pretty cool projects across design and tech."},
+ {ts:"20260210155459",u:"https://tejastagra.com/venture",d:"/venture · Feb 2026",t:"HEX Project landing page",m:"A pitch page for an accelerator for researchers in deep tech, defence tech and cybersecurity. It looks like a different site from the rest, with no shared nav in the page text.",q:"Australia excels in research but falls behind in startups. We're here to change that."},
+ {ts:"20260415192342",u:"https://tejastagra.com/portfolio",d:"/portfolio · Apr 2026",t:"Old portfolio, with a disclaimer",m:"A download link to the 2023 university-application portfolio, introduced by a warning that it is out of date.",q:"I have come long way since then and don't take the numbers too seriously."}
+];
+const OPTS=["Keep","Drop","Unsure"];
+const store={get(){try{return JSON.parse(localStorage.getItem("tt-fb")||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem("tt-fb",JSON.stringify(v))}catch(e){}}};
+let data=store.get();
+const list=document.getElementById("list");
+IT.forEach((x,i)=>{
+  const url=`https://web.archive.org/web/${x.ts}if_/${x.u||"https://tejastagra.com/"}`;
+  if(x.sec){const h=document.createElement("h2");h.textContent=x.sec;h.style.cssText="margin:48px 0 0;font:italic 400 28px 'Libre Caslon Text',Georgia,serif";list.appendChild(h)}
+  const el=document.createElement("article");el.className="it";
+  el.innerHTML=`<div class="shot"><iframe loading="lazy" src="${url}" title="${x.d}"></iframe></div>
+  <div><div class="when">${x.d}</div><h2>${x.t}</h2><p class="meta">${x.m}</p>
+  <p class="quote">${x.q}</p><a href="${url}" target="_blank" rel="noopener">Open snapshot ↗</a>
+  <div class="fb"><div class="opts">${OPTS.map(o=>`<label><input type="radio" name="r${i}" value="${o}">${o}</label>`).join("")}</div>
+  <textarea data-key="n${i}" placeholder="What works or does not, in this version?"></textarea></div></div>`;
+  list.appendChild(el);
+  const r=data["r"+i];if(r){const inp=el.querySelector(`input[value="${r}"]`);if(inp)inp.checked=true}
+  el.querySelectorAll("input").forEach(inp=>inp.addEventListener("change",()=>{data["r"+i]=inp.value;store.set(data)}));
+});
+document.querySelectorAll("textarea").forEach(t=>{
+  t.value=data[t.dataset.key]||"";
+  t.addEventListener("input",()=>{data[t.dataset.key]=t.value;store.set(data)});
+});
+function fit(){document.querySelectorAll(".shot").forEach(s=>{s.querySelector("iframe").style.transform=`scale(${s.clientWidth/1200})`})}
+addEventListener("resize",fit);fit();
+const st=document.getElementById("status");
+document.getElementById("copy").onclick=async()=>{
+  const out=IT.map((x,i)=>`${x.d} (${x.t}): ${data["r"+i]||"no mark"}${data["n"+i]?" - "+data["n"+i]:""}`);
+  out.push("","Overall: "+(data.general||"none"));
+  try{await navigator.clipboard.writeText(out.join("\n"));st.textContent="Copied. Paste it into chat."}catch(e){st.textContent="Copy blocked. Select the text manually."}
+};
+document.getElementById("clear").onclick=()=>{if(confirm("Clear all notes?")){data={};store.set(data);location.reload()}};
+</script>
+</body>
+</html>
