@@ -145,33 +145,63 @@ const $ = s => document.querySelector(s);
   el.addEventListener("pointerleave", () => hold = false);
 })();
 
-/* footer: the Telstra Tower photo redrawn in coloured characters, above a row of covers from my music */
+/* footer: a generative field of lines across the full width, above a row of covers from my music */
 (() => {
   const f = document.querySelector("footer");
   const s = [...document.scripts].find(x => /app\.js/.test(x.src));
-  if (!f || !s || $("#grid")) return;
-  const onHome = !!$("#fan");
+  if (!f || !s) return;
+  const onHome = document.body.hasAttribute("data-home"), onThings = !!$("#grid");
   const base = s.src.replace(/app\.js.*$/, "");
-  const art = document.createElement("pre");
-  art.className = "tower"; art.setAttribute("aria-hidden", "true");
+
+  /* the line field */
+  const cv = document.createElement("canvas");
+  cv.className = "flow"; cv.setAttribute("aria-hidden", "true");
+  f.parentNode.insertBefore(cv, f);
+  const ctx = cv.getContext("2d");
+  const palette = ["#1b1a18", "#e8553d", "#d98a00", "#1f9d62", "#3b7ddd", "#c2417f"];
+  const N = 46, R = Math.random;
+  const waves = Array.from({ length: 3 }, () => ({ f: .0016 + R() * .0045, p: R() * 6.28, a: 18 + R() * 34, v: (R() < .5 ? -1 : 1) * (.15 + R() * .25) }));
+  const hueAt = u => { const x = u * (palette.length - 1), i = Math.floor(x), t = x - i; return [palette[i], palette[Math.min(i + 1, palette.length - 1)], t]; };
+  const mix = (c1, c2, t) => { const p = c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16)); const A = p(c1), B = p(c2); return "rgb(" + A.map((v, k) => Math.round(v + (B[k] - v) * t)).join(",") + ")"; };
+  let W = 0, H = 0, dpr = 1, mx = .5, tgt = .5, t = 0, raf = 0, visible = false;
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1), [c1, c2, k] = hueAt(u);
+      ctx.strokeStyle = mix(c1, c2, k); ctx.globalAlpha = .5;
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 6) {
+        let y = H * (.18 + .64 * u);
+        for (const w of waves) y += w.a * Math.sin(x * w.f + w.p + t * w.v + u * 2.4 + (mx - .5) * 1.2) * (.45 + .55 * Math.sin(u * Math.PI));
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  };
+  const loop = () => { mx += (tgt - mx) * .05; t += .012; draw(); raf = visible ? requestAnimationFrame(loop) : 0; };
+  size(); draw();
+  addEventListener("resize", () => { size(); draw(); });
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    addEventListener("pointermove", e => { tgt = e.clientX / innerWidth; });
+    new IntersectionObserver(en => { visible = en[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
+  }
+
+  /* the cover strip (not on home or Things) */
+  if (onHome || onThings) return;
   const wrap = document.createElement("div");
   wrap.className = "covers-foot";
-  wrap.innerHTML = '<div class="strip" id="strip"></div><div class="strip-cap"><span>Canberra. Covers from my music: hover to swap, click to open on Apple Music.</span><a href="' + base + 'things.html#music">All music ↗</a></div>';
-  f.parentNode.insertBefore(art, f);
-  fetch(base + "footer-art.json").then(r => r.json()).then(d => {
-    art.innerHTML = d.html;
-    const fit = () => { art.style.fontSize = (Math.min(art.parentNode.clientWidth, 440) / (d.cols * .6)) + "px"; };
-    fit(); addEventListener("resize", fit);
-  }).catch(() => art.remove());
-  if (!onHome) f.parentNode.insertBefore(wrap, f);
+  wrap.innerHTML = '<div class="strip" id="strip"></div><div class="strip-cap"><span>Covers from my music: hover to swap, click to open on Apple Music.</span><a href="' + base + 'things.html#music">All music ↗</a></div>';
+  f.parentNode.insertBefore(wrap, f);
   const build = () => {
     const m = (window.MUSIC || []).filter(x => x.img);
     if (!m.length) return;
-    if (onHome) return;
-    const strip = wrap.querySelector(".strip"), N = innerWidth < 720 ? 8 : 12;
-    strip.style.setProperty("--n", N);
+    const strip = wrap.querySelector(".strip"), N2 = innerWidth < 720 ? 8 : 12;
+    strip.style.setProperty("--n", N2);
     const order = m.map((_, i) => i).sort(() => Math.random() - .5);
-    const shown = order.slice(0, N), pool = order.slice(N);
+    const shown = order.slice(0, N2), pool = order.slice(N2);
     const esc = t => t.replace(/"/g, "&quot;");
     strip.innerHTML = shown.map(i => `<button type="button" aria-label="${esc(m[i].t)} on Apple Music"><img src="${base}${m[i].img}" alt=""><img class="off" alt=""></button>`).join("");
     [...strip.children].forEach((b, k) => {
@@ -190,21 +220,3 @@ const $ = s => document.querySelector(s);
   else { const sc = document.createElement("script"); sc.src = base + "things/music.js?v=1"; sc.onload = build; document.head.appendChild(sc); }
 })();
 
-
-/* home: a fan of covers from the music list */
-(() => {
-  const fan = $("#fan");
-  const s = [...document.scripts].find(x => /app\.js/.test(x.src));
-  if (!fan || !s) return;
-  const base = s.src.replace(/app\.js.*$/, "");
-  const build = () => {
-    const m = (window.MUSIC || []).filter(x => x.img);
-    if (!m.length) return;
-    const pick = m.map((_, i) => i).sort(() => Math.random() - .5).slice(0, 7);
-    const rot = [-7, 3, -4, 6, -3, 5, -6], lift = [10, -6, 8, -10, 6, -4, 10];
-    const esc = t => t.replace(/"/g, "&quot;");
-    fan.innerHTML = pick.map((i, k) => `<a href="${esc(m[i].url)}" target="_blank" rel="noopener" aria-label="${esc(m[i].t)} on Apple Music" style="--r:${rot[k]}deg;--y:${lift[k]}px;z-index:${k + 1}"><img src="${base}${m[i].img}" alt="${esc(m[i].t)}"></a>`).join("");
-  };
-  if (window.MUSIC) build();
-  else { const sc = document.createElement("script"); sc.src = base + "things/music.js?v=1"; sc.onload = build; document.head.appendChild(sc); }
-})();
