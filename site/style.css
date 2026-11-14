@@ -611,3 +611,7 @@ header:not(.hh) .tools .pill{padding:4px 5px 4px 12px;gap:8px}
 .tl li.cur::before{background:var(--ink);border-color:var(--ink)}
 .tl b{font-weight:500;grid-column:1;grid-row:1}
 .tl time{grid-column:2;grid-row:1;color:var(--mute);font-size:13px;white-space:nowrap}
+
+/* header identical and static on every page */
+header,header.rise{animation:none !important;opacity:1 !important;transform:none !important}
+.home{padding-top:40px}
