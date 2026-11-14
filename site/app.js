@@ -205,3 +205,20 @@ const $ = s => document.querySelector(s);
     addEventListener("pointermove", e => { tgt = COLS * (.1 + .8 * e.clientX / innerWidth); if (!raf) raf = requestAnimationFrame(step); });
   }
 })();
+
+/* home: the question nearest the middle of the screen comes into focus as you read down */
+(() => {
+  const list = $("#qs");
+  if (!list) return;
+  const rows = [...list.querySelectorAll(".q")];
+  let tick = false;
+  const focus = () => {
+    tick = false;
+    const mid = innerHeight * .55; let best = null, bd = 1e9;
+    rows.forEach(r => { const b = r.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < bd) { bd = d; best = r; } });
+    rows.forEach(r => r.classList.toggle("on", r === best && bd < innerHeight * .4));
+  };
+  const req = () => { if (!tick) { tick = true; requestAnimationFrame(focus); } };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req);
+  focus();
+})();
