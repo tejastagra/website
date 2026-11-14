@@ -580,3 +580,12 @@ header:not(.hh) nav a{font-size:16px}
 .home .about{margin-top:30px;padding-top:24px}
 .home .reach{margin-top:26px}
 .flow{margin-top:14px !important}
+
+/* left-aligned home */
+.home .intro,.home .about,.home .reach{text-align:left}
+.home .say{margin-left:0;margin-right:0;text-align:left}
+.home .intro .now{justify-content:flex-start}
+.home .intro .now .sv{justify-content:flex-start}
+.home .about{margin-left:0;margin-right:0}
+.home .reach,.home .reach .c-br,.home .c-br .clock{justify-content:flex-start}
+.home .about::before{left:0;transform:none}
