@@ -153,58 +153,42 @@ const $ = s => document.querySelector(s);
   if (!f || !s) return;
   const base = s.src.replace(/app\.js.*$/, "");
 
-  /* Hokusai's The Great Wave off Kanagawa (1831, public domain), redrawn in coloured characters across the full width. */
+  /* a sunrise over hills and water, drawn in coloured characters across the full width. The sun follows the cursor. */
   const pre = document.createElement("pre");
   pre.className = "flow"; pre.setAttribute("aria-hidden", "true");
   f.parentNode.appendChild(pre);
-  const hex = c => "#" + c.map(n => Math.max(0, Math.min(255, Math.round(n / 17) * 17)).toString(16).padStart(2, "0")).join("");
-  /* the print uses few colours, so each cell takes the nearest one and its own character */
-  const PAL = [
-    [[236, 220, 184], " ", null],              /* cream sky, left white */
-    [[250, 246, 236], " ", null],              /* white foam */
-    [[170, 206, 224], ":", [120, 176, 208]],   /* pale blue */
-    [[96, 150, 192], "+", [64, 120, 176]],     /* light blue */
-    [[40, 90, 152], "%", [28, 76, 144]],       /* mid blue */
-    [[14, 40, 100], "@", [10, 32, 92]],        /* indigo */
-    [[150, 140, 132], "-", [124, 116, 110]],   /* grey haze */
-    [[226, 180, 138], "=", [208, 148, 104]],   /* boats */
-    [[26, 30, 46], "#", [20, 24, 40]]          /* ink */
-  ];
-  const fit = () => { pre.style.fontSize = (document.documentElement.clientWidth / (COLS * .6)) + "px"; };
   const small = innerWidth < 720;
-  const COLS = small ? 150 : 320;
-  const img = new Image();
-  img.onload = () => {
-    const ROWS = Math.round(COLS * (img.naturalHeight / img.naturalWidth) / 1.833);
-    const cv = document.createElement("canvas"); cv.width = COLS; cv.height = ROWS;
-    const cx = cv.getContext("2d", { willReadFrequently: true });
-    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = "high";
-    cx.drawImage(img, 0, 0, COLS, ROWS);
-    const px0 = cx.getImageData(0, 0, COLS, ROWS).data, px = new Float32Array(px0.length);
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {          /* sharpen so the thin ink lines of the crest survive the downsizing */
-      const p = (y * COLS + x) * 4;
-      for (let c = 0; c < 3; c++) {
-        let s = 0, n = 0;
-        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-          const xx = x + dx, yy = y + dy;
-          if (xx >= 0 && yy >= 0 && xx < COLS && yy < ROWS) { s += px0[(yy * COLS + xx) * 4 + c]; n++; }
-        }
-        px[p + c] = px0[p + c] + 1.0 * (px0[p + c] - s / n);
-      }
-    }
+  const COLS = small ? 100 : 200, ROWS = small ? 18 : 24;
+  pre.style.setProperty("--cols", COLS);
+  const H0 = Math.round(ROWS * .66), SR = Math.round(ROWS * .27);
+  const R = Math.random, hex = c => "#" + c.map(n => Math.max(0, Math.min(255, Math.round(n / 17) * 17)).toString(16).padStart(2, "0")).join("");
+  const ph = [R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28];
+  const mixc = (A, B, k) => A.map((v, n) => v + (B[n] - v) * k);
+  const SUN_A = [255, 200, 40], SUN_B = [240, 90, 70];
+  const render = (cx, t) => {
+    const k = COLS / 200;
+    const far = x => H0 - 2 - 2.6 * Math.sin(x / k * .03 + ph[0]) - 1.6 * Math.sin(x / k * .07 + ph[1]);
+    const near = x => H0 + .2 - 3.1 * Math.sin(x / k * .021 + ph[2]) - 1.7 * Math.sin(x / k * .058 + ph[3]) - .8 * Math.sin(x / k * .14 + ph[4]);
     let out = "";
     for (let y = 0; y < ROWS; y++) {
       let run = "", cur = "";
       for (let x = 0; x < COLS; x++) {
-        const p = (y * COLS + x) * 4;
-        let r = px[p], g = px[p + 1], b = px[p + 2];
-        let best = 0, bd = 1e9;
-        for (let n = 0; n < PAL.length; n++) {
-          const c = PAL[n][0], d = (r - c[0]) ** 2 * .9 + (g - c[1]) ** 2 * 1.2 + (b - c[2]) ** 2;
-          if (d < bd) { bd = d; best = n; }
+        let ch = " ", col = null;
+        const dx = (x - cx) / 2, dy = y - H0, d = Math.hypot(dx, dy);
+        if (y <= H0 + 1 && y >= near(x)) { ch = ((x * 7 + y * 13) % 5 === 0) ? "%" : "#"; col = [38, 92, 70]; }
+        else if (y <= H0 + 1 && y >= far(x)) { ch = ((x * 3 + y * 5) % 4 === 0) ? "=" : "+"; col = [120, 168, 138]; }
+        else if (y <= H0 + 1 && d <= SR) { const q = d / SR; ch = q < .45 ? "@" : q < .75 ? "%" : "*"; col = mixc(SUN_A, SUN_B, q); }
+        else if (y <= H0 + 1 && d > SR + 1 && d < SR + 6 && Math.abs(Math.sin(Math.atan2(dy, dx) * 9)) > .94) { ch = d < SR + 3 ? ":" : "."; col = [236, 170, 40]; }
+        else if (y > H0 + 1) {
+          const w = Math.sin(x / k * .33 + y * 1.9 + t * 1.5);
+          if (Math.abs(dx) < (y - H0) * .9 + 1.5 && w > -.3) { ch = w > .4 ? "=" : "-"; col = mixc([240, 150, 60], [240, 90, 70], (y - H0) / (ROWS - H0)); }
+          else if (w > .35) { ch = "~"; col = [90, 150, 225]; }
+        } else if (y < H0 - SR - 3) {
+          const cl = Math.sin(x / k * .09 + ph[0] * 2 + y * 2.1) + Math.sin(x / k * .21 + ph[3] + y);
+          if (cl > 1.55 && y > 1 && y < H0 - SR - 4) { ch = "-"; col = [168, 196, 232]; }
         }
-        const ch = PAL[best][1], col = PAL[best][2] ? hex(PAL[best][2]) : "";
-        if (col !== cur) { if (run) out += cur ? `<i style="color:${cur}">${run}</i>` : run; run = ""; cur = col; }
+        const c = col ? hex(col) : "";
+        if (c !== cur) { if (run) out += cur ? `<i style="color:${cur}">${run}</i>` : run; run = ""; cur = c; }
         run += ch;
       }
       if (run) out += cur ? `<i style="color:${cur}">${run}</i>` : run;
@@ -212,8 +196,14 @@ const $ = s => document.querySelector(s);
     }
     pre.innerHTML = out;
   };
-  img.src = base + "img/wave.jpg";
+  const fit = () => { pre.style.fontSize = (document.documentElement.clientWidth / (COLS * .6)) + "px"; };
   fit(); addEventListener("resize", fit);
+  let cx = COLS * (.3 + R() * .4), tgt = cx, raf = 0, t = 0;
+  render(cx, 0);
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    const step = () => { cx += (tgt - cx) * .1; t += .05; render(cx, t); raf = Math.abs(tgt - cx) > .3 ? requestAnimationFrame(step) : 0; };
+    addEventListener("pointermove", e => { tgt = COLS * (.1 + .8 * e.clientX / innerWidth); if (!raf) raf = requestAnimationFrame(step); });
+  }
 })();
 
 /* home: the question nearest the middle of the screen comes into focus as you read down */
