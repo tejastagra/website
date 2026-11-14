@@ -153,39 +153,82 @@ const $ = s => document.querySelector(s);
   if (!f || !s) return;
   const base = s.src.replace(/app\.js.*$/, "");
 
-  /* a sunrise over hills and water, drawn in coloured characters across the full width. The sun follows the cursor. */
+  /* Mumbai on the left, Australia on the right: the Gateway of India and a kangaroo against a sunrise over water.
+     Drawn in coloured characters across the full width. The sun follows the cursor. */
   const pre = document.createElement("pre");
   pre.className = "flow"; pre.setAttribute("aria-hidden", "true");
   f.parentNode.appendChild(pre);
   const small = innerWidth < 720;
-  const COLS = small ? 100 : 200, ROWS = small ? 18 : 24;
+  const COLS = small ? 140 : 300, ROWS = small ? 25 : 36;
   pre.style.setProperty("--cols", COLS);
-  const H0 = Math.round(ROWS * .66), SR = Math.round(ROWS * .27);
-  const R = Math.random, hex = c => "#" + c.map(n => Math.max(0, Math.min(255, Math.round(n / 17) * 17)).toString(16).padStart(2, "0")).join("");
-  const ph = [R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28, R() * 6.28];
-  const mixc = (A, B, k) => A.map((v, n) => v + (B[n] - v) * k);
-  const SUN_A = [255, 200, 40], SUN_B = [240, 90, 70];
+  const k = COLS / 200, AS = 1.83;               /* a text cell is about 1.83 times taller than it is wide */
+  const G = Math.round(ROWS * .66);              /* last row above the water */
+  const gv = (G + 1) * AS / k;                   /* ground height in square units */
+  const hex = c => "#" + c.map(n => Math.max(0, Math.min(255, Math.round(n / 17) * 17)).toString(16).padStart(2, "0")).join("");
+  const mixc = (A, B, q) => A.map((v, n) => v + (B[n] - v) * q);
+  const SUN_A = [255, 200, 40], SUN_B = [240, 90, 70], INK = [48, 38, 38];
+  const cap = (px, py, ax, ay, bx, by, ra, rb) => {
+    const dx = bx - ax, dy = by - ay; let t = ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1);
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - ax - t * dx, py - ay - t * dy) <= ra + (rb - ra) * t;
+  };
+  const gateway = (x, y) => {                    /* x from the centre, y up from the ground */
+    const ax = Math.abs(x);
+    if (y < 0) return false;
+    const arch = ax <= 3.6 && (y <= 7 || x * x + (y - 7) * (y - 7) <= 12.96);
+    if (arch) return false;
+    if (ax <= 14 && y <= 5) return true;
+    if (ax <= 9.8 && y <= 12.8) return true;
+    if (ax <= 10.4 && y > 12.8 && y <= 14) return true;
+    if (y > 14 && (x / 4.8) ** 2 + ((y - 14) / 4.2) ** 2 <= 1) return true;
+    if (ax <= .5 && y > 18 && y <= 20.8) return true;
+    for (const tx of [6.4, 9.2]) {
+      const dx = ax - tx;
+      if (Math.abs(dx) <= 1 && y > 14 && y <= 17) return true;
+      if (y > 17 && (dx / 1.1) ** 2 + ((y - 17) / 1.7) ** 2 <= 1) return true;
+    }
+    return false;
+  };
+  const roo = (x, y) => {                        /* facing left, x from the feet, y up from the ground */
+    if (y < 0) return false;
+    if (Math.hypot(x + 4.2, y - 20.2) < .5) return false;            /* eye */
+    return cap(x, y, 6.5, 9, 1.2, 15.5, 4.2, 2.6)                      /* body */
+      || cap(x, y, 1.2, 15.5, -1.6, 19.4, 1.7, 1.5)                    /* neck */
+      || cap(x, y, -1.4, 20.2, -7.4, 18.6, 2, .7)                      /* head and snout */
+      || cap(x, y, -.6, 21.5, .6, 26, .7, .45)                         /* ear */
+      || cap(x, y, 1.2, 21, 3, 25.2, .7, .45)
+      || cap(x, y, .4, 14, -4.6, 11.8, .9, .6)                         /* arm */
+      || cap(x, y, 6.5, 9, 2.6, 5.4, 3.2, 2)                           /* thigh */
+      || cap(x, y, 2.6, 5.4, 6, 1.3, 1.4, 1)                           /* shin */
+      || cap(x, y, 6, 1, -2.4, .7, 1, .7)                              /* foot */
+      || cap(x, y, 9, 7, 16, 4, 2.8, 1.6)                              /* tail */
+      || cap(x, y, 16, 4, 24, .9, 1.6, .5);
+  };
+  const GX = 46, KX = 148, GS = 1.3, KS = 1.08;
+  const sil = (ux, up) => gateway((ux - GX) / GS, up / GS) ? 1 : roo((ux - KX) / KS, up / KS) ? 2 : 0;
   const render = (cx, t) => {
-    const k = COLS / 200;
-    const far = x => H0 - 2 - 2.6 * Math.sin(x / k * .03 + ph[0]) - 1.6 * Math.sin(x / k * .07 + ph[1]);
-    const near = x => H0 + .2 - 3.1 * Math.sin(x / k * .021 + ph[2]) - 1.7 * Math.sin(x / k * .058 + ph[3]) - .8 * Math.sin(x / k * .14 + ph[4]);
+    const cxu = cx / k, SRu = 10;
     let out = "";
     for (let y = 0; y < ROWS; y++) {
       let run = "", cur = "";
       for (let x = 0; x < COLS; x++) {
         let ch = " ", col = null;
-        const dx = (x - cx) / 2, dy = y - H0, d = Math.hypot(dx, dy);
-        if (y <= H0 + 1 && y >= near(x)) { ch = ((x * 7 + y * 13) % 5 === 0) ? "%" : "#"; col = [38, 92, 70]; }
-        else if (y <= H0 + 1 && y >= far(x)) { ch = ((x * 3 + y * 5) % 4 === 0) ? "=" : "+"; col = [120, 168, 138]; }
-        else if (y <= H0 + 1 && d <= SR) { const q = d / SR; ch = q < .45 ? "@" : q < .75 ? "%" : "*"; col = mixc(SUN_A, SUN_B, q); }
-        else if (y <= H0 + 1 && d > SR + 1 && d < SR + 6 && Math.abs(Math.sin(Math.atan2(dy, dx) * 9)) > .94) { ch = d < SR + 3 ? ":" : "."; col = [236, 170, 40]; }
-        else if (y > H0 + 1) {
+        const ux = (x + .5) / k, up = gv - (y + .5) * AS / k;
+        const dx = ux - cxu, d = Math.hypot(dx, up);
+        if (y <= G) {
+          if (sil(ux, up)) { ch = ((x * 7 + y * 13) % 4 === 0) ? "#" : "@"; col = INK; }
+          else if (d <= SRu) { const q = d / SRu; ch = q < .45 ? "@" : q < .75 ? "%" : "*"; col = mixc(SUN_A, SUN_B, q); }
+          else if (d > SRu + 1 && d < SRu + 9 && Math.abs(Math.sin(Math.atan2(up, dx) * 9)) > .94) { ch = d < SRu + 5 ? ":" : "."; col = [236, 170, 40]; }
+          else if (y < G - 12) {
+            const cl = Math.sin(x / k * .09 + y * 2.1 + 1.3) + Math.sin(x / k * .21 + y + 2.2);
+            if (cl > 1.55 && y > 1) { ch = "-"; col = [168, 196, 232]; }
+          }
+        } else {
           const w = Math.sin(x / k * .33 + y * 1.9 + t * 1.5);
-          if (Math.abs(dx) < (y - H0) * .9 + 1.5 && w > -.3) { ch = w > .4 ? "=" : "-"; col = mixc([240, 150, 60], [240, 90, 70], (y - H0) / (ROWS - H0)); }
+          const refl = w > -.1 && sil(ux, -up);
+          if (refl) { ch = w > .5 ? "=" : "~"; col = [120, 108, 120]; }
+          else if (Math.abs(x - cx) < ((y - G) * 1.8 + 3) * k && w > -.3) { ch = w > .4 ? "=" : "-"; col = mixc([240, 150, 60], [240, 90, 70], (y - G) / (ROWS - G)); }
           else if (w > .35) { ch = "~"; col = [90, 150, 225]; }
-        } else if (y < H0 - SR - 3) {
-          const cl = Math.sin(x / k * .09 + ph[0] * 2 + y * 2.1) + Math.sin(x / k * .21 + ph[3] + y);
-          if (cl > 1.55 && y > 1 && y < H0 - SR - 4) { ch = "-"; col = [168, 196, 232]; }
         }
         const c = col ? hex(col) : "";
         if (c !== cur) { if (run) out += cur ? `<i style="color:${cur}">${run}</i>` : run; run = ""; cur = c; }
@@ -198,11 +241,11 @@ const $ = s => document.querySelector(s);
   };
   const fit = () => { pre.style.fontSize = (document.documentElement.clientWidth / (COLS * .6)) + "px"; };
   fit(); addEventListener("resize", fit);
-  let cx = COLS * (.3 + R() * .4), tgt = cx, raf = 0, t = 0;
+  let cx = COLS * .5, tgt = cx, raf = 0, t = 0;
   render(cx, 0);
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
     const step = () => { cx += (tgt - cx) * .1; t += .05; render(cx, t); raf = Math.abs(tgt - cx) > .3 ? requestAnimationFrame(step) : 0; };
-    addEventListener("pointermove", e => { tgt = COLS * (.1 + .8 * e.clientX / innerWidth); if (!raf) raf = requestAnimationFrame(step); });
+    addEventListener("pointermove", e => { tgt = COLS * (.32 + .36 * e.clientX / innerWidth); if (!raf) raf = requestAnimationFrame(step); });
   }
 })();
 
