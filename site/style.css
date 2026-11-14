@@ -415,5 +415,27 @@ body[data-home] .hero header{display:flex;justify-content:space-between}
 .opt-label a{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px}
 
 /* centred statement home */
-.hero.centre .say{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);margin:0;width:min(1000px,88vw);text-align:center;font-size:clamp(34px,5.6vw,84px);line-height:1.04;letter-spacing:-.05em;font-weight:400;text-wrap:balance;z-index:2}
+.hero.centre .mid{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(1000px,88vw);z-index:2;text-align:center}
+.hero.centre .say{margin:0;font-size:clamp(34px,5.6vw,84px);line-height:1.04;letter-spacing:-.05em;font-weight:400;text-wrap:balance}
 @media(max-width:820px){.hero.centre .say{font-size:clamp(32px,9vw,52px)}}
+.hero.centre .now{margin:34px 0 0;font-size:clamp(14px,1.25vw,17px);letter-spacing:-.011em;color:var(--mute)}
+.hero.centre .now .sv{display:inline-flex;align-items:center;gap:10px;color:var(--mute);transition:color .2s}
+.hero.centre .now .sv img{width:20px;height:20px;border-radius:5px;display:block}
+.hero.centre .now .sv:hover{color:var(--ink)}
+.svp{position:fixed;left:0;top:0;width:340px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.12);overflow:hidden;opacity:0;pointer-events:none;transform:translateY(6px) scale(.98);transition:opacity .18s,transform .18s;z-index:60}
+.svp.show{opacity:1;transform:none}
+.svp .frm{width:340px;height:200px;overflow:hidden;position:relative;background:var(--card)}
+.svp iframe{position:absolute;left:0;top:0;width:1360px;height:800px;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none}
+.svp .cap{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.svp .cap b{font-size:13px;font-weight:500;letter-spacing:-.01em}
+.svp .cap span{font-size:12px;line-height:1.45;color:var(--mute)}
+@media(hover:none){.svp{display:none}}
+.hero.centre .now{display:flex;justify-content:center}
+.hero.centre .now .sv{max-width:100%;width:auto;justify-content:center;text-align:left}
+.hero.centre .now .sv img{flex:none}
+@media(min-width:700px){.hero.centre .now .sv span{white-space:nowrap}}
+.hero.centre .now{max-width:none;width:100%}
+.svp .frm img{display:block;width:340px;height:200px;object-fit:cover;object-position:top}
+.hero.centre .now + .now{margin-top:12px}
+.svp.txt{width:300px}
+.hero.centre .now #anu img{border-radius:0;width:17px;height:19px;object-fit:contain}

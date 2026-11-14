@@ -403,3 +403,30 @@ const $ = s => document.querySelector(s);
     o.el.addEventListener("pointerup", up); o.el.addEventListener("pointercancel", up);
   });
 })();
+
+
+/* hover previews for the home page lines */
+(() => {
+  const bind = (linkId, cardId) => {
+    const link = $("#" + linkId), card = $("#" + cardId);
+    if (!link || !card) return;
+    let x = 0, y = 0, cx = 0, cy = 0, on = false, raf;
+    const place = () => {
+      const w = card.offsetWidth, h = card.offsetHeight;
+      const tx = Math.max(12, Math.min(innerWidth - w - 12, x - w / 2));
+      const ty = Math.min(innerHeight - h - 12, y + 26);
+      cx += (tx - cx) * .2; cy += (ty - cy) * .2;
+      card.style.left = cx + "px"; card.style.top = cy + "px";
+      if (on) raf = requestAnimationFrame(place);
+    };
+    link.addEventListener("pointerenter", e => {
+      if (e.pointerType === "touch") return;
+      x = e.clientX; y = e.clientY;
+      if (!on) { cx = x - card.offsetWidth / 2; cy = y + 26; }
+      on = true; card.classList.add("show"); cancelAnimationFrame(raf); place();
+    });
+    link.addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; });
+    link.addEventListener("pointerleave", () => { on = false; card.classList.remove("show"); });
+  };
+  bind("sv", "svp"); bind("anu", "anup");
+})();
