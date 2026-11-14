@@ -82,3 +82,66 @@ const $ = s => document.querySelector(s);
   });
   apply(location.hash.slice(1));
 })();
+
+/* two local times, ticking. Hover for the difference. */
+(() => {
+  const box = $("#clock");
+  if (!box) return;
+  const zones = [
+    { n: "Canberra", tz: "Australia/Sydney" },
+    { n: "Mumbai", tz: "Asia/Kolkata" }
+  ];
+  const off = tz => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(new Date()).filter(x => x.type !== "literal").map(x => [x.type, +x.value]));
+    return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(Date.now() / 60000) * 60000) / 60000;
+  };
+  const gap = i => {
+    const d = off(zones[i].tz) - off(zones[1 - i].tz);
+    if (!d) return "same time as " + zones[1 - i].n;
+    const a = Math.abs(d), h = Math.floor(a / 60), m = a % 60;
+    return (h ? h + "h" : "") + (m ? (h ? " " : "") + m + "m" : "") + (d > 0 ? " ahead of " : " behind ") + zones[1 - i].n;
+  };
+  box.innerHTML = zones.map(z => `<button type="button"><span class="n">${z.n}</span><span class="t"></span></button>`).join('<span class="sep">·</span>');
+  const btns = [...box.querySelectorAll("button")];
+  const tick = () => zones.forEach((z, i) => {
+    btns[i].querySelector(".t").textContent = new Intl.DateTimeFormat("en-GB", { timeZone: z.tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+  });
+  tick(); setInterval(tick, 10000);
+  btns.forEach((b, i) => {
+    const n = b.querySelector(".n");
+    const swap = text => { n.style.opacity = 0; setTimeout(() => { n.textContent = text; n.style.opacity = 1; }, 120); };
+    b.addEventListener("pointerenter", () => swap(zones[i].n + ", " + gap(i)));
+    b.addEventListener("pointerleave", () => swap(zones[i].n));
+    b.addEventListener("focus", () => swap(zones[i].n + ", " + gap(i)));
+    b.addEventListener("blur", () => swap(zones[i].n));
+  });
+})();
+
+/* "currently" line: cycles through what I am reading, listening to and using.
+   Entries marked sample are placeholders until the real list is added. */
+(() => {
+  const el = $("#currently");
+  if (!el) return;
+  const items = [
+    { k: "Reading", v: "Book title", sample: true },
+    { k: "Listening to", v: "Album title", sample: true },
+    { k: "Using", v: "Tool name", sample: true }
+  ];
+  if (!items.length) return;
+  let i = 0, hold = false;
+  const html = it => `<span class="k">${it.k}</span><span class="v">${it.v}${it.sample ? "<small>sample</small>" : ""}</span>`;
+  el.innerHTML = html(items[i]);
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const next = () => {
+    if (hold) return;
+    el.querySelector(".v").classList.add("out");
+    setTimeout(() => {
+      i = (i + 1) % items.length;
+      el.innerHTML = html(items[i]);
+      const nv = el.querySelector(".v"); nv.classList.add("out"); void nv.offsetWidth; nv.classList.remove("out");
+    }, 450);
+  };
+  setInterval(next, 4200);
+  el.addEventListener("pointerenter", () => hold = true);
+  el.addEventListener("pointerleave", () => hold = false);
+})();
