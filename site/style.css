@@ -1,15 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
-
 :root{
   color-scheme:light;
   --bg:#fbfaf7; --ink:#1b1a18; --mute:#8b877e; --faint:#c9c5bb; --line:#ebe8e0; --card:#f3f1ea;
   --accent:#0071e3;
   --work:#e7b9a1; --project:#a9c79d; --writing:#bcb0dc;
-  --sans:Inter,system-ui,sans-serif;
+  --sans:"Helvetica Neue",HelveticaNeue,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);font-feature-settings:"ss01","cv11","tnum";font-style:normal;
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);font-feature-settings:"tnum";font-style:normal;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .3s,color .3s}
 em,i,cite{font-style:normal}
 ::selection{background:var(--accent);color:#fff}
@@ -120,9 +118,9 @@ html{scroll-behavior:smooth}
 
 /* hover card */
 .tip{position:fixed;left:0;top:0;z-index:10;max-width:250px;padding:10px 14px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;
-  box-shadow:0 14px 30px -12px rgba(0,0,0,.4);pointer-events:none;opacity:0;transform:scale(.9) translateY(4px);transform-origin:0 0;filter:blur(4px);
-  transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1),filter .2s}
-.tip.show{opacity:1;transform:none;filter:none}
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.4);pointer-events:none;opacity:0;transform:scale(.9) translateY(4px);transform-origin:0 0;
+  transition:opacity .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.tip.show{opacity:1;transform:none}
 .exp b{font-weight:500}
 .exp .d{color:var(--mute);font-size:14px;grid-column:1}
 .exp time{grid-column:2;grid-row:1;color:var(--mute);font-size:13px;white-space:nowrap}
@@ -172,3 +170,47 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .feat .year:first-child{margin-top:0}
 .feat a:not([href]){cursor:default}
 .feat a:not([href]):active{transform:none}
+
+/* article pages */
+.post h1.title{margin-bottom:8px;text-wrap:balance}
+.post .sub{margin-bottom:32px}
+.post .body{font-size:16px;line-height:1.75}
+.post .body p{max-width:none;margin:0 0 1.2em}
+.post .body h2{font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.015em;margin:2em 0 .6em;line-height:1.3}
+.post .body h3{font-size:17px;font-weight:600;margin:1.8em 0 .5em}
+.post .body a{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px;transition:text-decoration-color .2s}
+.post .body a:hover{text-decoration-color:var(--ink)}
+.post .body ul,.post .body ol{padding-left:1.3em;margin:0 0 1.2em}
+.post .body li{margin:.3em 0}
+.post .body blockquote{margin:1.5em 0;padding:0 0 0 18px;border-left:2px solid var(--line);color:var(--mute)}
+.post .body hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+.post figure{margin:1.8em 0}
+.post img{display:block;max-width:100%;height:auto;border-radius:14px;background:var(--card)}
+.post figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+.post figure.hero{margin:0 0 2em}
+.post iframe{max-width:100%;border:0;border-radius:14px}
+.post pre,.post code{font-size:14px;background:var(--card);border-radius:8px}
+.post code{padding:1px 6px}.post pre{padding:14px;overflow:auto}
+
+
+
+/* currently line */
+.cur{margin:28px 0 0;font-size:14px;color:var(--mute);min-height:1.65em;display:flex;gap:8px;align-items:baseline}
+.cur:empty{display:none}
+.cur .k{min-width:5.6em}
+.cur .v{color:var(--ink);transition:opacity .45s,transform .45s}
+.cur .v.out{opacity:0;transform:translateY(4px)}
+.cur small{font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-left:8px;color:var(--faint)}
+
+/* headline row with local times */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{margin:0}
+.clock{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.clock button{all:unset;cursor:default;display:inline-flex;gap:6px;color:var(--mute);transition:color .2s}
+.clock button:hover{color:var(--ink)}
+.clock .t{font-variant-numeric:tabular-nums;color:var(--ink)}
+.clock .n{display:inline-block;transition:opacity .2s}
+.clock .sep{opacity:.5}
+.tile .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .art:has(img)::before{display:none}
+.tile span:empty{display:none}

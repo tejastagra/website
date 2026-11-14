@@ -36,26 +36,37 @@ const $ = s => document.querySelector(s);
   });
 })();
 
-/* things: unvalley-style grid. Sample entries until the real list is added. */
+/* things: unvalley-style grid. [category, title, subtitle, image] */
 (() => {
   const grid = $("#grid");
   if (!grid) return;
   const items = [
-    ["books", "Book title", "Author name"], ["books", "Book title", "Author name"], ["books", "Book title", "Author name"],
-    ["tools", "Tool name", "Maker"], ["tools", "Tool name", "Maker"], ["tools", "Tool name", "Maker"],
-    ["objects", "Object name", "Maker"], ["objects", "Object name", "Maker"], ["objects", "Object name", "Maker"],
-    ["music", "Album title", "Artist"], ["music", "Album title", "Artist"], ["music", "Album title", "Artist"]
-  ].map(a => ({ c: a[0], t: a[1], s: a[2], sample: true }));
+    ["music", "Daingad Daingad", "Sachin-Jigar", "things/img/daingad.jpg"],
+    ["music", "Longing", "Nusrat Fateh Ali Khan", "things/img/longing.jpg"],
+    ["music", "Rani", "Ranjit Bawa", "things/img/rani.jpg"],
+    ["music", "Iski Uski", "Akriti Kakar", "things/img/iski.jpg"],
+    ["music", "Piya Ghar Aaya", "Fareed Ayaz", "things/img/piya.jpg"],
+    ["music", "Victory Lap", "Nipsey Hussle", "things/img/victory-lap.jpg"],
+    ["objects", "AirPods Pro 2", "Apple"],
+    ["objects", "MacBook Pro M4", "Apple"],
+    ["objects", "iPhone 17 Pro, white", "Apple"],
+    ["objects", "Apple Watch SE", "Apple"],
+    ["objects", "French press", "IKEA"],
+    ["tools", "Instinct", ""],
+    ["tools", "Apple Music", "Apple", "things/img/apple-music.png"],
+    ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png"]
+  ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3] }));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", music: "Music" };
   const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", music: "#9bbbd0" };
   const filters = $("#filters");
-  grid.innerHTML = items.map((it, i) => `<${it.href ? `a href="${it.href}"` : "div"} class="tile ${it.sample ? "sample" : ""}" data-c="${it.c}" style="--dot:${dots[it.c]};animation-delay:${i * 30}ms"><div class="art"><em>${it.sample ? "Sample" : it.t[0]}</em>${it.href ? "<i>↗</i>" : ""}</div><b>${it.t}</b><span>${it.s}</span></${it.href ? "a" : "div"}>`).join("");
-  filters.innerHTML = Object.keys(labels).map(k => {
+  grid.innerHTML = items.map((it, i) => `<div class="tile" data-c="${it.c}" style="--dot:${dots[it.c]};animation-delay:${i * 30}ms"><div class="art">${it.img ? `<img src="${it.img}" alt="" loading="lazy">` : `<em>${it.t[0]}</em>`}</div><b>${it.t}</b><span>${it.s}</span></div>`).join("");
+  const cats = Object.keys(labels).filter(k => k === "all" || items.some(i => i.c === k));
+  filters.innerHTML = cats.map(k => {
     const c = k === "all" ? items.length : items.filter(i => i.c === k).length;
     return `<button aria-pressed="false" data-f="${k}">${labels[k]}<small>${c}</small></button>`;
   }).join("");
   const apply = f => {
-    if (!labels[f]) f = "all";
+    if (!cats.includes(f)) f = "all";
     filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
     let k = 0;
     grid.querySelectorAll(".tile").forEach(t => {

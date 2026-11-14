@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Apple Pay Works Behind the Scenes · Tejas Tagra</title>
+<meta name="description" content=" While scrolling through my Twitter feed, I came across an interesting tweet about how Apple Pay is more secure than Google Pay. I found some really cool d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="rise">
+    <a class="mark" href="../">TT</a>
+    <nav><a href="../experience.html">Experience</a><a href="../projects.html">Projects</a><a href="../things.html">Things</a><a href="../writing.html" aria-current="page">Writing</a><a href="../featured.html">Featured</a></nav>
+    <div class="tools"><button class="pill" id="copy" type="button" data-email="hello@tejastagra.com" aria-label="Copy email address"><span class="addr">hello@tejastagra.com</span><span class="act"><span class="a">copy</span><span class="b">copied</span></span></button></div>
+  </header>
+  <main>
+    <a class="back rise" href="../writing.html">↖ Writing</a>
+    <article class="post">
+    <h1 class="title rise">How Apple Pay Works Behind the Scenes</h1>
+    <p class="sub rise">19 January 2025 · The Tech Garamond</p>
+    
+    <div class="body rise">
+
+            <p>While scrolling through my Twitter feed, I came across an interesting <a href="https://x.com/theappledesign/status/1880627641524662575?s=46&amp;ref=blog.tejastagra.com" rel="noreferrer">tweet</a> about how Apple Pay is more secure than Google Pay. I found some really cool details about the mechanics behind Apple Pay, so here’s a quick summary of how one of the most secure forms of payment works.</p><p>For those unfamiliar with Apple Pay, it’s a digital payment system available on Apple devices. In a way, it’s similar to India’s UPI, but instead of using a QR code for transactions, Apple Pay uses a tap mechanism, relying on Near Field Communication (NFC) technology. When you make a purchase, you just tap your device at the payment terminal, and the payment is processed instantly.</p><p>Okay, here’s what happens when you use Apple Pay:</p><p>When you add your credit or debit card to your phone, it doesn’t just copy the card info and call it a day. Instead, it creates something called a Device Account Number, or DAN. Think of this as a digital alias for your real card. Your actual card number? It never even leaves your phone.</p><p>The DAN gets stored inside a fancy, tamper-proof chip called the Secure Element. This chip is like a vault, completely isolated from the rest of your phone. Even if your apps get hacked or something shady happens, your payment info is inaccessible.</p><p>So, let’s say you’re at the checkout line, ready to pay. You tap your phone and here’s what happens. Your phone sends the DAN, not your real card number, to the merchant. But that’s not all—it also generates a one-time-use security code for the transaction. Even if someone managed to intercept the data mid-transaction, which is already a stretch, it’d be useless for future purchases.</p><p>Meanwhile, your bank receives the DAN and the security code, checks if everything matches up and gives a go-ahead for the payment. All of this happens in seconds and the merchant never gets their hands on your actual card info. What makes it even cooler is that you have to authorise the payment using Face ID or Touch ID. Biometrics ensure only you can approve payments.</p><p>But here’s the thing: this convenience comes with a catch. Have you ever noticed how easy it is to just tap your phone and move on? It’s almost too easy. Back in the day, when you had to hand over physical cash, it made you pause for a second. Now, with Apple Pay, there’s no tangible exchange of value. It’s just a quick tap and your brain doesn’t really register the “ouch” of spending.</p><p>What’s worse, it’s so fast and frictionless that your inner “Do I really need this?” voice doesn’t even get a chance to chime in. It’s like the financial version of “one more episode” on Netflix.</p><p>So, at the end of the day, Apple Pay is pretty amazing. It’s like having a super-secure, futuristic wallet in your pocket. But you need to be mindful of how you use it. </p>
+        
+    </div>
+    </article>
+  </main>
+  <footer>
+    <span>Originally published on The Tech Garamond, 2025</span>
+    <span><a href="../writing.html">All writing</a></span>
+  </footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
