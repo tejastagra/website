@@ -12,12 +12,6 @@ window.MUSIC=[
   "img": "things/img/m01.jpg"
  },
  {
-  "t": "Rani",
-  "a": "Ranjit Bawa",
-  "url": "https://music.apple.com/us/album/rani-from-bhalwan-singh-soundtrack-with-gurmoh/1306918848?i=1306918870&uo=4",
-  "img": "things/img/m02.jpg"
- },
- {
   "t": "Iski Uski",
   "a": "Akriti Kakar",
   "url": "https://music.apple.com/us/album/iski-uski/1074828947?i=1074829990&uo=4",
@@ -28,12 +22,6 @@ window.MUSIC=[
   "a": "Fareed Ayaz Abu Muhammad Qawwal",
   "url": "https://music.apple.com/us/album/piya-ghar-aaya-coke-studio-season-11/1802062993?i=1802063668&uo=4",
   "img": "things/img/m04.jpg"
- },
- {
-  "t": "Victory Lap",
-  "a": "Nipsey Hussle",
-  "url": "https://music.apple.com/us/album/victory-lap/1318280317?uo=4",
-  "img": "things/img/m05.jpg"
  },
  {
   "t": "Stargazing",
@@ -222,12 +210,6 @@ window.MUSIC=[
   "img": "things/img/m36.jpg"
  },
  {
-  "t": "Jutti Meri (Live)",
-  "a": "Neha Bhasin",
-  "url": "https://music.apple.com/us/album/jutti-meri-live/1703693650?i=1703693653&uo=4",
-  "img": "things/img/m37.jpg"
- },
- {
   "t": "Naina",
   "a": "Pritam",
   "url": "https://music.apple.com/us/album/naina/1531115973?i=1531116192&uo=4",
@@ -244,18 +226,6 @@ window.MUSIC=[
   "a": "Shafqat Amanat Ali",
   "url": "https://music.apple.com/us/album/tu-hi-mera/514419701?i=514419703&uo=4",
   "img": "things/img/m40.jpg"
- },
- {
-  "t": "Chaleya",
-  "a": "Anirudh Ravichander",
-  "url": "https://music.apple.com/us/album/chaleya-from-jawan/1702461666?i=1702461667&uo=4",
-  "img": "things/img/m41.jpg"
- },
- {
-  "t": "Ghungroo",
-  "a": "Vishal",
-  "url": "https://music.apple.com/us/album/ghungroo/1481956479?i=1481956481&uo=4",
-  "img": "things/img/m42.jpg"
  },
  {
   "t": "O Maahi",
@@ -406,5 +376,137 @@ window.MUSIC=[
   "a": "Hamza Malik",
   "url": "https://music.apple.com/us/album/alfaaz/6780842656?i=6780842658&uo=4",
   "img": "things/img/m67.jpg"
+ },
+ {
+  "t": "Slow Motion Angreza",
+  "a": "Shankar Ehsaan Loy",
+  "url": "https://music.apple.com/us/album/slow-motion-angreza/660158566?i=660158692&uo=4",
+  "img": "things/img/n00.jpg"
+ },
+ {
+  "t": "Mera Yaar",
+  "a": "Shankar Ehsaan Loy",
+  "url": "https://music.apple.com/us/album/mera-yaar/660158566?i=660158687&uo=4",
+  "img": "things/img/n01.jpg"
+ },
+ {
+  "t": "Dil Le Gayee",
+  "a": "Jassi",
+  "url": "https://music.apple.com/us/album/dil-le-gayee/1513962319?i=1513962368&uo=4",
+  "img": "things/img/n02.jpg"
+ },
+ {
+  "t": "Vienna",
+  "a": "Billy Joel",
+  "url": "https://music.apple.com/us/album/vienna/158617952?i=158618071&uo=4",
+  "img": "things/img/n03.jpg"
+ },
+ {
+  "t": "Something in the Orange",
+  "a": "Zach Bryan",
+  "url": "https://music.apple.com/us/album/something-in-the-orange/1620419728?i=1620419734&uo=4",
+  "img": "things/img/n04.jpg"
+ },
+ {
+  "t": "Ride Slow",
+  "a": "Russ",
+  "url": "https://music.apple.com/us/album/ride-slow/1226725825?i=1226726743&uo=4",
+  "img": "things/img/n05.jpg"
+ },
+ {
+  "t": "Foldin Clothes",
+  "a": "J. Cole",
+  "url": "https://music.apple.com/us/album/foldin-clothes/1440924436?i=1440924590&uo=4",
+  "img": "things/img/n06.jpg"
+ },
+ {
+  "t": "Praise The Lord (Da Shine)",
+  "a": "A$AP Rocky",
+  "url": "https://music.apple.com/us/album/praise-the-lord-da-shine-feat-skepta/1388565682?i=1388566993&uo=4",
+  "img": "things/img/n07.jpg"
+ },
+ {
+  "t": "Stronger",
+  "a": "Kanye West",
+  "url": "https://music.apple.com/us/album/stronger/1442845779?i=1442846328&uo=4",
+  "img": "things/img/n08.jpg"
+ },
+ {
+  "t": "Kyoto",
+  "a": "Phoebe Bridgers",
+  "url": "https://music.apple.com/us/album/kyoto/1504699857?i=1504699860&uo=4",
+  "img": "things/img/n09.jpg"
+ },
+ {
+  "t": "HUMBLE.",
+  "a": "Kendrick Lamar",
+  "url": "https://music.apple.com/us/album/humble/1440881722?i=1440882165&uo=4",
+  "img": "things/img/n10.jpg"
+ },
+ {
+  "t": "Can't Tell Me Nothing",
+  "a": "Kanye West",
+  "url": "https://music.apple.com/us/album/cant-tell-me-nothing/1442845779?i=1442846473&uo=4",
+  "img": "things/img/n11.jpg"
+ },
+ {
+  "t": "Isn't She Lovely",
+  "a": "Stevie Wonder",
+  "url": "https://music.apple.com/us/album/isnt-she-lovely/1440788438?i=1440788554&uo=4",
+  "img": "things/img/n12.jpg"
+ },
+ {
+  "t": "Good Luck Charm",
+  "a": "Aman Hayer",
+  "url": "https://music.apple.com/us/album/good-luck-charm/403979563?i=403979720&uo=4",
+  "img": "things/img/n13.jpg"
+ },
+ {
+  "t": "misses",
+  "a": "Dominic Fike",
+  "url": "https://music.apple.com/us/album/misses/1744185197?i=1744185828&uo=4",
+  "img": "things/img/n14.jpg"
+ },
+ {
+  "t": "Passionfruit",
+  "a": "Drake",
+  "url": "https://music.apple.com/us/album/passionfruit/1440891750?i=1440892167&uo=4",
+  "img": "things/img/n15.jpg"
+ },
+ {
+  "t": "Honey Moon",
+  "a": "Mac DeMarco",
+  "url": "https://music.apple.com/us/album/honey-moon/1790537654?i=1790537655&uo=4",
+  "img": "things/img/n16.jpg"
+ },
+ {
+  "t": "Main Hogaya Sharabbi",
+  "a": "Panjabi MC",
+  "url": "https://music.apple.com/us/album/main-hogaya-sharabbi/1595774231?i=1595774241&uo=4",
+  "img": "things/img/n17.jpg"
+ },
+ {
+  "t": "Solo Dance",
+  "a": "Martin Jensen",
+  "url": "https://music.apple.com/us/album/solo-dance/1166313661?i=1166313937&uo=4",
+  "img": "things/img/n18.jpg"
+ },
+ {
+  "t": "Safe and Sound",
+  "a": "Capital Cities",
+  "url": "https://music.apple.com/us/album/safe-and-sound/1766005714?i=1766005715&uo=4",
+  "img": "things/img/n19.jpg"
+ },
+ {
+  "t": "Shotgun",
+  "a": "George Ezra",
+  "url": "https://music.apple.com/us/album/shotgun/1331589118?i=1331589486&uo=4",
+  "img": "things/img/n20.jpg"
+ },
+ {
+  "t": "Dekha Hi Nahi",
+  "a": "Osho Jain",
+  "url": "https://music.apple.com/us/album/dekha-hi-nahi/1770529182?i=1770529491&uo=4",
+  "img": "things/img/n21.jpg"
  }
 ];

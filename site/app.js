@@ -40,7 +40,8 @@ const $ = s => document.querySelector(s);
 (() => {
   const grid = $("#grid");
   if (!grid) return;
-  const music = (window.MUSIC || []).map(m => ({ c: "music", t: m.t, s: m.a, img: m.img, href: m.url }));
+  const shuffled = (window.MUSIC || []).map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+  const music = shuffled.map(m => ({ c: "music", t: m.t, s: m.a, img: m.img, href: m.url }));
   const items = music.concat([
     ["objects", "AirPods Pro 2", "Apple"],
     ["objects", "MacBook Pro M4", "Apple"],
