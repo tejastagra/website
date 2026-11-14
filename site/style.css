@@ -165,3 +165,8 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 
 .read small{color:var(--mute);margin-left:8px;font-size:13px}
 .read a{cursor:default}
+
+.feat a{align-items:baseline}
+.feat b{display:block;font-weight:500}
+.feat small{display:block;color:var(--mute);font-size:14px;line-height:1.5;margin-top:2px}
+.feat .year:first-child{margin-top:0}
