@@ -430,3 +430,32 @@ const $ = s => document.querySelector(s);
   };
   bind("sv", "svp"); bind("anu", "anup");
 })();
+
+
+/* did you know: a random fact, another on click. Placeholder facts to be replaced. */
+(() => {
+  const el = $("#fact"), btn = $("#another");
+  if (!el || !btn) return;
+  const facts = [
+    "Honey never spoils. Edible honey has been found in Egyptian tombs.",
+    "Oxford University is older than the Aztec Empire.",
+    "Octopuses have three hearts.",
+    "Botanically, bananas are berries and strawberries are not.",
+    "Wombat droppings are cube shaped.",
+    "The world's first webcam pointed at a coffee pot in a Cambridge corridor.",
+    "Sharks are older than trees.",
+    "Canberra was designed by Walter Burley Griffin and Marion Mahony Griffin after a 1912 international competition.",
+    "The shortest war on record lasted about 40 minutes, between Britain and Zanzibar in 1896.",
+    "Srinagar has a floating post office on Dal Lake."
+  ];
+  let last = -1;
+  const show = first => {
+    let i; do { i = Math.floor(Math.random() * facts.length); } while (i === last && facts.length > 1);
+    last = i;
+    if (first) { el.textContent = facts[i]; return; }
+    el.classList.add("swap");
+    setTimeout(() => { el.textContent = facts[i]; el.classList.remove("swap"); }, 160);
+  };
+  show(true);
+  btn.addEventListener("click", () => show(false));
+})();

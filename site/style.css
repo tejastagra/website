@@ -506,3 +506,18 @@ header:not(.hh) nav a[aria-current]{background:none;color:var(--ink)}
 .home .reach{margin-top:56px}
 .home .about{margin:48px 0 0;max-width:560px;font-size:16px;line-height:1.55;letter-spacing:-.011em;color:var(--ink)}
 .home .reach{margin-top:56px}
+
+/* big statement, did you know */
+.home header{margin-bottom:clamp(60px,14vh,150px)}
+.home .say{font-size:clamp(40px,6.6vw,88px);line-height:1.02;letter-spacing:-.055em;max-width:12.5em}
+.home .intro .now{font-size:17px;margin-top:22px}
+.home .intro .now + .now{margin-top:10px}
+.home .about{margin-top:56px}
+.home .dyk{margin:56px 0 0;display:grid;grid-template-columns:auto 1fr auto;gap:6px 24px;align-items:baseline;padding-top:20px;border-top:1px solid var(--line);font-size:16px}
+.home .dyk .k{color:var(--mute)}
+.home .dyk p{margin:0;max-width:none;transition:opacity .16s;letter-spacing:-.011em}
+.home .dyk p.swap{opacity:0}
+.home .dyk .lnk{all:unset;cursor:pointer;color:var(--mute);border-bottom:1px solid var(--faint);font-size:14px}
+.home .dyk .lnk:hover{color:var(--ink)}
+@media(max-width:620px){.home .dyk{grid-template-columns:1fr}}
+.home .dyk{margin-top:44px}
