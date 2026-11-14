@@ -504,3 +504,5 @@ header:not(.hh) nav a[aria-current]{background:none;color:var(--ink)}
 .home .reach{margin-top:72px}
 .home .cols{margin:72px 0 0}
 .home .reach{margin-top:56px}
+.home .about{margin:48px 0 0;max-width:560px;font-size:16px;line-height:1.55;letter-spacing:-.011em;color:var(--ink)}
+.home .reach{margin-top:56px}
