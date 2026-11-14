@@ -615,3 +615,10 @@ header:not(.hh) .tools .pill{padding:4px 5px 4px 12px;gap:8px}
 /* header identical and static on every page */
 header,header.rise{animation:none !important;opacity:1 !important;transform:none !important}
 .home{padding-top:40px}
+
+/* longer entry */
+.exp.long{cursor:default}
+.exp.long p,.exp.long ul{grid-column:1 / -1;margin:10px 0 0;font-size:14px;line-height:1.55;color:var(--mute);max-width:none}
+.exp.long ul{list-style:none;padding:0;margin-top:8px}
+.exp.long li{position:relative;padding-left:16px;margin:3px 0}
+.exp.long li::before{content:"";position:absolute;left:2px;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--faint,#c9c7c1)}
