@@ -521,3 +521,22 @@ header:not(.hh) nav a[aria-current]{background:none;color:var(--ink)}
 .home .dyk .lnk:hover{color:var(--ink)}
 @media(max-width:620px){.home .dyk{grid-template-columns:1fr}}
 .home .dyk{margin-top:44px}
+
+/* one screen: text, then the sunrise */
+.home header{margin-bottom:clamp(48px,11vh,110px)}
+.home .about{margin-top:40px;color:var(--mute)}
+.home .reach{margin-top:40px}
+.flow{margin-top:36px !important}
+body[data-home]{min-height:100svh;display:flex;flex-direction:column}
+body[data-home] .home{flex:none}
+body[data-home] > .wrap{margin-top:auto;width:min(860px,90vw)}
+.home ~ .wrap footer{margin-top:32px}
+.flow{margin-top:28px !important}
+.home{padding-top:32px}
+.home header{margin-bottom:clamp(28px,6vh,64px)}
+.home .say{font-size:clamp(38px,5.4vw,76px)}
+.home .intro .now{margin-top:16px}
+.home .about{margin-top:28px}
+.home .reach{margin-top:24px}
+.home ~ .wrap footer{margin-top:20px}
+.flow{margin-top:18px !important}
