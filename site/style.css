@@ -569,3 +569,4 @@ header:not(.hh) nav a{font-size:16px}
 .home .reach{display:flex;justify-content:center}
 .home .reach .c-br{display:flex;justify-content:center}
 .home .c-br .clock{justify-content:center}
+.home header{margin-bottom:clamp(52px,10.5vh,96px)}
