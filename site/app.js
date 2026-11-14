@@ -160,7 +160,7 @@ const $ = s => document.querySelector(s);
   const hex = c => "#" + c.map(n => Math.max(0, Math.min(255, Math.round(n / 17) * 17)).toString(16).padStart(2, "0")).join("");
   /* the print uses few colours, so each cell takes the nearest one and its own character */
   const PAL = [
-    [[236, 220, 184], ".", [214, 186, 140]],   /* cream sky */
+    [[236, 220, 184], " ", null],              /* cream sky, left white */
     [[250, 246, 236], " ", null],              /* white foam */
     [[170, 206, 224], ":", [120, 176, 208]],   /* pale blue */
     [[96, 150, 192], "+", [64, 120, 176]],     /* light blue */
