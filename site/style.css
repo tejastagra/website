@@ -466,3 +466,14 @@ body[data-home] .hero header{display:flex;justify-content:space-between}
 .home + .svp + .svp + .wrap,.home ~ .wrap{padding-top:0}
 .home ~ .wrap footer{margin-top:80px}
 @media(max-width:560px){.home .cols a em{display:none}.home .cols a i{display:none}}
+
+/* one page width everywhere */
+.wrap,.wrap.wide{width:min(620px,88vw);max-width:none}
+@media(max-width:720px){.wrap,.wrap.wide{width:auto}}
+.grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}}
+/* grey hover on collections */
+.home .cols a{margin:0 -12px;padding:11px 12px;border-radius:10px;transition:background .15s}
+.home .cols a:hover{background:var(--card)}
+.home .cols a:hover i{border-color:var(--faint)}
+.home .cols a:hover{background:#efeeec}
