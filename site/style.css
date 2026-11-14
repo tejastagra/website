@@ -348,3 +348,15 @@ h2.first{margin-top:96px}
 .fig canvas{aspect-ratio:1.5}
 .hero .stmt{max-width:min(520px,36vw)}
 @media(max-width:820px){.fig{width:90vw}.hero .stmt{max-width:88vw}}
+
+/* home: a short note in my own voice, nothing else */
+.hero .letter{position:absolute;left:5vw;top:50%;transform:translateY(-50%);width:min(900px,68vw);z-index:2}
+.hero .letter h1{margin:0;font-size:clamp(26px,3.5vw,52px);line-height:1.2;letter-spacing:-.035em;font-weight:400;text-wrap:pretty;color:var(--ink)}
+.hero .letter h1 span{color:#9a968d}
+.hero .letter .cur{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:44px 0 0;font-size:13px;color:var(--mute);letter-spacing:.01em;min-height:0}
+.hero .letter .cur i{display:inline-block;width:18px;height:1px;background:var(--faint)}
+@media(max-width:820px){.hero .letter{width:88vw;top:46%}.hero .letter h1{font-size:clamp(22px,6vw,34px)}.hero .letter .cur{margin-top:28px}}
+.hero .letter h1{font-size:clamp(24px,3.2vw,46px)}
+.hero .letter .cur{flex-wrap:nowrap;gap:0 10px;white-space:nowrap}
+.hero .letter .cur i{width:12px}
+@media(max-width:820px){.hero .letter .cur{flex-wrap:wrap;gap:6px 10px}}
