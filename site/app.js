@@ -222,3 +222,28 @@ const $ = s => document.querySelector(s);
   addEventListener("scroll", req, { passive: true }); addEventListener("resize", req);
   focus();
 })();
+
+/* home: the index previews each section beside the cursor, with a little spring in it */
+(() => {
+  const idx = $("#idx"), pv = $("#pv");
+  if (!idx || !pv || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  let x = 0, y = 0, tx = 0, ty = 0, raf = 0, shown = false, s = .9, ts = .9;
+  const loop = () => {
+    x += (tx - x) * .2; y += (ty - y) * .2; s += (ts - s) * .18;
+    pv.style.transform = `translate(${x}px,${y}px) scale(${s.toFixed(3)}) rotate(${((tx - x) * .04).toFixed(2)}deg)`;
+    raf = (Math.abs(tx - x) > .3 || Math.abs(ty - y) > .3 || Math.abs(ts - s) > .002) ? requestAnimationFrame(loop) : 0;
+  };
+  const move = e => {
+    tx = Math.min(innerWidth - pv.offsetWidth - 16, e.clientX + 28); ty = Math.min(innerHeight - pv.offsetHeight - 16, e.clientY - pv.offsetHeight / 2);
+    if (!shown) { x = tx; y = ty; }
+    if (!raf) raf = requestAnimationFrame(loop);
+  };
+  idx.querySelectorAll("a").forEach(a => {
+    a.addEventListener("pointerenter", e => {
+      pv.style.background = a.dataset.bg; pv.querySelector("b").textContent = a.dataset.t; pv.querySelector("span").textContent = a.dataset.s;
+      move(e); shown = true; ts = 1; pv.classList.add("show"); if (!raf) raf = requestAnimationFrame(loop);
+    });
+    a.addEventListener("pointermove", move);
+    a.addEventListener("pointerleave", () => { shown = false; ts = .9; pv.classList.remove("show"); if (!raf) raf = requestAnimationFrame(loop); });
+  });
+})();
