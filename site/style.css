@@ -3,11 +3,11 @@
   --bg:#fbfaf7; --ink:#1b1a18; --mute:#8b877e; --faint:#c9c5bb; --line:#ebe8e0; --card:#f3f1ea;
   --accent:#0071e3;
   --work:#e7b9a1; --project:#a9c79d; --writing:#bcb0dc;
-  --sans:"Helvetica Neue",HelveticaNeue,Helvetica,Arial,sans-serif;
+  --sans:Inter,system-ui,-apple-system,"Helvetica Neue",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);font-feature-settings:"tnum";font-style:normal;
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--sans);font-feature-settings:"ss01","cv11","tnum";font-style:normal;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background .3s,color .3s}
 em,i,cite{font-style:normal}
 ::selection{background:var(--accent);color:#fff}
@@ -215,3 +215,14 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .tile .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tile .art:has(img)::before{display:none}
 .tile span:empty{display:none}
+
+/* collections: name, dotted leader, description (after unvalley) */
+.coll a{display:flex;align-items:baseline;gap:12px;padding:10px 12px;margin:0 -12px;border-radius:12px;transition:background .2s}
+.coll a:hover,.coll a:focus-visible{background:var(--card)}
+.coll b{font-weight:400;white-space:nowrap}
+.coll .dots{flex:1;min-width:16px;border-bottom:1px dotted var(--faint);transform:translateY(-4px);transition:border-color .2s}
+.coll a:hover .dots{border-color:var(--mute)}
+.coll span{color:var(--mute);text-align:right;transition:color .2s}
+.coll a:hover span{color:var(--ink)}
+.coll a:active{transform:scale(.995)}
+@media(max-width:560px){.coll a{flex-wrap:wrap;gap:0 12px}.coll .dots{display:none}.coll b{white-space:normal}.coll span{margin-left:auto;text-align:right}}
