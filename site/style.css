@@ -413,3 +413,7 @@ body[data-home] .hero header{display:flex;justify-content:space-between}
 .opt-label{top:auto;bottom:12px;white-space:nowrap}
 .opt-label{line-height:1;padding:7px 12px;gap:8px}
 .opt-label a{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px}
+
+/* centred statement home */
+.hero.centre .say{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);margin:0;width:min(1000px,88vw);text-align:center;font-size:clamp(34px,5.6vw,84px);line-height:1.04;letter-spacing:-.05em;font-weight:400;text-wrap:balance;z-index:2}
+@media(max-width:820px){.hero.centre .say{font-size:clamp(32px,9vw,52px)}}
