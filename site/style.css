@@ -655,3 +655,6 @@ h2.first{margin-top:40px}
 .co .d{margin:0 0 4px}
 .tl{margin-top:10px}
 .edu.rise + h2,.edu + h2,.rise + h2{margin-top:64px}
+
+/* white tiles */
+.tile .art{background:#fff;box-shadow:inset 0 0 0 1px #ececea}
