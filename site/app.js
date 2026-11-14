@@ -206,12 +206,31 @@ const $ = s => document.querySelector(s);
   }
 })();
 
-/* home: a slowly turning armillary sphere in hairlines */
+/* home: a field of ventures drawn as hairlines. Most end early, one compounds. */
 (() => {
-  const cv = $("#orb");
+  const cv = $("#fig");
   if (!cv) return;
   const ctx = cv.getContext("2d");
-  let W = 0, H = 0, t = 0, speed = .0016, tgtSpeed = .0016, tilt = .32, tgtTilt = .32, raf = 0, visible = true;
+  const rnd = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const N = 46, T = 140;
+  let W = 0, H = 0, paths = [], best = 0, p = 1, raf = 0, visible = true;
+  const make = () => {
+    paths = [];
+    for (let i = 0; i < N; i++) {
+      const pts = [0]; let x = 0;
+      const mu = -.006 + Math.random() * .004, sg = .05 + Math.random() * .05;
+      for (let k = 1; k < T; k++) {
+        x += mu + sg * rnd() * .6;
+        if (Math.random() < .012) x += .22 + Math.random() * .3;
+        if (x < -1.6) break;                  /* the company ends here */
+        pts.push(x);
+      }
+      paths.push(pts);
+    }
+    let bi = 0, bv = -9;
+    paths.forEach((pt, i) => { if (pt.length === T && pt[T - 1] > bv) { bv = pt[T - 1]; bi = i; } });
+    best = bi;
+  };
   const size = () => {
     const dpr = Math.min(2, devicePixelRatio || 1);
     W = cv.clientWidth; H = cv.clientHeight;
@@ -219,35 +238,46 @@ const $ = s => document.querySelector(s);
   };
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
-    const cx = W / 2, cy = H / 2, R = Math.min(W, H) * .42;
-    ctx.lineWidth = .8;
-    /* meridians */
-    const M = 14;
-    for (let i = 0; i < M; i++) {
-      const a = (i / M) * Math.PI + t;
-      const rx = Math.abs(Math.cos(a)) * R;
-      ctx.strokeStyle = i === 0 ? "rgba(0,113,227,.95)" : "rgba(27,26,24,.5)";
-      ctx.lineWidth = i === 0 ? 1.3 : .8;
-      ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(.4, rx), R, 0, 0, Math.PI * 2); ctx.stroke();
-    }
-    /* parallels */
-    ctx.lineWidth = .8;
-    [-75, -50, -25, 0, 25, 50, 75].forEach(d => {
-      const f = d * Math.PI / 180, r = Math.cos(f) * R, y = cy + Math.sin(f) * R;
-      ctx.strokeStyle = d === 0 ? "rgba(27,26,24,.75)" : "rgba(27,26,24,.38)";
-      ctx.beginPath(); ctx.ellipse(cx, y, r, Math.max(.4, r * tilt * .08 + 0), 0, 0, Math.PI * 2); ctx.stroke();
+    const L = 34, B = H - 30, Tp = 22, Rr = W - 30;
+    let lo = -1.7, hi = 0;
+    paths.forEach(pt => pt.forEach(v => { if (v > hi) hi = v; }));
+    hi = Math.max(hi, 1.2);
+    const X = k => L + (k / (T - 1)) * (Rr - L), Y = v => B - ((v - lo) / (hi - lo)) * (B - Tp);
+    /* axes and the cost line */
+    ctx.strokeStyle = "rgba(27,26,24,.35)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(L, Tp); ctx.lineTo(L, B); ctx.lineTo(Rr, B); ctx.stroke();
+    ctx.strokeStyle = "rgba(27,26,24,.22)"; ctx.setLineDash([2, 4]);
+    ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(Rr, Y(0)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(27,26,24,.55)"; ctx.font = "10px Inter, system-ui, sans-serif"; ctx.letterSpacing = ".04em";
+    const lab = (s, x, y) => { ctx.lineWidth = 4; ctx.strokeStyle = "#fff"; ctx.strokeText(s, x, y); ctx.fillText(s, x, y); };
+    ctx.textAlign = "left"; lab("COST", L + 6, Y(0) - 6);
+    ctx.fillText("VALUE, LOG SCALE", L + 6, 12);
+    ctx.textAlign = "right"; ctx.fillText("TIME", Rr, B + 20);
+    const upto = Math.floor(p * (T - 1));
+    paths.forEach((pt, i) => {
+      if (i === best) return;
+      ctx.strokeStyle = "rgba(27,26,24,.42)"; ctx.lineWidth = .8;
+      ctx.beginPath();
+      const n = Math.min(pt.length - 1, upto);
+      for (let k = 0; k <= n; k++) { const x = X(k), y = Y(pt[k]); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+      if (pt.length - 1 <= upto) { const k = pt.length - 1; ctx.strokeStyle = "rgba(27,26,24,.6)"; ctx.beginPath(); ctx.moveTo(X(k), Y(pt[k]) - 3); ctx.lineTo(X(k), Y(pt[k]) + 3); ctx.stroke(); }
     });
-    /* outer ring */
-    ctx.strokeStyle = "rgba(27,26,24,.85)"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = "rgba(27,26,24,.22)"; ctx.lineWidth = .8;
-    ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, Math.PI * 2); ctx.stroke();
+    const bp = paths[best], n = Math.min(bp.length - 1, upto);
+    ctx.strokeStyle = "#0071e3"; ctx.lineWidth = 1.6; ctx.lineJoin = "round";
+    ctx.beginPath();
+    for (let k = 0; k <= n; k++) { const x = X(k), y = Y(bp[k]); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+    if (p >= 1) { ctx.fillStyle = "#0071e3"; ctx.textAlign = "right"; lab("THE OUTLIER", X(T - 1), Math.max(30, Y(bp[T - 1]) - 12)); }
   };
-  const loop = () => { speed += (tgtSpeed - speed) * .05; t += speed; draw(); raf = visible ? requestAnimationFrame(loop) : 0; };
-  size(); draw();
+  const run = () => {
+    make(); p = 0; cancelAnimationFrame(raf);
+    const t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion:reduce)").matches ? 1 : 4200;
+    const step = now => { p = Math.min(1, (now - t0) / dur); draw(); if (p < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  };
+  size(); run();
   addEventListener("resize", () => { size(); draw(); });
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  addEventListener("pointermove", e => { tgtSpeed = .0016 + Math.abs(e.clientX / innerWidth - .5) * .006 * (e.clientX > innerWidth / 2 ? 1 : -1) * .6 + .0014 * (e.clientX / innerWidth); });
-  new IntersectionObserver(en => { visible = en[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
-  raf = requestAnimationFrame(loop);
+  const btn = $("#redraw"); if (btn) btn.addEventListener("click", run);
+  cv.addEventListener("click", run);
 })();
