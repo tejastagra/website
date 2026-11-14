@@ -153,7 +153,7 @@ const $ = s => document.querySelector(s);
   if (!f || !s) return;
   const base = s.src.replace(/app\.js.*$/, "");
 
-  /* Mumbai on the left, Australia on the right: the Gateway of India and a red kangaroo either side of a sunrise over water.
+  /* India on the left, Australia on the right: the Taj Mahal and a red kangaroo either side of a sunrise over water.
      Drawn in coloured characters across the full width. The sun follows the cursor. */
   const pre = document.createElement("pre");
   pre.className = "flow"; pre.setAttribute("aria-hidden", "true");
@@ -173,37 +173,44 @@ const $ = s => document.querySelector(s);
     return Math.hypot(px - ax - t * dx, py - ay - t * dy) <= ra + (rb - ra) * t;
   };
   /* codes: 0 empty, 1 body, 2 light detail, 3 inner detail, 4 dark spot */
-  const gateway = (x, y) => {                    /* x from the centre, y up from the ground */
+  const taj = (x, y) => {                        /* the Taj Mahal: x from the centre, y up from the ground */
     const ax = Math.abs(x);
     if (y < 0) return 0;
-    const AT = 7, AR = 3.7;
-    if (ax <= AR && (y <= AT || x * x + (y - AT) * (y - AT) <= AR * AR)) return 0;               /* the great arch */
-    if (y <= .8 && ax <= 15.2) return 1;                                                           /* steps */
-    if (y <= 1.6 && ax <= 14.4) return 1;
-    const ring = y > AT ? Math.hypot(x, y - AT) : ax;                                              /* moulding round the arch */
-    if (ax <= 9.8 && y <= 12.8 && ring > AR && ring <= AR + .75) return 2;
-    if (ax <= 14.4 && y <= 5.2) {                                                                  /* low wings with small arched windows */
-      if (Math.abs(ax - 11.6) <= .8 && y >= 2 && (y <= 3.5 || (ax - 11.6) ** 2 + (y - 3.5) ** 2 <= .64)) return 3;
-      if (y >= 4.4 && y <= 4.7) return 2;
+    if (y <= 1.2 && ax <= 18.6) return 1;                                                          /* platform */
+    if (y <= 2.6 && ax <= 16.4) return (y > 2.2 && ax <= 16.4) ? 2 : 1;
+    const mx = Math.abs(ax - 14.2);                                                                /* the four minarets */
+    if (ax > 11.5 && ax < 17) {
+      if (y <= 14.6 && mx <= .95 - y * .012) return ((y > 7.2 && y < 7.7) || (y > 11 && y < 11.5)) ? 2 : 1;
+      if ((y > 7.2 && y < 7.7 || y > 11 && y < 11.5) && mx <= 1.55) return 2;
+      if (y > 14.4 && y <= 15 && mx <= 1.6) return 2;
+      if (y > 15 && (mx / 1.3) ** 2 + ((y - 15) / 1.9) ** 2 <= 1) return 1;
+      if (mx <= .2 && y > 16.8 && y <= 18.4) return 2;
+    }
+    if (ax <= 9 && y > 2.6 && y <= 12.5) {                                                         /* main building */
+      const rec = ax <= 2 && y >= 3.4 && (y <= 8 || ax <= (10.4 - y) * .85);
+      if (rec) return 3;                                                                           /* the great arched portal */
+      if (ax <= 2.7 && y >= 3 && (y <= 8.4 || ax <= (11.1 - y) * .85 + .5)) return 2;
+      const dx = Math.abs(ax - 6.3);
+      if (dx <= 1 && y >= 4 && (y <= 8.2 || dx <= (9.6 - y) * .7)) return 3;                      /* side arches */
+      if (dx <= .7 && y >= 9.6 && y <= 11.6 && (y <= 10.8 || dx <= (12 - y) * .6)) return 3;
+      if (y >= 12.05) return 2;
+      if (ax >= 8.3 && ax <= 8.6) return 2;
       return 1;
     }
-    if (ax <= 9.8 && y <= 12.8) {                                                                  /* main block with carved lattice panels */
-      if (ax >= 5.5 && ax <= 8.9 && y >= 6 && y <= 11.6 && (Math.floor(ax * 2.2) + Math.floor(y * 2.2)) % 2 === 0) return 3;
-      if (y >= 5.2 && y <= 5.55) return 2;
-      if (y >= 12.1 && y <= 12.4) return 2;
-      return 1;
+    const cx = Math.abs(ax - 7.9);                                                                 /* four small roof kiosks */
+    if (ax > 5.5 && ax < 10.5 && y > 12.5) {
+      if (y <= 14.4 && cx <= 1.2) return cx > .55 ? 1 : 0;
+      if (y > 14.4 && (cx / 1.4) ** 2 + ((y - 14.4) / 1.6) ** 2 <= 1) return 1;
+      if (cx <= .2 && y > 15.8 && y <= 17.2) return 2;
     }
-    if (ax <= 10.4 && y > 12.8 && y <= 14.3) { if (y > 13.7 && Math.floor((ax + 20) / .9) % 2 === 0) return 0; return 1; }   /* parapet with crenels */
-    if (ax <= 2.6 && y > 14.3 && y <= 15.5) return (ax <= .5 && y > 14.6 && y < 15.2) ? 3 : 1;     /* drum */
-    if (y > 15.5 && (x / 4.9) ** 2 + ((y - 15.5) / 4.7) ** 2 <= 1) return (Math.abs(Math.sin(x * 1.5)) > .94 && y < 19.5) ? 2 : 1;   /* dome with ribs */
-    if (ax <= .4 && y > 20 && y <= 22.8) return 1;                                                 /* finial */
-    if (x > 0 && x <= 2.8 && y >= 21.7 && y <= 22.6 - x * .12 + Math.sin(x * 2) * .3) return 2;    /* flag */
-    for (const tx of [6.1, 9.1]) {                                                                 /* four turrets */
-      const dx = ax - tx;
-      if (Math.abs(dx) <= 1 && y > 14.3 && y <= 17.4) return (Math.abs(dx) <= .32 && y > 15.2 && y <= 16.5) ? 3 : 1;
-      if (y > 17.4 && (dx / 1.3) ** 2 + ((y - 17.4) / 2.1) ** 2 <= 1) return 1;
-      if (Math.abs(dx) <= .25 && y > 19.4 && y <= 20.7) return 1;
+    if (ax <= 3.9 && y > 12.5 && y <= 15.6) return (Math.floor(ax * 2.6) % 2 === 0 && y > 13.1 && y < 15) ? 3 : 1;   /* drum */
+    const t = (y - 15.6) / 9.3;
+    if (t >= 0 && t <= 1) {                                                                        /* the great dome */
+      const w = t < .28 ? 3.9 + (4.9 - 3.9) * (t / .28) : 4.9 * Math.sqrt(Math.max(0, 1 - ((t - .28) / .72) ** 2));
+      if (ax <= w) return (Math.abs(Math.sin(x * 1.7)) > .95 && t > .25) ? 2 : 1;
     }
+    if (ax <= .35 && y > 24.8 && y <= 28.2) return 1;                                              /* finial */
+    if (Math.abs(Math.hypot(x, y - 26.8) - 1) < .3 && y > 25.2) return 2;
     return 0;
   };
   const roo = (x, y) => {                        /* facing left, x from the feet, y up from the ground */
@@ -229,13 +236,13 @@ const $ = s => document.querySelector(s);
     if (cap(x, y, 4.2, 9.6, 4.4, 7.6, 1.6, 1.4) && x < 3.6) return 2;
     return 1;
   };
-  const GX = 48, KX = 146, GS = 1.62, KS = 1.38;
-  const sil = (ux, up) => { const g = gateway((ux - GX) / GS, up / GS); if (g) return g; const r = roo((ux - KX) / KS, up / KS); return r ? r + 10 : 0; };
+  const GX = 48, KX = 146, GS = 1.4, KS = 1.38;
+  const sil = (ux, up) => { const g = taj((ux - GX) / GS, up / GS); if (g) return g; const r = roo((ux - KX) / KS, up / KS); return r ? r + 10 : 0; };
   const paint = (c, edge, x, y) => {
-    if (c < 10) {                                /* the Gateway: basalt stone, golden where carved */
-      if (c === 2) return [(x + y) % 3 ? "%" : "#", [198, 158, 96]];
-      if (c === 3) return [(x + y) % 2 ? "+" : "=", [232, 196, 124]];
-      return edge ? ["@", [30, 24, 24]] : [((x * 7 + y * 13) % 4 === 0) ? "#" : "@", [72, 60, 54]];
+    if (c < 10) {                                /* the Taj Mahal: sunlit marble, gold trim, deep shadow in the arches */
+      if (c === 2) return [(x + y) % 3 ? "%" : "#", [200, 156, 84]];
+      if (c === 3) return ["@", [104, 82, 78]];
+      return edge ? ["@", [140, 104, 84]] : [((x * 7 + y * 13) % 4 === 0) ? "#" : "%", [226, 190, 150]];
     }
     c -= 10;                                     /* the kangaroo: red fur, pale chest and muzzle */
     if (c === 4) return ["@", [18, 14, 14]];
