@@ -498,3 +498,20 @@ const $ = s => document.querySelector(s);
     const sn = document.getElementById("slopnote"); if (sn) sn.hidden = b.dataset.f !== "AI slop";
   });
 })();
+
+
+/* phones: the menu button opens the navigation as a full sheet */
+(() => {
+  const b = document.getElementById("menu");
+  if (!b) return;
+  const set = open => {
+    document.body.classList.toggle("menu-open", open);
+    b.setAttribute("aria-expanded", open);
+    b.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  b.addEventListener("click", () => set(!document.body.classList.contains("menu-open")));
+  document.querySelectorAll("header nav a").forEach(a => a.addEventListener("click", () => set(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  matchMedia("(min-width:721px)").addEventListener("change", e => { if (e.matches) set(false); });
+  addEventListener("pageshow", () => set(false));
+})();

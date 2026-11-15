@@ -893,3 +893,73 @@ h2.sec + p{max-width:680px}
 .plhint{display:none}
 .slopnote{margin:2px 0 18px;padding:12px 16px;border-radius:12px;background:var(--card);color:var(--mute);font-size:14px;line-height:1.55;max-width:none}
 .slopnote[hidden]{display:none}
+
+/* ============ phones (720px and under) ============
+   One header on every page: wordmark, email, menu button. The menu opens as a full white sheet.
+   Lists stack, filter chips scroll sideways in one line, nothing overflows the screen. */
+.menu{display:none}
+@media(max-width:720px){
+  a,button{-webkit-tap-highlight-color:transparent}
+  .wrap,.wrap.wide{width:auto;padding:18px 20px 0}
+  body[data-home] > .wrap{width:auto}
+
+  /* header */
+  header,header:not(.hh),.home header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:44px;position:relative;z-index:90}
+  header:not(.hh) .mark{display:block;margin-right:auto;font-size:16px}
+  header:not(.hh) .tools{display:flex}
+  .tools .pill,header:not(.hh) .tools .pill{padding:7px 14px;min-height:34px}
+  .menu{display:inline-grid;place-items:center;flex:none;position:relative;width:40px;height:34px;padding:0;border:0;border-radius:99px;background:var(--card);cursor:pointer}
+  .menu span{position:absolute;width:15px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .2s ease}
+  .menu span:first-child{transform:translateY(-3px)}
+  .menu span:last-child{transform:translateY(3px)}
+  .menu[aria-expanded=true] span:first-child{transform:rotate(45deg)}
+  .menu[aria-expanded=true] span:last-child{transform:rotate(-45deg)}
+
+  /* the menu sheet */
+  header nav,header:not(.hh) nav{display:none}
+  body.menu-open{overflow:hidden}
+  body.menu-open header nav,body.menu-open header:not(.hh) nav{display:flex;flex-direction:column;align-items:stretch;gap:0;position:fixed;inset:0;z-index:-1;margin:0;padding:84px 20px 32px;background:var(--bg,#fff);overflow-y:auto}
+  body.menu-open header nav a,body.menu-open header:not(.hh) nav a{display:block;padding:15px 0;border-radius:0;border-bottom:1px solid var(--line);background:none !important;font-size:26px;line-height:1.2;letter-spacing:-.03em;font-weight:500;color:var(--mute)}
+  body.menu-open header nav a[aria-current],body.menu-open header:not(.hh) nav a[aria-current]{color:var(--ink)}
+
+  /* type and spacing */
+  h2.sec{margin-top:44px}
+  .sub{margin-bottom:28px}
+
+  /* filter chips: one line that scrolls sideways */
+  .filters{flex-wrap:nowrap;overflow-x:auto;gap:4px;margin:0 -20px 24px;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;padding:7px 13px}
+
+  /* Featured and Projects: text first, tag and date on one line under it */
+  .flist > a,.flist > div,.plist .pr{grid-template-columns:1fr auto;gap:10px 12px;padding:18px 0;align-items:center}
+  .flist .ft,.plist .pt{grid-column:1/-1}
+  .flist .tg,.plist .pr em{grid-column:1;justify-self:start;margin-top:0}
+  .flist time,.plist .pr i{grid-column:2;text-align:right;margin-top:0;align-self:center}
+  .plist .pt small{max-width:none}
+
+  /* Experience */
+  .exp.long{grid-template-columns:1fr;gap:2px}
+  .exp.long > time{grid-column:1;grid-row:3;margin-top:3px}
+  .exp.long.multi .role{grid-template-columns:1fr;gap:2px;padding-left:22px}
+  .exp.long.multi .role time{grid-column:1;grid-row:3;margin-top:3px}
+  .tl li{grid-template-columns:1fr;gap:2px}
+  .tl time{grid-column:1;grid-row:2}
+  .edu p{align-items:flex-start;gap:10px;font-size:15px}
+  .edu p .lg{margin-top:2px}
+
+  /* Writing list and posts */
+  .rows a{grid-template-columns:58px 1fr;gap:10px}
+  .post .body{overflow-wrap:break-word}
+  .post .body table{display:block;max-width:100%;overflow-x:auto}
+  .post .body iframe,.post .body video,.post .body img{max-width:100%}
+  .post pre{overflow-x:auto}
+  .back,.back.rise{margin-bottom:28px}
+  .postnav{margin-top:44px}
+
+  /* Things */
+  .grid{gap:22px 14px}
+}
+@media(max-width:380px){
+  .tools .pill,header:not(.hh) .tools .pill{padding:7px 11px}
+}

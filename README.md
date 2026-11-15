@@ -133,6 +133,10 @@ A GitHub Action runs `check_site.py` on every push and pull request.
 
 `.claude/settings.json` lets Claude run the scripts in `tools/` and the checks automatically, and blocks forced pushes.
 
+## Phones
+
+At 720px wide and under, the header shows the wordmark, an Email button and a menu button. The menu button opens the navigation as a full white sheet. The button is the `menu` element in every page's header and its behaviour is at the end of `app.js`. All phone styles are in one block at the end of `style.css`, headed "phones". Check any layout change at 375px wide as well as on desktop.
+
 ## Things to know
 
 - Pages are cached hard. If a change does not show, run `bump_version.py`.
