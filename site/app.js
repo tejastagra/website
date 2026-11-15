@@ -452,23 +452,3 @@ const $ = s => document.querySelector(s);
     a.addEventListener("pointerleave", () => { on = false; card.classList.remove("show"); });
   });
 })();
-
-/* Figma-style cursor: a blue arrow with a name label */
-(() => {
-  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  const el = document.createElement("div");
-  el.className = "fcur"; el.setAttribute("aria-hidden", "true");
-  el.innerHTML = '<svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v14.2l3.9-3.5 2.8 6 2.6-1.2-2.8-5.9h5.2z" fill="#0071e3" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>You</span>';
-  document.body.appendChild(el);
-  const label = el.querySelector("span");
-  let shown = false;
-  addEventListener("pointermove", e => {
-    if (e.pointerType === "touch") return;
-    if (!shown) { shown = true; document.documentElement.classList.add("fc"); el.classList.add("on"); }
-    el.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
-    const t = e.target.closest && e.target.closest("a,button");
-    label.textContent = t ? "Open" : "You";
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => el.classList.remove("on"));
-  document.addEventListener("pointerenter", () => { if (shown) el.classList.add("on"); });
-})();

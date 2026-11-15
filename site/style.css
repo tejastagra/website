@@ -752,10 +752,4 @@ h2.sec .olg{vertical-align:-3px}
 .svp.shot .frm{height:200px}
 .svp.shot img{display:block;width:340px;height:200px;object-fit:cover}
 
-/* Figma-style cursor */
-html.fc,html.fc *{cursor:none !important}
-.fcur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:0;transition:opacity .15s;will-change:transform}
-.fcur.on{opacity:1}
-.fcur svg{display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
-.fcur span{position:absolute;left:14px;top:17px;padding:2px 8px;border-radius:99px;background:#0071e3;color:#fff;font:500 11px/16px Inter,system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.fcur{transition:none}}
+
