@@ -65,6 +65,8 @@ def run():
     for page in sorted(glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True)):
         src = open(page, encoding="utf-8").read()
         rel = os.path.relpath(page, SITE).replace(os.sep, "/")
+        if rel == "404.html":
+            continue            # the 404 page has its own tags and is not for search engines
         is_home = rel == "index.html"
         is_post = rel.startswith("writing/")
         # read the page's own description first, so a re-run keeps it

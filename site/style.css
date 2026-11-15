@@ -999,3 +999,17 @@ h2.sec + p{max-width:680px}
   .tile:hover .art i{opacity:0;transform:translate(-4px,4px)}
   .plist a.pr:hover .pt b,.flist > a:hover .ft b,.flist > a:hover .ft{color:var(--ink)}
 }
+
+/* 404 page: quick links and a random song */
+.lost{display:none}
+.lost a{padding:7px 14px;border-radius:99px;background:var(--card);color:var(--mute);font-size:14px;font-weight:500;transition:color .2s}
+@media (hover:hover){.lost a:hover{color:var(--ink)}}
+.song{display:flex;align-items:center;gap:22px;max-width:560px;margin-top:44px}
+.song[hidden]{display:none}
+.song .cover{flex:none;display:block;width:120px;height:120px;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px #ececea}
+.song .cover img{display:block;width:100%;height:100%;object-fit:cover}
+.song .meta{min-width:0;display:flex;flex-direction:column;gap:3px}
+.song .meta small{font-size:13px;color:var(--mute);margin-bottom:6px}
+.song .meta b{font-weight:500;font-size:17px;letter-spacing:-.011em}
+.song .meta span{font-size:14px;color:var(--mute)}
+@media(max-width:720px){.lost{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}.song{gap:16px;margin-top:40px}.song .cover{width:96px;height:96px}}

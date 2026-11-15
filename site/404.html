@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tejas Tagra | Page not found</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="/style.css?v=360">
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-43F10WCPE8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-43F10WCPE8');</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="rise">
+    <a class="mark" href="/">Tejas Tagra</a>
+    <nav id="nav"><a href="/experience.html">Experience</a><a href="/projects.html">Projects</a><a href="/things.html">Things</a><a href="/writing.html">Writing</a><a href="/featured.html">Featured</a></nav>
+    <div class="tools"><button class="pill" id="copy" type="button" data-email="hello@tejastagra.com" aria-label="Copy email address"><span class="addr">hello@tejastagra.com</span></button></div><button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <h1 class="title rise">Page not found</h1>
+    <p class="sub rise">I could not find that page. The link may be wrong, or I may have moved it.</p>
+
+    <div class="lost rise">
+      <a href="/">Home</a><a href="/projects.html">Projects</a><a href="/things.html">Things</a><a href="/writing.html">Writing</a><a href="/featured.html">Featured</a>
+    </div>
+
+    <section class="song rise" id="song" hidden aria-label="A song while you are here">
+      <a class="cover" id="song-link" href="#" target="_blank" rel="noopener"><img id="song-img" src="" alt="" width="120" height="120"></a>
+      <div class="meta">
+        <small>While you are here, a song I like</small>
+        <b id="song-title"></b>
+        <span id="song-artist"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="none"></footer>
+</div>
+<script src="/things/music.js?v=15"></script>
+<script>
+(function () {
+  var list = window.MUSIC || [], box = document.getElementById("song");
+  if (!list.length || !box) return;
+  var last = -1;
+  function pick() {
+    var i; do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === last);
+    last = i; var s = list[i];
+    document.getElementById("song-title").textContent = s.t;
+    document.getElementById("song-artist").textContent = s.a;
+    var link = document.getElementById("song-link"); link.href = s.url; link.setAttribute("aria-label", s.t + " by " + s.a + " on Apple Music");
+    var img = document.getElementById("song-img"); img.src = "/" + s.img; img.alt = "Cover of " + s.t;
+    box.hidden = false;
+  }
+  pick();
+})();
+</script>
+<script src="/app.js?v=360"></script>
+</body>
+</html>
