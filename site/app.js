@@ -49,7 +49,7 @@ const $ = s => document.querySelector(s);
     ["objects", "iPhone 17 Pro, white", "Apple", "things/img/iphone-17-pro.jpg", "https://www.apple.com/iphone-17-pro/"],
     ["objects", "Apple Watch SE", "Apple", "things/img/apple-watch-se.jpg", "https://www.apple.com/apple-watch-se/"],
     ["objects", "French press", "IKEA", "things/img/french-press.jpg", "https://www.ikea.com/au/en/p/upphetta-coffee-tea-maker-glass-stainless-steel-80241388/"],
-    ["tools", "Instinct", ""],
+    ["tools", "Instinct", "Personal assistant", "things/img/instinct.jpg", "https://instinct.com"],
     ["tools", "Apple Music", "Apple", "things/img/apple-music.jpg", "https://www.apple.com/apple-music/"],
     ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.jpg", "https://www.pixelmator.com/pro/"],
     ["books", "Steve Jobs", "Patricia Lakin", "things/img/steve-jobs.jpg", "https://www.simonandschuster.com.au/books/Steve-Jobs/Patricia-Lakin/A-Real-Life-Story/9781481435314"],
