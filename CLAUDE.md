@@ -22,6 +22,7 @@ This repository is Tejas Tagra's personal website. It is a static site in `site/
 - After adding or changing pages: run `/refresh`, or by hand `python3 tools/add_analytics.py`, `python3 tools/add_seo.py`, `python3 tools/make_sitemap.py` and `python3 tools/make_markdown.py`. If his role, projects or contact change, update `site/llms.txt` and the wording in `tools/add_seo.py` too.
 - Featured: new rows follow the tags `Academic`, `Press`, `Talks`, `Award` and `Cybersecurity`. A new tag needs a matching filter button, and the check script tells you if it is missing.
 - Before finishing any task: `python3 tools/check_site.py`. Fix everything it reports.
+- After a push: the GitHub Action "Smoke test the live site" runs `tools/smoke_test.py` against tejastagra.com. Check it with `gh run list --limit 3` and report if it is red. Run `python3 tools/check_links.py` when asked about dead links.
 
 ## How to work
 

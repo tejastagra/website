@@ -134,8 +134,17 @@ That rebuilds the Previous post and Next post links on every post.
 | `python3 tools/make_favicon.py` | Redraws the favicon (the blue dot) and the iPhone icon |
 | `python3 tools/make_markdown.py` | Rebuilds the Markdown copies (`index.md`, `experience.md`, `projects.md`, `featured.md`, `writing.md`) that AI assistants read. Run it after changing those pages. `--check` only tests them |
 | `python3 tools/relink_posts.py` | Rebuilds Previous and Next links on blog posts |
+| `python3 tools/smoke_test.py` | Tests the LIVE site: pages, the 404 page, the redirects, search files and every sitemap address. Run it after a deploy |
+| `python3 tools/check_links.py` | Finds dead outside links on the main pages. Sites that refuse robots are listed as blocked |
 
-A GitHub Action runs `check_site.py` on every push and pull request. After changing pages, run the generators in the table, or `/refresh` in Claude Code, so the check passes.
+Three GitHub Actions run for you:
+
+- **Check site** (`check.yml`) runs `check_site.py` on every push and pull request.
+- **Smoke test the live site** (`smoke.yml`) waits for Cloudflare to deploy each push to `main`, then runs `smoke_test.py` against tejastagra.com. A red result means the live site has a problem.
+- **Check outside links** (`links.yml`) runs `check_links.py` every Sunday night and on demand, and goes red if a link has died.
+
+Open the Actions tab on GitHub to see them or to run one by hand. GitHub emails you when one fails.
+ After changing pages, run the generators in the table, or `/refresh` in Claude Code, so the check passes.
 
 ## Working with Claude Code
 

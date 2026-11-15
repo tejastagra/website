@@ -1,0 +1,17 @@
+name: Check outside links
+# Every Sunday night (Monday morning in Canberra) and on demand: find dead links to other sites.
+on:
+  schedule:
+    - cron: "0 20 * * 0"
+  workflow_dispatch:
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the links
+        run: python3 tools/check_links.py

@@ -24,6 +24,7 @@ AI Slop. I was just getting started with vibe coding. These are low effort apps 
 - **Marketing Funnel** (Uni, 2025): Created a link using n8n and APIs between the university's club management software and my club's email marketing software, to reduce manual data entry by student volunteers.
 - **[Sequeira Lab Website and Content Management System](https://www.sequeiralab.com/)** (Work, 2025): Created a new website and content management system for the Sequeira Lab at the ANU Research School of Biology.
 - **Database Design and SQL** (Uni, 2024): Wrote SQL queries to answer questions about a large database. I also designed a database from a business brief and broke messy data down into clean tables using normalisation.
+- **School Room Booking System** (Personal, 2023): Built a booking system for rooms at my school. It used React and MongoDB. I made it for the IB Programme, before coding tools were smart enough to do this themselves.
 - **[Design & Tech Portfolio](https://tejastagra.com/portfolio.pdf)** (Personal, 2023): Made for my university applications and not updated since. Please don't take this too seriously, since it is four years old.
 - **Student Planner** (Personal, 2020): My first UX and UI project. Designed an online school app for when schools were hit with COVID-19.
 - **heal.io** (Personal, 2019): An AI health assistant that suggests a likely diagnosis and home remedies from your symptoms.

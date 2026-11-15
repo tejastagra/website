@@ -604,5 +604,35 @@ window.MUSIC=[
   "a": "Rejjie Snow",
   "url": "https://music.apple.com/search?term=Cookie%20Chips%20Rejjie%20Snow",
   "img": "things/img/cookie-chips.jpg"
+ },
+ {
+  "t": "The Middle",
+  "a": "Zedd, Maren Morris & Grey",
+  "url": "https://music.apple.com/us/album/the-middle/1444896433?i=1444896450&uo=4",
+  "img": "things/img/the-middle.jpg"
+ },
+ {
+  "t": "One Kiss",
+  "a": "Calvin Harris, Dua Lipa",
+  "url": "https://music.apple.com/us/album/one-kiss/1364709432?i=1364709436&uo=4",
+  "img": "things/img/one-kiss.jpg"
+ },
+ {
+  "t": "Demons",
+  "a": "Imagine Dragons",
+  "url": "https://music.apple.com/us/album/demons/1440873107?i=1440873339&uo=4",
+  "img": "things/img/demons.jpg"
+ },
+ {
+  "t": "Counting Stars",
+  "a": "OneRepublic",
+  "url": "https://music.apple.com/us/album/counting-stars/1440854614?i=1440854619&uo=4",
+  "img": "things/img/counting-stars.jpg"
+ },
+ {
+  "t": "God's Plan",
+  "a": "Drake",
+  "url": "https://music.apple.com/us/album/gods-plan/1406109769?i=1406109863&uo=4",
+  "img": "things/img/gods-plan.jpg"
  }
 ];

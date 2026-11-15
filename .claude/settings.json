@@ -11,6 +11,8 @@
       "Bash(python3 tools/make_sitemap.py:*)",
       "Bash(python3 tools/add_seo.py:*)",
       "Bash(python3 tools/add_analytics.py:*)",
+      "Bash(python3 tools/smoke_test.py:*)",
+      "Bash(python3 tools/check_links.py:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
