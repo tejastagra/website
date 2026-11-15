@@ -8,7 +8,6 @@ I used to write a tech blog, but I shut down the website I wrote on. This page i
 
 ### 2025
 
-- 16 Jun: [Understanding AI Agents and Agentic AI](https://tejastagra.com/writing/what-are-ai-agents-and-agentic-ai) (3 min read)
 - 19 Jan: [How Apple Pay Works Behind the Scenes](https://tejastagra.com/writing/apple-pay-explain) (2 min read)
 
 ### 2024
