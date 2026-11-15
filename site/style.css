@@ -174,7 +174,7 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .feat a:not([href]):active{transform:none}
 
 /* article pages */
-.post h1.title{margin-bottom:8px;text-wrap:balance}
+.post h1.title{margin-bottom:8px;text-wrap:pretty}
 .post .sub{margin-bottom:32px}
 .post .body{font-size:16px;line-height:1.75}
 .post .body p{max-width:none;margin:0 0 1.2em}
