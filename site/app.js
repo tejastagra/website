@@ -423,14 +423,15 @@ const $ = s => document.querySelector(s);
   bind("sv", "svp"); bind("anu", "anup");
 })();
 
-/* hover cards for linked organisations (data-card="Title|Description") */
+/* hover previews of the linked websites (data-shot="image") */
 (() => {
-  const links = [...document.querySelectorAll("a[data-card]")];
+  const links = [...document.querySelectorAll("a[data-shot]")];
   if (!links.length || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
   const card = document.createElement("div");
-  card.className = "svp txt"; card.setAttribute("aria-hidden", "true");
-  card.innerHTML = '<div class="cap"><b></b><span></span></div>';
+  card.className = "svp shot"; card.setAttribute("aria-hidden", "true");
+  card.innerHTML = '<div class="frm"><img alt="" width="340" height="200"></div>';
   document.body.appendChild(card);
+  const img = card.querySelector("img");
   let x = 0, y = 0, cx = 0, cy = 0, on = false, raf;
   const place = () => {
     const w = card.offsetWidth, h = card.offsetHeight;
@@ -442,8 +443,7 @@ const $ = s => document.querySelector(s);
   };
   links.forEach(a => {
     a.addEventListener("pointerenter", e => {
-      const [t, d] = a.dataset.card.split("|");
-      card.querySelector("b").textContent = t; card.querySelector("span").textContent = d;
+      img.src = a.dataset.shot;
       x = e.clientX; y = e.clientY;
       if (!on) { cx = x - card.offsetWidth / 2; cy = y + 26; }
       on = true; card.classList.add("show"); cancelAnimationFrame(raf); place();
@@ -451,4 +451,24 @@ const $ = s => document.querySelector(s);
     a.addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; });
     a.addEventListener("pointerleave", () => { on = false; card.classList.remove("show"); });
   });
+})();
+
+/* Figma-style cursor: a blue arrow with a name label */
+(() => {
+  if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const el = document.createElement("div");
+  el.className = "fcur"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = '<svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v14.2l3.9-3.5 2.8 6 2.6-1.2-2.8-5.9h5.2z" fill="#0071e3" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>You</span>';
+  document.body.appendChild(el);
+  const label = el.querySelector("span");
+  let shown = false;
+  addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    if (!shown) { shown = true; document.documentElement.classList.add("fc"); el.classList.add("on"); }
+    el.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+    const t = e.target.closest && e.target.closest("a,button");
+    label.textContent = t ? "Open" : "You";
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => el.classList.remove("on"));
+  document.addEventListener("pointerenter", () => { if (shown) el.classList.add("on"); });
 })();
