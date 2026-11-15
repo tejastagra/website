@@ -52,7 +52,9 @@ const $ = s => document.querySelector(s);
     ["tools", "Instinct", ""],
     ["tools", "Apple Music", "Apple", "things/img/apple-music.png", "https://www.apple.com/apple-music/"],
     ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png", "https://www.pixelmator.com/pro/"],
-    ["books", "Steve Jobs", "Patricia Lakin", "things/img/steve-jobs.jpg", "https://www.simonandschuster.com.au/books/Steve-Jobs/Patricia-Lakin/A-Real-Life-Story/9781481435314"]
+    ["books", "Steve Jobs", "Patricia Lakin", "things/img/steve-jobs.jpg", "https://www.simonandschuster.com.au/books/Steve-Jobs/Patricia-Lakin/A-Real-Life-Story/9781481435314"],
+    ["tools", "ANZ Plus", "ANZ", "things/img/anz-plus.jpg", "https://www.anz.com.au/plus/"],
+    ["tools", "Revolut", "Revolut", "things/img/revolut.jpg", "https://www.revolut.com/"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", music: "Music" };

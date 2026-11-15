@@ -16,19 +16,20 @@ The original is copied to tools/originals/<slug>.<ext>, so tiles can always be r
 if the rule changes. The tile is added to (or updated in) the THINGS block in site/app.js.
 """
 import argparse, json, os, re, shutil, sys
-from PIL import Image, ImageChops, ImageFilter
+from PIL import Image, ImageChops, ImageFilter, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 ORIG = os.path.join(ROOT, "tools", "originals")
 OUT = os.path.join(SITE, "things", "img")
 APP = os.path.join(SITE, "app.js")
+ROUND = {"anz-plus", "revolut"}   # app icons that get rounded corners
 TILE = 640
 HEIGHT = 0.62     # product height as a share of the tile
 MAX_W = 0.86      # widest a product may be
 THRESH = 7        # how different from the backdrop counts as "product" (low, so pale products are found)
 
-def render(src, dst):
+def render(src, dst, rnd=False):
     im = Image.open(src)
     if im.mode in ("RGBA", "LA", "P"):          # transparent cutouts: flatten onto white first
         im = im.convert("RGBA"); flat = Image.new("RGBA", im.size, (255, 255, 255, 255)); flat.alpha_composite(im); im = flat
@@ -53,6 +54,9 @@ def render(src, dst):
     pr = im.crop(box); pw, ph = pr.size
     scale = min(TILE * HEIGHT / ph, TILE * MAX_W / pw)
     pr = pr.resize((max(1, round(pw * scale)), max(1, round(ph * scale))), Image.LANCZOS)
+    if rnd:  # app icons: iOS-style rounded corners
+        m = Image.new("L", pr.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, pr.width - 1, pr.height - 1), radius=int(min(pr.size) * 0.225), fill=255)
+        bgc = Image.new("RGB", pr.size, (255, 255, 255)); bgc.paste(pr, (0, 0), m); pr = bgc
     # 4. centre on white
     cv = Image.new("RGB", (TILE, TILE), (255, 255, 255))
     cv.paste(pr, ((TILE - pr.width) // 2, (TILE - pr.height) // 2))
@@ -76,20 +80,20 @@ def write_things(s, a, b, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image", nargs="?"); ap.add_argument("title", nargs="?"); ap.add_argument("brand", nargs="?", default="")
-    ap.add_argument("--cat", default="objects"); ap.add_argument("--url", default=""); ap.add_argument("--slug"); ap.add_argument("--rebuild", action="store_true")
+    ap.add_argument("--cat", default="objects"); ap.add_argument("--url", default=""); ap.add_argument("--round", action="store_true"); ap.add_argument("--slug"); ap.add_argument("--rebuild", action="store_true")
     a = ap.parse_args()
     os.makedirs(ORIG, exist_ok=True); os.makedirs(OUT, exist_ok=True)
     if a.rebuild:
         for f in sorted(os.listdir(ORIG)):
             slug = os.path.splitext(f)[0]
-            render(os.path.join(ORIG, f), os.path.join(OUT, slug + ".jpg")); print("rendered", slug)
+            render(os.path.join(ORIG, f), os.path.join(OUT, slug + ".jpg"), slug in ROUND); print("rendered", slug)
         return
     if not (a.image and a.title):
         sys.exit(__doc__)
     slug = a.slug or slugify(a.title)
     ext = os.path.splitext(a.image)[1].lower() or ".jpg"
     shutil.copy(a.image, os.path.join(ORIG, slug + ext))
-    render(a.image, os.path.join(OUT, slug + ".jpg"))
+    render(a.image, os.path.join(OUT, slug + ".jpg"), a.round)
     s, i, j, rows = read_things()
     row = [a.cat, a.title, a.brand, f"things/img/{slug}.jpg"]
     for k, r in enumerate(rows):
