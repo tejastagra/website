@@ -1013,3 +1013,5 @@ h2.sec + p{max-width:680px}
 .song .meta b{font-weight:500;font-size:17px;letter-spacing:-.011em}
 .song .meta span{font-size:14px;color:var(--mute)}
 @media(max-width:720px){.lost{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}.song{gap:16px;margin-top:40px}.song .cover{width:96px;height:96px}}
+
+.tl .n{grid-column:1/-1;grid-row:2;color:var(--mute);font-size:14px;line-height:1.5}
