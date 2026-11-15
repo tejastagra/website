@@ -23,17 +23,19 @@ SITE = os.path.join(ROOT, "site")
 ORIG = os.path.join(ROOT, "tools", "originals")
 OUT = os.path.join(SITE, "things", "img")
 APP = os.path.join(SITE, "app.js")
+ROTATE = {"pilot-poplol-gel-pen": 90}   # long thin products shot sideways are stood upright (degrees, anticlockwise)
 ROUND = {"anz-plus", "revolut", "ardia"}   # app icons that get rounded corners
 TILE = 640
 HEIGHT = 0.62     # product height as a share of the tile
 MAX_W = 0.86      # widest a product may be
 THRESH = 7        # how different from the backdrop counts as "product" (low, so pale products are found)
 
-def render(src, dst, rnd=False):
+def render(src, dst, rnd=False, rot=0):
     im = Image.open(src)
     if im.mode in ("RGBA", "LA", "P"):          # transparent cutouts: flatten onto white first
         im = im.convert("RGBA"); flat = Image.new("RGBA", im.size, (255, 255, 255, 255)); flat.alpha_composite(im); im = flat
     im = im.convert("RGB")
+    if rot: im = im.rotate(rot, expand=True, fillcolor=(255, 255, 255))
     w, h = im.size
     # backdrop colour: median of the four corner patches
     patches = [im.crop(b) for b in ((0, 0, 12, 12), (w - 12, 0, w, 12), (0, h - 12, 12, h), (w - 12, h - 12, w, h))]
@@ -88,14 +90,14 @@ def main():
     if a.rebuild:
         for f in sorted(os.listdir(ORIG)):
             slug = os.path.splitext(f)[0]
-            render(os.path.join(ORIG, f), os.path.join(OUT, slug + ".jpg"), slug in ROUND); print("rendered", slug)
+            render(os.path.join(ORIG, f), os.path.join(OUT, slug + ".jpg"), slug in ROUND, ROTATE.get(slug, 0)); print("rendered", slug)
         return
     if not (a.image and a.title):
         sys.exit(__doc__)
     slug = a.slug or slugify(a.title)
     ext = os.path.splitext(a.image)[1].lower() or ".jpg"
     shutil.copy(a.image, os.path.join(ORIG, slug + ext))
-    render(a.image, os.path.join(OUT, slug + ".jpg"), a.round)
+    render(a.image, os.path.join(OUT, slug + ".jpg"), a.round, ROTATE.get(slug, 0))
     s, i, j, rows = read_things()
     row = [a.cat, a.title, a.brand, f"things/img/{slug}.jpg"]
     for k, r in enumerate(rows):
