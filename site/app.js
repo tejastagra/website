@@ -50,12 +50,12 @@ const $ = s => document.querySelector(s);
     ["objects", "Apple Watch SE", "Apple", "things/img/apple-watch-se.jpg", "https://www.apple.com/apple-watch-se/"],
     ["objects", "French press", "IKEA", "things/img/french-press.jpg", "https://www.ikea.com/au/en/p/upphetta-coffee-tea-maker-glass-stainless-steel-80241388/"],
     ["tools", "Instinct", ""],
-    ["tools", "Apple Music", "Apple", "things/img/apple-music.png", "https://www.apple.com/apple-music/"],
-    ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png", "https://www.pixelmator.com/pro/"],
+    ["tools", "Apple Music", "Apple", "things/img/apple-music.jpg", "https://www.apple.com/apple-music/"],
+    ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.jpg", "https://www.pixelmator.com/pro/"],
     ["books", "Steve Jobs", "Patricia Lakin", "things/img/steve-jobs.jpg", "https://www.simonandschuster.com.au/books/Steve-Jobs/Patricia-Lakin/A-Real-Life-Story/9781481435314"],
     ["tools", "ANZ Plus", "ANZ", "things/img/anz-plus.jpg", "https://www.anz.com.au/plus/"],
     ["tools", "Revolut", "Revolut", "things/img/revolut.jpg", "https://www.revolut.com/"],
-    ["objects", "Center of gravity mechanical pencil", "0.5mm", "things/img/mechanical-pencil.jpg", "https://www.amazon.com.au/dp/B00K2U47KM"],
+    ["objects", "Mechanical pencil", "0.5mm", "things/img/mechanical-pencil.jpg", "https://www.amazon.com.au/dp/B00K2U47KM"],
     ["objects", "NeoBas A4 notebook, blue", "myPAPERCLIP", "things/img/neobas-notebook.jpg", "https://www.paperclipstore.in/products/neobas160a4?variant=42688766607402"],
     ["tools", "Ardia", "Browser for Mac", "things/img/ardia.jpg", "https://ardia.dev"]
     // THINGS-END
