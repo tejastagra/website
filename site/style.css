@@ -774,3 +774,9 @@ h2.sec .olg{vertical-align:-3px}
 .proj .sub{max-width:none}
 .proj .video{position:relative;width:100%;max-width:860px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px #ececea;margin:4px 0 8px}
 .proj .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* writing list: date, title, reading time on the right */
+.rows a:has(.rt){grid-template-columns:72px 1fr auto;align-items:baseline}
+.rt{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.sub + p{max-width:680px}
+@media(max-width:560px){.rows a:has(.rt){grid-template-columns:64px 1fr}.rt{display:none}}
