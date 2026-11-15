@@ -51,7 +51,8 @@ const $ = s => document.querySelector(s);
     ["objects", "French press", "IKEA", "", "https://www.ikea.com/au/en/cat/coffee-tea-makers-26095/"],
     ["tools", "Instinct", ""],
     ["tools", "Apple Music", "Apple", "things/img/apple-music.png", "https://www.apple.com/apple-music/"],
-    ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png", "https://www.pixelmator.com/pro/"]// THINGS-END
+    ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png", "https://www.pixelmator.com/pro/"]
+    // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", music: "Music" };
   const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", music: "#9bbbd0" };
