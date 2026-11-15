@@ -53,7 +53,7 @@ const $ = s => document.querySelector(s);
     // THINGS-START (managed by tools/add_thing.py)
     ["objects", "AirPods Pro 2", "Apple", "things/img/airpods-pro-2.jpg", "https://www.apple.com/airpods-pro/"],
     ["objects", "MacBook Pro M4", "Apple", "things/img/macbook-pro-m4.jpg", "https://www.apple.com/macbook-pro/"],
-    ["objects", "iPhone 17 Pro, white", "Apple", "things/img/iphone-17-pro.jpg", "https://www.apple.com/iphone-17-pro/"],
+    ["objects", "iPhone 17 Pro", "Apple", "things/img/iphone-17-pro.jpg", "https://www.apple.com/iphone-17-pro/"],
     ["objects", "Apple Watch SE", "Apple", "things/img/apple-watch-se.jpg", "https://www.apple.com/apple-watch-se/"],
     ["objects", "French press", "IKEA", "things/img/french-press.jpg", "https://www.ikea.com/au/en/p/upphetta-coffee-tea-maker-glass-stainless-steel-80241388/"],
     ["tools", "Instinct", "Personal assistant", "things/img/instinct.jpg", "https://instinct.com"],
@@ -71,7 +71,7 @@ const $ = s => document.querySelector(s);
     ["objects", "Daley St Medium Roast Ground Coffee", "Daley St", "things/img/daley-st-medium-roast-ground.jpg", "https://www.coles.com.au/product/daley-street-medium-coffee-ground-200g-3752590"],
     ["tools", "Recordly", "Screen recorder", "things/img/recordly.jpg", "https://recordly.dev"],
     ["objects", "Melbourne Backpack", "Bellroy", "things/img/bellroy-melbourne-backpack.jpg", "https://bellroy.com/products/melbourne-backpack"],
-    ["objects", "Uniqlo U Cotton Crew Neck T-Shirt", "Uniqlo", "things/img/uniqlo-u-cotton-crew-neck-t-shirt.jpg", "https://www.uniqlo.com/au/en/products/E422992-000/00"]
+    ["objects", "U Cotton Crew Neck T-Shirt", "Uniqlo", "things/img/uniqlo-u-cotton-crew-neck-t-shirt.jpg", "https://www.uniqlo.com/au/en/products/E422992-000/00"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", places: "Places", reading: "Recently read", music: "Music" };
