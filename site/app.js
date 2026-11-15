@@ -44,22 +44,21 @@ const $ = s => document.querySelector(s);
   const music = shuffled.map(m => ({ c: "music", t: m.t, s: m.a, img: m.img, href: m.url }));
   const items = music.concat([
     // THINGS-START (managed by tools/add_thing.py)
-    ["objects", "AirPods Pro 2", "Apple", "things/img/airpods-pro-2.jpg"],
-    ["objects", "MacBook Pro M4", "Apple", "things/img/macbook-pro-m4.jpg"],
-    ["objects", "iPhone 17 Pro, white", "Apple", "things/img/iphone-17-pro.jpg"],
-    ["objects", "Apple Watch SE", "Apple"],
-    ["objects", "French press", "IKEA"],
+    ["objects", "AirPods Pro 2", "Apple", "things/img/airpods-pro-2.jpg", "https://www.apple.com/airpods-pro/"],
+    ["objects", "MacBook Pro M4", "Apple", "things/img/macbook-pro-m4.jpg", "https://www.apple.com/macbook-pro/"],
+    ["objects", "iPhone 17 Pro, white", "Apple", "things/img/iphone-17-pro.jpg", "https://www.apple.com/iphone-17-pro/"],
+    ["objects", "Apple Watch SE", "Apple", "", "https://www.apple.com/apple-watch-se/"],
+    ["objects", "French press", "IKEA", "", "https://www.ikea.com/au/en/cat/coffee-tea-makers-26095/"],
     ["tools", "Instinct", ""],
-    ["tools", "Apple Music", "Apple", "things/img/apple-music.png"],
-    ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png"]
-    // THINGS-END
-  ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3] })));
+    ["tools", "Apple Music", "Apple", "things/img/apple-music.png", "https://www.apple.com/apple-music/"],
+    ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png", "https://www.pixelmator.com/pro/"]// THINGS-END
+  ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", music: "Music" };
   const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", music: "#9bbbd0" };
   const filters = $("#filters");
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   grid.innerHTML = items.map((it, i) => {
-    const tag = it.href ? `a href="${esc(it.href)}" target="_blank" rel="noopener" aria-label="${esc(it.t)} on Apple Music"` : "div";
+    const tag = it.href ? `a href="${esc(it.href)}" target="_blank" rel="noopener" aria-label="${esc(it.t)}"` : "div";
     return `<${tag} class="tile" data-c="${it.c}" style="--dot:${dots[it.c]};animation-delay:${Math.min(i, 24) * 30}ms"><div class="art">${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.t)}" ${i > 11 ? 'loading="lazy"' : ""}>` : `<em>${esc(it.t[0])}</em>`}${it.href ? "<i>↗</i>" : ""}</div><b>${esc(it.t)}</b><span>${esc(it.s)}</span></${it.href ? "a" : "div"}>`;
   }).join("");
   const cats = Object.keys(labels).filter(k => k === "all" || items.some(i => i.c === k));

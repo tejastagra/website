@@ -9,7 +9,7 @@ The rule every image follows
   4. Centre it on a 640 x 640 white square and save a JPEG in site/things/img/.
 
 Usage
-  python3 tools/add_thing.py PATH_TO_IMAGE "Title" "Brand" [--cat objects|tools] [--slug my-slug]
+  python3 tools/add_thing.py PATH_TO_IMAGE "Title" "Brand" [--cat objects|tools] [--url LINK] [--slug my-slug]
   python3 tools/add_thing.py --rebuild          # re-render every tile from tools/originals/
 
 The original is copied to tools/originals/<slug>.<ext>, so tiles can always be re-rendered
@@ -69,7 +69,7 @@ def write_things(s, a, b, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image", nargs="?"); ap.add_argument("title", nargs="?"); ap.add_argument("brand", nargs="?", default="")
-    ap.add_argument("--cat", default="objects"); ap.add_argument("--slug"); ap.add_argument("--rebuild", action="store_true")
+    ap.add_argument("--cat", default="objects"); ap.add_argument("--url", default=""); ap.add_argument("--slug"); ap.add_argument("--rebuild", action="store_true")
     a = ap.parse_args()
     os.makedirs(ORIG, exist_ok=True); os.makedirs(OUT, exist_ok=True)
     if a.rebuild:
@@ -86,9 +86,11 @@ def main():
     s, i, j, rows = read_things()
     row = [a.cat, a.title, a.brand, f"things/img/{slug}.jpg"]
     for k, r in enumerate(rows):
-        if r[1] == a.title: rows[k] = row; break
+        if r[1] == a.title:
+            url = a.url or (r[4] if len(r) > 4 else "")
+            rows[k] = row + ([url] if url else []); break
     else:
-        rows.append(row)
+        rows.append(row + ([a.url] if a.url else []))
     write_things(s, i, j, rows)
     print("added", a.title, "->", f"things/img/{slug}.jpg")
 
