@@ -189,7 +189,7 @@ footer a{transition:color .2s}footer a:hover{color:var(--ink)}
 .post figure{margin:1.8em 0}
 .post img{display:block;max-width:100%;height:auto;border-radius:14px;background:var(--card)}
 .post figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
-.post figure.hero{margin:0 0 2em}
+.post figure.hero{position:static;height:auto;min-height:0;overflow:visible;background:none;margin:0 0 2em}
 .post iframe{max-width:100%;border:0;border-radius:14px}
 .post pre,.post code{font-size:14px;background:var(--card);border-radius:8px}
 .post code{padding:1px 6px}.post pre{padding:14px;overflow:auto}
@@ -984,3 +984,6 @@ h2.sec + p{max-width:680px}
 @media(max-width:720px){
   body.menu-open .home > :not(header),body.menu-open .wrap > :not(header){visibility:hidden}
 }
+
+/* old blog posts: bold text uses the same weight as the headings, not the browser default */
+.post .body strong,.post .body b{font-weight:600}
