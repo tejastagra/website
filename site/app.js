@@ -12,6 +12,8 @@ const $ = s => document.querySelector(s);
   let t;
   p.addEventListener("click", async () => {
     const email = p.dataset.email;
+    /* phones and tablets: open the mail app instead of copying */
+    if (matchMedia("(max-width:720px), (pointer:coarse)").matches) { location.href = "mailto:" + email; return; }
     try { await navigator.clipboard.writeText(email); }
     catch (e) { const r = document.createRange(); r.selectNodeContents(addr); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); } catch (_) {} s.removeAllRanges(); }
     p.classList.add("done"); p.setAttribute("aria-label", "Email copied");
@@ -168,7 +170,7 @@ const $ = s => document.querySelector(s);
   pre.className = "flow"; pre.setAttribute("aria-hidden", "true");
   f.parentNode.appendChild(pre);
   const small = innerWidth < 720;
-  const COLS = small ? 100 : 200, ROWS = small ? 18 : 24;
+  const COLS = small ? 56 : 200, ROWS = small ? 30 : 24;
   pre.style.setProperty("--cols", COLS);
   const H0 = Math.round(ROWS * .66), SR = Math.round(ROWS * .27);
   const R = Math.random, hex = c => "#" + c.map(n => Math.max(0, Math.min(255, Math.round(n / 17) * 17)).toString(16).padStart(2, "0")).join("");
@@ -212,6 +214,8 @@ const $ = s => document.querySelector(s);
   render(cx, 0);
   if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
     const step = () => { cx += (tgt - cx) * .1; t += .05; render(cx, t); raf = Math.abs(tgt - cx) > .3 ? requestAnimationFrame(step) : 0; };
+    /* touch: tap or drag anywhere to move the sun */
+    addEventListener("pointerdown", e => { tgt = COLS * (.1 + .8 * e.clientX / innerWidth); if (!raf) raf = requestAnimationFrame(step); });
     addEventListener("pointermove", e => { tgt = COLS * (.1 + .8 * e.clientX / innerWidth); if (!raf) raf = requestAnimationFrame(step); });
   }
 })();
@@ -495,7 +499,7 @@ const $ = s => document.querySelector(s);
     const b = e.target.closest("button"); if (!b) return;
     pf.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     pl.querySelectorAll("[data-t]").forEach(r => { r.hidden = b.dataset.f !== "all" && r.dataset.t !== b.dataset.f; });
-    const sn = document.getElementById("slopnote"); if (sn) sn.hidden = b.dataset.f !== "AI slop";
+    const sn = document.getElementById("slopnote"); if (sn) sn.hidden = b.dataset.f !== "AI Slop";
   });
 })();
 

@@ -4,15 +4,15 @@
   python3 tools/add_project.py --title "Watchlist Radar" --tag Work --year 2026 \
       --desc "Created a full agentic system that ..." [--link https://...]
 
-Tags: Work, Uni, Personal, AI slop.
-Order on the page: newest year first, and the AI slop projects always last. A new project goes
+Tags: Work, Uni, Personal, AI Slop.
+Order on the page: newest year first, and the AI Slop projects always last. A new project goes
 after the others of the same year (move it up by hand if it is more technical than they are).
 """
 import argparse, html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(ROOT, "site", "projects.html")
-TAGS = ["Work", "Uni", "Personal", "AI slop"]
+TAGS = ["Work", "Uni", "Personal", "AI Slop"]
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--title", required=True)
@@ -36,11 +36,11 @@ def year(m):
     return int(re.search(r"<i>(\d+)</i>", m.group(0)).group(1))
 
 pos = None
-if a.tag == "AI slop":
-    pos = rows[-1].end()                      # end of the list, after the other AI slop projects
+if a.tag == "AI Slop":
+    pos = rows[-1].end()                      # end of the list, after the other AI Slop projects
 else:
     for m in rows:
-        if m.group(1) == "AI slop" or year(m) < int(a.year):
+        if m.group(1) == "AI Slop" or year(m) < int(a.year):
             pos = m.start()
             break
     if pos is None:

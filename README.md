@@ -74,9 +74,9 @@ python3 tools/add_project.py --title "Project name" --tag Work --year 2026 \
   --desc "One or two plain sentences." [--link https://...]
 ```
 
-- Tags: `Work`, `Uni`, `Personal`, `AI slop`.
-- The page is sorted newest year first, then roughly most technical first. The AI slop projects are always last. Move a row by hand if you need to.
-- The AI slop note (shown only on that filter) is the `slopnote` paragraph in the page.
+- Tags: `Work`, `Uni`, `Personal`, `AI Slop`.
+- The page is sorted newest year first, then roughly most technical first. The AI Slop projects are always last. Move a row by hand if you need to.
+- The AI Slop note (shown only on that filter) is the `slopnote` paragraph in the page.
 - To remove a project, delete its row and run the check script. It tells you if the counts are wrong, then correct the number in the filter button.
 
 ### Featured (`site/featured.html`)

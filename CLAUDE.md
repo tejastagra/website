@@ -14,7 +14,7 @@ This repository is Tejas Tagra's personal website. It is a static site in `site/
 
 ## How to make common changes
 
-- New project: `python3 tools/add_project.py --title ... --tag Work|Uni|Personal|"AI slop" --year YYYY --desc "..."`. Sort order is newest year first, then most technical first, and AI slop last.
+- New project: `python3 tools/add_project.py --title ... --tag Work|Uni|Personal|"AI Slop" --year YYYY --desc "..."`. Sort order is newest year first, then most technical first, and AI Slop last.
 - New Things tile: `python3 tools/add_thing.py IMAGE "Title" "Caption" --cat objects|tools|books|places --url LINK`. Captions: objects use the company, books the author, tools a short description.
 - Music: edit `site/things/music.js`, using the Apple Music artwork and link. Check the song is on Apple Music first.
 - New blog post: copy a file in `site/writing/`, add a row to `site/writing.html`, then `python3 tools/relink_posts.py`.
@@ -32,7 +32,7 @@ This repository is Tejas Tagra's personal website. It is a static site in `site/
 ## Useful facts
 
 - Contact email shown in the header: hello@tejastagra.com. Clicking it copies the address and shows "Email copied".
-- Projects filter tags are `Work`, `Uni`, `Personal` and `AI slop`. The AI slop note appears only on that filter.
+- Projects filter tags are `Work`, `Uni`, `Personal` and `AI Slop`. The AI Slop note appears only on that filter.
 - Hover cards on the home page and Experience use `data-shot`, `data-title` and `data-desc`.
 - Things images are rendered by `tools/add_thing.py`: white square, product at a fixed height. Do not crop by hand.
 - Cloudflare Pages rejects any file over 25 MB.

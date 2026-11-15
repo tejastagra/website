@@ -662,8 +662,8 @@ h2.first{margin-top:40px}
 .tile .art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ececea;pointer-events:none}
 
 /* no entrance animations */
-.rise,.tile,.hide{animation:none !important}
-.rise{opacity:1 !important;transform:none !important}
+.hide{animation:none !important}
+@media(min-width:721px){.rise,.tile{animation:none !important}.rise{opacity:1 !important;transform:none !important}}
 .tile{opacity:1}
 
 /* experience section headings match the entry titles */
@@ -962,4 +962,11 @@ h2.sec + p{max-width:680px}
 }
 @media(max-width:380px){
   .tools .pill,header:not(.hh) .tools .pill{padding:7px 11px}
+}
+
+/* phones: the page eases in with a short fade. The header never animates. */
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media(max-width:720px){
+  .rise,.tile{animation:fadein .35s ease both !important;animation-delay:0s !important;transform:none !important}
+  header,header.rise{animation:none !important;opacity:1 !important}
 }
