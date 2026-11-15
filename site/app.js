@@ -55,11 +55,12 @@ const $ = s => document.querySelector(s);
     ["books", "Steve Jobs", "Patricia Lakin", "things/img/steve-jobs.jpg", "https://www.simonandschuster.com.au/books/Steve-Jobs/Patricia-Lakin/A-Real-Life-Story/9781481435314"],
     ["tools", "ANZ Plus", "ANZ", "things/img/anz-plus.jpg", "https://www.anz.com.au/plus/"],
     ["tools", "Revolut", "Revolut", "things/img/revolut.jpg", "https://www.revolut.com/"],
-    ["stationery", "Center of gravity mechanical pencil", "0.5mm", "things/img/mechanical-pencil.jpg", "https://www.amazon.com.au/dp/B00K2U47KM"]
+    ["objects", "Center of gravity mechanical pencil", "0.5mm", "things/img/mechanical-pencil.jpg", "https://www.amazon.com.au/dp/B00K2U47KM"],
+    ["objects", "NeoBas A4 notebook, blue", "myPAPERCLIP", "things/img/neobas-notebook.jpg", "https://www.paperclipstore.in/products/neobas160a4?variant=42688766607402"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
-  const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", stationery: "Stationery", music: "Music" };
-  const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", stationery: "var(--writing)", music: "#9bbbd0" };
+  const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", music: "Music" };
+  const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", music: "#9bbbd0" };
   const filters = $("#filters");
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   grid.innerHTML = items.map((it, i) => {

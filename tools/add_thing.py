@@ -41,7 +41,7 @@ def render(src, dst, rnd=False):
     bg = tuple(sorted(c[i] for c in px)[len(px) // 2] for i in range(3))
     # Full-bleed images (book covers, photos with a dark or coloured edge) have no plain backdrop:
     # keep them exactly as they are and treat the whole picture as the product.
-    light = all(c >= 225 for c in bg)
+    light = all(c >= 200 for c in bg)   # plain light studio backdrops (white or pale grey)
     # 1. product mask
     diff = ImageChops.difference(im, Image.new("RGB", im.size, bg)).convert("L").filter(ImageFilter.MedianFilter(5))
     mask = diff.point(lambda v: 255 if v > THRESH else 0)
