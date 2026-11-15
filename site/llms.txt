@@ -29,7 +29,7 @@
 - Pipeline Intake Tracker: fills in the relevant fields and creates a summary doc when his fund gets an email about a new startup.
 - Event Radar: tracks events across the VC and startup industry.
 - Multiplayer Connect 4 Game: a full stack web app with persistence, real-time features and a database, built with agentic coding.
-- Agentic Coding Harness: his own harness for creating general purpose websites, built over 12 weeks.
+- Agentic Coding Harness: his own harness for creating general purpose artifacts, built over 12 weeks.
 - AI Search and Planning Algorithms: built from scratch in Python, including search and game-playing agents and a constraint solver.
 - Custom CPU: a 16-bit CPU built in a logic simulator.
 - Watermarking Tool: built on contract for The Australian National University and used by the ANU Research School of Biology. It cut watermarking effort by 90%.

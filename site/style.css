@@ -987,3 +987,15 @@ h2.sec + p{max-width:680px}
 
 /* old blog posts: bold text uses the same weight as the headings, not the browser default */
 .post .body strong,.post .body b{font-weight:600}
+
+/* touch devices: no hover look. A tap would leave the grey, shadow or blue stuck on until the next tap. */
+@media (hover:none){
+  .list a:hover,.exp:hover,.exp:focus-visible,nav a:hover,header:not(.hh) nav a:hover,.rows a:hover,.coll a:hover,.coll a:focus-visible,.coll a[style*="--c"]:hover,.home .cols a:hover{background:none}
+  .filters button:not([aria-pressed="true"]):hover{background:none}
+  .back:hover{background:var(--card);color:var(--mute)}
+  .pill:hover{box-shadow:none}
+  .tile:hover .art{transform:none;box-shadow:none}
+  .tile:hover .art em{color:var(--faint);transform:none}
+  .tile:hover .art i{opacity:0;transform:translate(-4px,4px)}
+  .plist a.pr:hover .pt b,.flist > a:hover .ft b,.flist > a:hover .ft{color:var(--ink)}
+}

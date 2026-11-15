@@ -9,7 +9,7 @@ Throughout high school, university and work I have built projects across design 
 AI Slop. I was just getting started with vibe coding. These are low effort apps that each took under an hour to build, before agentic coding was a thing.
 
 - **[Multiplayer Connect 4 Game](https://comp4020-final-tejastagra.fly.dev)** (Uni, 2026): My final project as part of my degree, where I used agentic coding to build a full stack web app with persistence, real-time features, a database and more.
-- **Agentic Coding Harness** (Uni, 2026): Over 12 weeks of my Agentic Coding Studio course at university, I built my own agentic coding harness for creating general purpose websites.
+- **Agentic Coding Harness** (Uni, 2026): Over 12 weeks of my Agentic Coding Studio course at university, I built my own agentic coding harness for creating general purpose artifacts.
 - **AI Search and Planning Algorithms** (Uni, 2026): Built AI algorithms from scratch in Python: search and game-playing agents, a constraint solver and a planner that turns planning problems into logic.
 - **Capture the Flag** (Uni, 2026): Did my first cybersecurity CTF. Broke programs through buffer overflows, format strings and file path tricks, and broke weak cryptography, including a modified AES and a forged message authenticator.
 - **First Open Source Contribution** (Uni, 2026): Learned how to make my first contribution to an open source repository. I asked to be assigned an issue, worked on the code and opened a pull request.
