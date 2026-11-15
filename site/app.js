@@ -64,8 +64,8 @@ const $ = s => document.querySelector(s);
     ["places", "Research School of Social Sciences", "ANU", "things/img/rsss.jpg", "https://rsss.cass.anu.edu.au"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
-  const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", places: "Places", music: "Music" };
-  const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", places: "var(--project)", music: "#9bbbd0" };
+  const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", places: "Places", reading: "Recently read", music: "Music" };
+  const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", places: "var(--project)", reading: "var(--writing)", music: "#9bbbd0" };
   const filters = $("#filters");
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   grid.innerHTML = items.map((it, i) => {
