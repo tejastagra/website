@@ -57,7 +57,6 @@ I used to write a tech blog, but I shut down the website I wrote on. This page i
 - 17 Jan: [You might be able to buy a new iPhone under 35k with the same processor as the iPhone 13 Pro…](https://tejastagra.com/writing/issue-12) (5 min read)
 - 9 Jan: [Wait…a notch-less iPhone after 5 years?](https://tejastagra.com/writing/issue-11) (5 min read)
 - 7 Jan: [“It’s about drive, it’s about power…Put in the work, put in the hours and take what’s ours.”](https://tejastagra.com/writing/issue-10) (6 min read)
-- First: [Why should everyone have a personal website and how to create one](https://tejastagra.com/writing/why-everyone-should-have-a-personal-website) (5 min read)
 
 ### 2021
 
@@ -71,3 +70,4 @@ I used to write a tech blog, but I shut down the website I wrote on. This page i
 - 14 Nov: [Even $900 phones are not perfect...](https://tejastagra.com/writing/issue-3) (4 min read)
 - 7 Nov: [The unpredictable and fanatical tech realm](https://tejastagra.com/writing/issue-2) (3 min read)
 - 31 Oct: [Did Facebook just do a facelift?](https://tejastagra.com/writing/isssue-1) (5 min read)
+- First: [Why should everyone have a personal website and how to create one](https://tejastagra.com/writing/why-everyone-should-have-a-personal-website) (5 min read)
