@@ -3,7 +3,7 @@
 
 The rule every image follows
   1. Find the product: anything that differs from the backdrop (taken from the image corners).
-  2. Turn the backdrop white, so tiles are pure white like the rest of the page.
+  2. Turn the backdrop white (only when it is light and plain; full-bleed covers are kept as they are), so tiles are pure white like the rest of the page.
   3. Crop tight to the product and scale it to ONE fixed height (62% of the tile).
      Very wide products are capped to 86% of the tile width so they never touch the edge.
   4. Centre it on a 640 x 640 white square and save a JPEG in site/things/img/.
@@ -38,13 +38,17 @@ def render(src, dst):
     patches = [im.crop(b) for b in ((0, 0, 12, 12), (w - 12, 0, w, 12), (0, h - 12, 12, h), (w - 12, h - 12, w, h))]
     px = [p.resize((1, 1), Image.BOX).getpixel((0, 0)) for p in patches]
     bg = tuple(sorted(c[i] for c in px)[len(px) // 2] for i in range(3))
+    # Full-bleed images (book covers, photos with a dark or coloured edge) have no plain backdrop:
+    # keep them exactly as they are and treat the whole picture as the product.
+    light = all(c >= 225 for c in bg)
     # 1. product mask
     diff = ImageChops.difference(im, Image.new("RGB", im.size, bg)).convert("L").filter(ImageFilter.MedianFilter(5))
     mask = diff.point(lambda v: 255 if v > THRESH else 0)
-    box = mask.getbbox() or (0, 0, w, h)
+    box = (mask.getbbox() or (0, 0, w, h)) if light else (0, 0, w, h)
     # 2. backdrop to white
-    chans = [c.point(lambda v, k=k: min(255, v * 255 // max(1, bg[k]))) for k, c in enumerate(im.split())]
-    im = Image.merge("RGB", chans)
+    if light:
+        chans = [c.point(lambda v, k=k: min(255, v * 255 // max(1, bg[k]))) for k, c in enumerate(im.split())]
+        im = Image.merge("RGB", chans)
     # 3. crop tight, scale to the fixed height (or the width cap)
     pr = im.crop(box); pw, ph = pr.size
     scale = min(TILE * HEIGHT / ph, TILE * MAX_W / pw)
