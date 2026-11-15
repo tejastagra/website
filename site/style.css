@@ -703,3 +703,12 @@ h2.sec:first-of-type{margin-top:36px}
 .tl li{padding:6px 0}
 .edu p{margin-bottom:9px}
 .co .d{margin-bottom:0}
+
+/* blue only for the current role and the copy button */
+.exp.long .d{color:var(--ink)}
+.exp.long li::before{background:var(--faint,#c9c7c1);opacity:1}
+main h2.sec a:hover,.exp.long a:hover,.edu a:hover{color:inherit;border-bottom-color:currentColor}
+.tl::before{background:#d4d2cc}
+.pill .act{background:var(--blue,#0071e3);color:#fff}
+.pill.done .act{background:var(--blue,#0071e3);color:#fff}
+:root{--blue:#0071e3}
