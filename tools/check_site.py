@@ -12,8 +12,13 @@ What it checks
   5. All pages load the same style.css and app.js version, so one change refreshes every browser.
   6. No file is over 25 MB (the Cloudflare Pages limit).
   7. No duplicate id attributes on a page.
+  8. Every page has the Google Analytics tag.
+  9. Every page (except 404.html) has its title, description, canonical address and share tags. Run tools/add_seo.py to write them.
+ 10. The Featured filter buttons match the tags on its rows.
+ 11. The generated files are up to date: sitemap.xml and the Markdown copies.
+ 12. The 404 page exists, and wrangler.jsonc tells Cloudflare to use it.
 """
-import glob, os, re, sys
+import glob, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -83,6 +88,53 @@ if os.path.exists(music):
 for f in glob.glob(os.path.join(SITE, "**", "*"), recursive=True):
     if os.path.isfile(f) and os.path.getsize(f) > 25 * 1024 * 1024:
         bad(f"{rel(f)}: over 25 MB, Cloudflare Pages will reject it")
+
+
+# 8 analytics, 9 search and share tags
+GA_ID = "G-43F10WCPE8"
+for page in pages:
+    html = open(page, encoding="utf-8").read()
+    name = rel(page)
+    if GA_ID not in html:
+        bad(f"{name}: missing the Google Analytics tag. Run: python3 tools/add_analytics.py")
+    if page.endswith("404.html"):
+        continue
+    title = re.search(r"<title>(.*?)</title>", html, re.S)
+    title = title.group(1) if title else ""
+    want_home = page == os.path.join(SITE, "index.html")
+    if (want_home and title != "Tejas Tagra") or (not want_home and not title.startswith("Tejas Tagra | ")):
+        bad(f"{name}: title should be 'Tejas Tagra' on the home page and 'Tejas Tagra | Page Name' elsewhere. Run: python3 tools/add_seo.py")
+    for needle, label in (('name="description"', "description"), ('rel="canonical"', "canonical address"), ('property="og:image"', "share image tag"), ('name="twitter:card"', "Twitter card tag")):
+        if needle not in html:
+            bad(f"{name}: missing the {label}. Run: python3 tools/add_seo.py")
+
+# 10 featured filters
+fp = os.path.join(SITE, "featured.html")
+if os.path.exists(fp):
+    html = open(fp, encoding="utf-8").read()
+    row_tags = set(re.findall(r'<(?:a|div) data-t="([^"]*)"', html))
+    buttons = set(re.findall(r'data-f="([^"]+)"', html)) - {"all"}
+    for t in sorted(row_tags - buttons):
+        bad(f"featured.html: tag '{t}' has no filter button")
+    for t in sorted(buttons - row_tags):
+        bad(f"featured.html: filter button '{t}' has no rows")
+
+# 11 generated files
+for tool in ("make_sitemap.py", "make_markdown.py"):
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", tool), "--check"], capture_output=True, text=True)
+    if r.returncode != 0:
+        bad((r.stdout or r.stderr).strip() or f"{tool} --check failed")
+
+# 12 the 404 page and Cloudflare
+if not os.path.exists(os.path.join(SITE, "404.html")):
+    bad("site/404.html is missing")
+wr = os.path.join(ROOT, "wrangler.jsonc")
+if not os.path.exists(wr):
+    bad("wrangler.jsonc is missing (Cloudflare needs it to show the 404 page)")
+else:
+    w = open(wr, encoding="utf-8").read()
+    if '"404-page"' not in w or '"name": "website"' not in w:
+        bad('wrangler.jsonc must keep "name": "website" and "not_found_handling": "404-page"')
 
 if problems:
     print(f"{len(problems)} problem(s):")

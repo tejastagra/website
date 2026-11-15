@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Writes a Markdown copy of each main page, so AI assistants can read it cleanly.
 
-  python3 tools/make_markdown.py
+  python3 tools/make_markdown.py            # writes the Markdown copies
+  python3 tools/make_markdown.py --check    # exits 1 if any copy is out of date
 
 Makes site/index.md, experience.md, projects.md, featured.md and writing.md from the HTML pages,
 so the text can never drift from the site. Run it after changing any of those pages.
 Standard library only.
 """
-import html, os, re
+import html, os, re, sys
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -172,7 +173,7 @@ def block(n, page, out):
             out.append("")
 
 
-def convert(name):
+def convert(name, write=True):
     page = os.path.join(SITE, name + ".html")
     tree = Tree()
     tree.feed(open(page, encoding="utf-8").read())
@@ -204,9 +205,17 @@ def convert(name):
     text = "\n".join(head + body_lines) + "\n"
     text = re.sub(r"([^\n])\n(#{1,4} )", r"\1\n\n\2", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
-    open(os.path.join(SITE, name + ".md"), "w", encoding="utf-8").write(text)
-    return text.count("\n")
+    if write:
+        open(os.path.join(SITE, name + ".md"), "w", encoding="utf-8").write(text)
+    return text
 
 
-for n in PAGES:
-    print(f"{n}.md written ({convert(n)} lines)")
+if "--check" in sys.argv:
+    stale = [n for n in PAGES if not os.path.exists(os.path.join(SITE, n + ".md")) or open(os.path.join(SITE, n + ".md"), encoding="utf-8").read() != convert(n, write=False)]
+    if stale:
+        print("Markdown copies out of date: " + ", ".join(n + ".md" for n in stale) + ". Run: python3 tools/make_markdown.py")
+        sys.exit(1)
+    print("Markdown copies are up to date.")
+else:
+    for n in PAGES:
+        print(f"{n}.md written ({convert(n).count(chr(10))} lines)")

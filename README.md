@@ -35,14 +35,23 @@ site/                  everything that is published
   featured.html        Featured
   writing.html         Writing list
   writing/             one page per blog post (old posts are archived copies)
+  writing/img/         images in the blog posts
+  404.html             the page for addresses that do not exist (shows a random song)
   things/music.js      the Music tab, one entry per song
   things/img/          Things and Music artwork
   img/                 logos and website previews
   portfolio.pdf        the old Design & Tech Portfolio
   style.css            all styling
   app.js               all behaviour (hover cards, filters, the sunrise, Things grid)
+  robots.txt           welcomes every crawler, AI ones included
+  sitemap.xml          generated, do not edit by hand
+  llms.txt             plain summary of Tejas for AI assistants (edit by hand)
+  index.md ...         generated Markdown copies of the main pages, do not edit by hand
+  og-image.jpg         the share image (1200 by 630)
+  favicon.*            the blue dot favicon and iPhone icon
+wrangler.jsonc         Cloudflare settings (see "How it goes live")
 tools/                 scripts that make routine changes safe (see below)
-  originals/           original images behind the Things tiles
+  originals/           original images behind the Things tiles and the share image
 .claude/               settings and shortcuts for Claude Code
 CLAUDE.md              standing instructions for Claude Code
 ```
@@ -101,7 +110,7 @@ python3 tools/add_thing.py PATH_TO_IMAGE "Title" "Caption" --cat objects --url h
 
 ### Writing (`site/writing.html` and `site/writing/`)
 
-The list in `writing.html` is grouped by year, newest first. Each post is its own page in `writing/`. The old blog posts are archived copies with a note at the top.
+The list in `writing.html` is grouped by year, newest first. Each post is its own page in `writing/`. The old blog posts are archived copies with a note at the top. Their recovered images live in `writing/img/`. Posts that are still missing images keep the full note, and the others say only that the post was recovered from an old web archive.
 
 To add a post: copy any file in `site/writing/`, edit the title, date and body, add a row to `writing.html`, then run:
 
@@ -115,18 +124,18 @@ That rebuilds the Previous post and Next post links on every post.
 
 | Command | What it does |
 | --- | --- |
-| `python3 tools/check_site.py` | Finds broken links and images, em dashes, wrong filter counts and over-size files |
+| `python3 tools/check_site.py` | Finds broken links and images, em dashes, wrong filter counts, over-size files, a missing analytics tag or search tags, out-of-date sitemap or Markdown copies, and a broken 404 setup |
 | `python3 tools/bump_version.py` | Makes every browser reload CSS and JavaScript. Run it after editing `style.css` or `app.js` |
 | `python3 tools/add_project.py ...` | Adds a project |
-| `python3 tools/add_thing.py ...` | Adds a Things tile |
+| `python3 tools/add_thing.py ...` | Adds a Things tile. `ZOOM` and `KEEP_BACKDROP` inside the script adjust single tiles |
 | `python3 tools/add_analytics.py` | Adds the Google Analytics tag (ID `G-43F10WCPE8`, set inside the script) to any page that lacks it. Run it after adding a page or post |
-| `python3 tools/make_sitemap.py` | Rebuilds `site/sitemap.xml`. Run it after adding a page or post |
+| `python3 tools/make_sitemap.py` | Rebuilds `site/sitemap.xml`. Run it after adding a page or post. `--check` only tests it |
 | `python3 tools/add_seo.py` | Writes every page title (`Tejas Tagra` on home, `Tejas Tagra \| Page Name` elsewhere), the description, canonical address, favicon links and share tags. Change the description or share image inside the script and in `og-image.jpg` |
 | `python3 tools/make_favicon.py` | Redraws the favicon (the blue dot) and the iPhone icon |
-| `python3 tools/make_markdown.py` | Rebuilds the Markdown copies (`index.md`, `experience.md`, `projects.md`, `featured.md`, `writing.md`) that AI assistants read. Run it after changing those pages |
+| `python3 tools/make_markdown.py` | Rebuilds the Markdown copies (`index.md`, `experience.md`, `projects.md`, `featured.md`, `writing.md`) that AI assistants read. Run it after changing those pages. `--check` only tests them |
 | `python3 tools/relink_posts.py` | Rebuilds Previous and Next links on blog posts |
 
-A GitHub Action runs `check_site.py` on every push and pull request.
+A GitHub Action runs `check_site.py` on every push and pull request. After changing pages, run the generators in the table, or `/refresh` in Claude Code, so the check passes.
 
 ## Working with Claude Code
 
@@ -134,10 +143,11 @@ A GitHub Action runs `check_site.py` on every push and pull request.
 
 - `/add-project` adds a project
 - `/add-thing` adds a Things tile
+- `/refresh` rebuilds everything generated from the pages (tags, sitemap, Markdown copies) and runs the checks
 - `/check-site` runs the checks and fixes what it can
 - `/release` checks, commits and pushes (it asks you first)
 
-`.claude/settings.json` lets Claude run the scripts in `tools/` and the checks automatically, and blocks forced pushes.
+`.claude/settings.json` lets Claude run the scripts in `tools/` and the checks automatically, runs the check after every file edit, and blocks forced pushes.
 
 ## For AI assistants
 
@@ -145,10 +155,13 @@ A GitHub Action runs `check_site.py` on every push and pull request.
 
 ## Phones
 
-At 720px wide and under, the header shows the wordmark, an Email button and a menu button. The menu button opens the navigation as a full white sheet. The button is the `menu` element in every page's header and its behaviour is at the end of `app.js`. All phone styles are in one block at the end of `style.css`, headed "phones". Check any layout change at 375px wide as well as on desktop.
+At 720px wide and under, the header shows the wordmark, an Email button and a menu button. The menu button opens the navigation as a full white sheet, and the page behind it is hidden while it is open. The Email button opens the mail app on phones and touch screens and copies the address on desktop. The home page lists the five pages as rows under the intro, and hides the clock. Everything under the header fades in over 0.35 seconds. Devices that cannot hover (`hover:none`) get no hover look, so a tap does not leave grey or blue behind. The 404 page shows its quick-link buttons on phones only. The button is the `menu` element in every page's header and its behaviour is at the end of `app.js`. All phone styles are in blocks at the end of `style.css`, headed "phones". Check any layout change at 375px wide as well as on desktop.
 
 ## Things to know
 
 - Pages are cached hard. If a change does not show, run `bump_version.py`.
 - Links to other sites open in a new tab. Local links do not.
+- The `www.tejastagra.com` and `blog.tejastagra.com` redirects live in the Cloudflare dashboard (Rules, Redirect Rules), not in this repository. `blog` sends people to the Writing page.
+- Google Analytics is in a property for tejastagra.com. The tag is added by `add_analytics.py`.
 - Some Experience and Projects text is deliberately general. Do not add names or numbers that are not already on the page without asking Tejas.
+- Parked on purpose: one cybersecurity finding about the university has not been reported to the university or fixed. Do not add it to Featured until Tejas says it is fixed. Delete this note afterwards.

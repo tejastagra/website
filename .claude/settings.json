@@ -6,6 +6,11 @@
       "Bash(python3 tools/add_project.py:*)",
       "Bash(python3 tools/relink_posts.py:*)",
       "Bash(python3 tools/add_thing.py:*)",
+      "Bash(python3 tools/make_favicon.py:*)",
+      "Bash(python3 tools/make_markdown.py:*)",
+      "Bash(python3 tools/make_sitemap.py:*)",
+      "Bash(python3 tools/add_seo.py:*)",
+      "Bash(python3 tools/add_analytics.py:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
@@ -25,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 tools/check_site.py --quiet 1>&2 || exit 2"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/check_site.py\" --quiet 1>&2 || exit 2"
           }
         ]
       }
