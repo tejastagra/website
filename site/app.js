@@ -61,7 +61,7 @@ const $ = s => document.querySelector(s);
     ["tools", "ANZ Plus", "Banking app", "things/img/anz-plus.jpg", "https://www.anz.com.au/plus/"],
     ["tools", "Revolut", "Money app", "things/img/revolut.jpg", "https://www.revolut.com/"],
     ["objects", "Mechanical pencil", "Muji", "things/img/mechanical-pencil.jpg", "https://www.amazon.com.au/dp/B00K2U47KM"],
-    ["objects", "NeoBas notebook, blue", "myPAPERCLIP", "things/img/neobas-notebook.jpg", "https://www.paperclipstore.in/products/neobas160a4?variant=42688766607402"],
+    ["objects", "A5 Notebook", "myPAPERCLIP", "things/img/neobas-notebook.jpg", "https://www.paperclipstore.in/products/neobas160a4?variant=42688766607402"],
     ["tools", "Ardia", "Browser for Mac", "things/img/ardia.jpg", "https://ardia.dev"],
     ["objects", "Pop'lol gel pen", "Pilot", "things/img/pilot-poplol-gel-pen.jpg", "https://www.officeworks.com.au/shop/officeworks/p/pilot-pop-lol-gel-pen-0-7mm-black-piblpl7bbk"],
     ["tools", "Things", "Task manager", "things/img/things.jpg", "https://culturedcode.com/things/"],
