@@ -764,3 +764,6 @@ h2.sec .olg{vertical-align:-3px}
 .proj h2.sec{margin:40px 0 12px}
 .proj .out a{color:var(--blue,#0071e3)}
 .proj .out a:hover{text-decoration:underline}
+.rows.feat a{grid-template-columns:150px 1fr}
+.rows.feat time{white-space:nowrap}
+@media(max-width:560px){.rows.feat a{grid-template-columns:1fr;gap:2px}}
