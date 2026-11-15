@@ -228,18 +228,6 @@ window.MUSIC=[
   "img": "things/img/m40.jpg"
  },
  {
-  "t": "O Maahi",
-  "a": "Pritam",
-  "url": "https://music.apple.com/us/album/o-maahi-from-dunki/1720723961?i=1720723962&uo=4",
-  "img": "things/img/m43.jpg"
- },
- {
-  "t": "Lambiyan Judaiyan",
-  "a": "Imran Raza",
-  "url": "https://music.apple.com/search?term=Lambiyan%20Judaiyan%20Imran%20Raza",
-  "img": null
- },
- {
   "t": "Guzarish",
   "a": "Javed Ali",
   "url": "https://music.apple.com/us/album/guzarish/1133344512?i=1133344521&uo=4",
@@ -522,9 +510,99 @@ window.MUSIC=[
   "img": "things/img/n90.jpg"
  },
  {
-  "t": "Magsafe",
-  "a": "Podcast Mobo",
-  "url": "https://music.apple.com/us/album/magsafe/1683741998?i=1683742001&uo=4",
-  "img": "things/img/n91.jpg"
+  "t": "Fast Car",
+  "a": "Tracy Chapman",
+  "url": "https://music.apple.com/us/album/fast-car/79565550?i=79565507&uo=4",
+  "img": "things/img/fast-car.jpg"
+ },
+ {
+  "t": "Chamber of Reflection",
+  "a": "Mac DeMarco",
+  "url": "https://music.apple.com/us/album/chamber-of-reflection/6789834398?i=6789834619&uo=4",
+  "img": "things/img/chamber-of-reflection.jpg"
+ },
+ {
+  "t": "Heart to Heart",
+  "a": "Mac DeMarco",
+  "url": "https://music.apple.com/us/album/heart-to-heart/1452955644?i=1452955723&uo=4",
+  "img": "things/img/heart-to-heart.jpg"
+ },
+ {
+  "t": "Space Song",
+  "a": "Beach House",
+  "url": "https://music.apple.com/us/album/space-song/997913392?i=997914096&uo=4",
+  "img": "things/img/space-song.jpg"
+ },
+ {
+  "t": "Kanha - Thumri",
+  "a": "Sajid Wajid, Rekha Bhardwaj",
+  "url": "https://music.apple.com/us/album/kanha-thumri/1842066674?i=1842066681&uo=4",
+  "img": "things/img/kanha-thumri.jpg"
+ },
+ {
+  "t": "Heartless",
+  "a": "Kanye West",
+  "url": "https://music.apple.com/us/album/heartless/1440895024?i=1440895165&uo=4",
+  "img": "things/img/heartless.jpg"
+ },
+ {
+  "t": "Tití Me Preguntó",
+  "a": "Bad Bunny",
+  "url": "https://music.apple.com/us/album/tit%C3%AD-me-pregunt%C3%B3/1622045624?i=1622045635&uo=4",
+  "img": "things/img/titi-me-pregunto.jpg"
+ },
+ {
+  "t": "Two Moons",
+  "a": "BoyWithUke",
+  "url": "https://music.apple.com/us/album/two-moons/1566323688?i=1566323692&uo=4",
+  "img": "things/img/two-moons.jpg"
+ },
+ {
+  "t": "Viva La Vida",
+  "a": "Coldplay",
+  "url": "https://music.apple.com/us/album/viva-la-vida/1122773394?i=1122773680&uo=4",
+  "img": "things/img/viva-la-vida.jpg"
+ },
+ {
+  "t": "Tiramisu",
+  "a": "Don Toliver",
+  "url": "https://music.apple.com/us/album/tiramisu/1837477337?i=1837477339&uo=4",
+  "img": "things/img/tiramisu.jpg"
+ },
+ {
+  "t": "Intergalactic Janet",
+  "a": "Ley Soul",
+  "url": "https://music.apple.com/us/album/intergalactic-janet/1862393099?i=1862393100&uo=4",
+  "img": "things/img/intergalactic-janet.jpg"
+ },
+ {
+  "t": "Ivy",
+  "a": "Frank Ocean",
+  "url": "https://music.apple.com/us/album/ivy/1146195596?i=1146195713&uo=4",
+  "img": "things/img/blonde.jpg"
+ },
+ {
+  "t": "White Ferrari",
+  "a": "Frank Ocean",
+  "url": "https://music.apple.com/us/album/white-ferrari/1146195596?i=1146195725&uo=4",
+  "img": "things/img/blonde.jpg"
+ },
+ {
+  "t": "Pyramids",
+  "a": "Frank Ocean",
+  "url": "https://music.apple.com/us/album/pyramids/1440765580?i=1440766589&uo=4",
+  "img": "things/img/channel-orange.jpg"
+ },
+ {
+  "t": "Thinkin Bout You",
+  "a": "Frank Ocean",
+  "url": "https://music.apple.com/us/album/thinkin-bout-you/1440765580?i=1440766128&uo=4",
+  "img": "things/img/channel-orange.jpg"
+ },
+ {
+  "t": "Cookie Chips",
+  "a": "Rejjie Snow",
+  "url": "https://music.apple.com/search?term=Cookie%20Chips%20Rejjie%20Snow",
+  "img": "things/img/cookie-chips.jpg"
  }
 ];

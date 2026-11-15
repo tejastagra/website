@@ -8,51 +8,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=223">
 </head>
 <body>
 <div class="wrap">
   <header>
     <a class="mark" href="./">Tejas Tagra</a>
     <nav><a href="experience.html">Experience</a><a href="projects.html" aria-current="page">Projects</a><a href="things.html">Things</a><a href="writing.html">Writing</a><a href="featured.html">Featured</a></nav>
-    <div class="tools"><button class="pill" id="copy" type="button" data-email="hello@tejastagra.com" aria-label="Copy email address"><span class="addr">hello@tejastagra.com</span><span class="act"><span class="a">copy</span><span class="b">copied</span></span></button></div>
+    <div class="tools"><button class="pill" id="copy" type="button" data-email="hello@tejastagra.com" aria-label="Copy email address"><span class="addr">hello@tejastagra.com</span></button></div>
   </header>
   <main>
     <h1 class="title">Projects</h1>
     <p class="sub">Throughout high school and university I have worked on projects across design and tech.</p>
 
-    <h2 class="sec">Portfolio</h2>
-    <div class="rows feat rise">
-      <a href="portfolio.pdf" target="_blank" rel="noopener"><time>Early 2023</time><span><b>Tejas Tagra Portfolio</b><small>Made for my university applications and not updated since, so don't take the numbers too seriously. A PDF of 12 pages.</small></span></a>
-    </div>
-
-    <h2 class="sec">Case studies</h2>
-    <div class="rows feat rise">
-      <a href="projects/student-planner.html"><time>Early days of COVID-19</time><span><b>Student Planner</b><small>My first UX and UI project, designed for remote learning when schools were not ready to go online.</small></span></a>
-      <a href="projects/heal-io.html"><time>Dec 2019 to Jan 2020</time><span><b>heal.io</b><small>An AI health assistant that suggests a likely diagnosis and home remedies from your symptoms.</small></span></a>
-      <a href="projects/classroom-plus.html"><time>Nov 2018 to Jan 2019</time><span><b>Classroom+</b><small>Real-time emotion recognition that helps teachers read a classroom, using just a standard webcam.</small></span></a>
-      <a href="projects/protect360.html"><time>Jan 2018</time><span><b>Protect360</b><small>A Java and XML app that lets parents restrict what their child can search for online.</small></span></a>
-    </div>
-
-    <h2 class="sec">Code</h2>
-    <div class="rows feat rise">
-      <a href="https://github.com/tejastagra/pomodoro-ios" target="_blank" rel="noopener"><time>Swift</time><span><b>Pomodoro Timer for iOS</b><small>Simple Pomodoro timer with stats, ambient sounds and a focus mode.</small></span></a>
-      <a href="https://github.com/tejastagra/finsage/blob/main/README.md" target="_blank" rel="noopener"><time>Python</time><span><b>Financial Statement Visualiser</b><small>Turns financial spreadsheets into clean, insightful reports.</small></span></a>
-      <a href="https://github.com/tejastagra/logwatch/blob/main/README.md" target="_blank" rel="noopener"><time>Python</time><span><b>Brute Force (Hack) Analyser</b><small>Lightweight tool that scans authentication logs to detect brute-force login attempts, flags suspicious IPs and generates a report.</small></span></a>
-      <a href="https://github.com/tejastagra/etf-arbitrage-bot" target="_blank" rel="noopener"><time>Python</time><span><b>ETF Arbitrage Bot</b><small>Real-time Hang Seng ETF arbitrage alerts based on gaps between NAV and price.</small></span></a>
-      <a href="https://github.com/tejastagra/watermarking-tool/blob/main/README.md" target="_blank" rel="noopener"><time>Python</time><span><b>Watermarking Tool</b><small>Bulk media watermarking tool that supports photos and videos.</small></span></a>
-      <a href="https://github.com/tejastagra/listo/blob/main/README.md" target="_blank" rel="noopener"><time>Java</time><span><b>Simple Java Task Manager (Listo)</b><small>A simple task manager written in Java.</small></span></a>
-    </div>
-
-    <h2 class="sec">Writing</h2>
-    <div class="rows feat rise">
-      <a href="writing.html"><time>Blog</time><span><b>The Tech Garamond</b><small>My tech blog, with every post kept in the Writing section.</small></span></a>
-      <a href="https://tagra.craft.me/first-article" target="_blank" rel="noopener"><time>Article</time><span><b>My first article</b><small>The first thing I ever published.</small></span></a>
+    <div class="filters rise" id="pf"><button type="button" data-f="all" aria-pressed="true">All <small>12</small></button><button type="button" data-f="School" aria-pressed="false">School <small>5</small></button><button type="button" data-f="Open source" aria-pressed="false">Open source <small>1</small></button><button type="button" data-f="Tool" aria-pressed="false">Tool <small>1</small></button><button type="button" data-f="Vibe coding" aria-pressed="false">Vibe coding <small>5</small></button></div>
+    <div class="pgrid rise" id="pl">
+      <a class="pc" data-t="Open source" href="projects/logisim-evolution.html"><b>Logisim-evolution</b><small>My first contribution to a real open source project, making a circuit simulator follow your computer&#x27;s light or dark mode.</small><span class="pm"><em>Open source</em><i>Oct 2026</i></span></a>
+      <a class="pc" data-t="School" href="portfolio.pdf" target="_blank" rel="noopener"><b>Tejas Tagra Portfolio</b><small>Made for my university applications and not updated since, so don't take the numbers too seriously. A PDF of 12 pages.</small><span class="pm"><em>School</em><i>PDF</i></span></a>
+      <a class="pc" data-t="School" href="projects/student-planner.html"><b>Student Planner</b><small>My first UX and UI project, designed for remote learning when schools were not ready to go online.</small><span class="pm"><em>School</em><i>2020</i></span></a>
+      <a class="pc" data-t="School" href="projects/heal-io.html"><b>heal.io</b><small>An AI health assistant that suggests a likely diagnosis and home remedies from your symptoms.</small><span class="pm"><em>School</em><i>2019</i></span></a>
+      <a class="pc" data-t="School" href="projects/classroom-plus.html"><b>Classroom+</b><small>Real-time emotion recognition that helps teachers read a classroom, using just a standard webcam.</small><span class="pm"><em>School</em><i>2018</i></span></a>
+      <a class="pc" data-t="School" href="projects/protect360.html"><b>Protect360</b><small>A Java and XML app that lets parents restrict what their child can search for online.</small><span class="pm"><em>School</em><i>2018</i></span></a>
+      <a class="pc" data-t="Tool" href="https://github.com/tejastagra/watermarking-tool/blob/main/README.md" target="_blank" rel="noopener"><b>Watermarking Tool</b><small>Bulk media watermarking tool that supports photos and videos.</small><span class="pm"><em>Tool</em><i>Python</i></span></a>
+      <a class="pc" data-t="Vibe coding" href="https://github.com/tejastagra/pomodoro-ios" target="_blank" rel="noopener"><b>Pomodoro Timer for iOS</b><small>Simple Pomodoro timer with stats, ambient sounds and a focus mode.</small><span class="pm"><em>Vibe coding</em><i>Swift</i></span></a>
+      <a class="pc" data-t="Vibe coding" href="https://github.com/tejastagra/finsage/blob/main/README.md" target="_blank" rel="noopener"><b>Financial Statement Visualiser</b><small>Turns financial spreadsheets into clean, insightful reports.</small><span class="pm"><em>Vibe coding</em><i>Python</i></span></a>
+      <a class="pc" data-t="Vibe coding" href="https://github.com/tejastagra/logwatch/blob/main/README.md" target="_blank" rel="noopener"><b>Brute Force (Hack) Analyser</b><small>Lightweight tool that scans authentication logs to detect brute-force login attempts, flags suspicious IPs and generates a report.</small><span class="pm"><em>Vibe coding</em><i>Python</i></span></a>
+      <a class="pc" data-t="Vibe coding" href="https://github.com/tejastagra/etf-arbitrage-bot" target="_blank" rel="noopener"><b>ETF Arbitrage Bot</b><small>Real-time Hang Seng ETF arbitrage alerts based on gaps between NAV and price.</small><span class="pm"><em>Vibe coding</em><i>Python</i></span></a>
+      <a class="pc" data-t="Vibe coding" href="https://github.com/tejastagra/listo/blob/main/README.md" target="_blank" rel="noopener"><b>Simple Java Task Manager (Listo)</b><small>A simple task manager written in Java.</small><span class="pm"><em>Vibe coding</em><i>Java</i></span></a>
     </div>
   </main>
 
   <footer class="none"></footer>
 </div>
-<script src="app.js?v=90"></script>
+<script src="app.js?v=223"></script>
 </body>
 </html>

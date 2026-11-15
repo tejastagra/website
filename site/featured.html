@@ -8,40 +8,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=218">
 </head>
 <body>
 <div class="wrap">
   <header class="rise">
     <a class="mark" href="./">Tejas Tagra</a>
     <nav><a href="experience.html">Experience</a><a href="projects.html">Projects</a><a href="things.html">Things</a><a href="writing.html">Writing</a><a href="featured.html" aria-current="page">Featured</a></nav>
-    <div class="tools"><button class="pill" id="copy" type="button" data-email="hello@tejastagra.com" aria-label="Copy email address"><span class="addr">hello@tejastagra.com</span><span class="act"><span class="a">copy</span><span class="b">copied</span></span></button></div>
+    <div class="tools"><button class="pill" id="copy" type="button" data-email="hello@tejastagra.com" aria-label="Copy email address"><span class="addr">hello@tejastagra.com</span></button></div>
   </header>
 
   <main>
     <h1 class="title rise">Featured</h1>
-    <p class="sub rise">Achievements, scholarships, where I have been written about, and events I have taken part in</p>
-    <h2 class="sec">Achievements</h2>
-    <div class="rows feat rise">
-      <a><time>ANU</time><span><b>Dean's List</b><small>Honoured for academic achievement at the Australian National University.</small></span></a>
-    </div>
-
-    <h2 class="sec">Scholarships</h2>
-    <div class="rows feat rise">
-      <a><time>ANU</time><span><b>President's Upskilling Grant, Entrepreneurship Club</b><small>Awarded by a private donor at the Australian National University.</small></span></a>
-      <a><time>ANU</time><span><b>Study abroad grant, Vietnam</b><small>Grant from the Australian National University for a study abroad programme in Vietnam.</small></span></a>
-    </div>
-
-    <h2 class="sec">In the press</h2>
-    <div class="rows feat rise">
-      <a href="https://systems.anu.edu.au/news/anu-students-race-against-time-compete-high-stakes-hackathon" target="_blank" rel="noopener"><time>10 Dec 2025</time><span><b>ANU students race against time to compete at a high-stakes hackathon</b><small>ANU College of Systems and Society. Quoted as President of the ANU Entrepreneurship Club on its 24-hour hackathon.</small></span></a>
-      <a href="https://systems.anu.edu.au/news/big-ideas-vietnam-anu-students-take-hex-startup-challenge" target="_blank" rel="noopener"><time>6 Aug 2025</time><span><b>Big ideas in Vietnam: ANU students take on the HEX startup challenge</b><small>ANU College of Systems and Society. Profiled after the HEX International programme in Ho Chi Minh City, where I pitched Wattle Ventures.</small></span></a>
-      <a href="https://www.sequeiralab.com/news/welcoming-tejas-tagra/" target="_blank" rel="noopener"><time>17 Apr 2025</time><span><b>Welcoming Tejas Tagra, Sequeira Lab's new Communications Assistant</b><small>Sequeira Lab, ANU. Announcement of my role writing and editing for the lab.</small></span></a>
+    <p class="sub rise">Recognition, grants and press</p>
+    <div class="filters rise" id="ff"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="Academic" aria-pressed="false">Academic</button><button type="button" data-f="Press" aria-pressed="false">Press</button><button type="button" data-f="Lecture" aria-pressed="false">Lecture</button><button type="button" data-f="Award" aria-pressed="false">Award</button></div>
+    <div class="flist rise" id="fl">
+      <div data-t="Academic"><span class="ft"><b>Dean's List, Academic Achievement</b><small>Awarded the Dean's Commendation for Semester 1 2026, which places me in the top 5% of my program at my university.</small></span><em class="tg">Academic</em><time>Nov 2026</time></div>
+      <a data-t="Press" href="https://systems.anu.edu.au/news/anu-students-race-against-time-compete-high-stakes-hackathon" target="_blank" rel="noopener"><span class="ft"><b>ANU students race against time to compete at a high-stakes hackathon</b><small>ANU covered a hackathon we hosted at the ANU Entrepreneurship Club when I was President. I am quoted in the article.</small></span><em class="tg">Press</em><time>Dec 2025</time></a>
+      <a data-t="Press" href="https://systems.anu.edu.au/news/big-ideas-vietnam-anu-students-take-hex-startup-challenge" target="_blank" rel="noopener"><span class="ft"><b>Big ideas in Vietnam: ANU students take on the HEX startup challenge</b><small>ANU interviewed me and wrote about my experience on a study abroad program to study entrepreneurship. I was one of five students from my university to go.</small></span><em class="tg">Press</em><time>Aug 2025</time></a>
+      <a data-t="Press" href="https://www.sequeiralab.com/news/welcoming-tejas-tagra/" target="_blank" rel="noopener"><span class="ft"><b>Welcoming Tejas Tagra, Sequeira Lab's new Communications Assistant</b><small>Getting welcomed at my first real job ever.</small></span><em class="tg">Press</em><time>Apr 2025</time></a>
+      <div data-t="Lecture"><span class="ft"><b>Guest lecturer, Entrepreneurship and Innovation (MGMT8015), ANU</b><small>I was invited to give a short lecture to postgraduate students about entrepreneurship, startups and what I am seeing in the industry as President of the ANU Entrepreneurship Club.</small></span><em class="tg">Lecture</em><time>Mar 2025</time></div>
+      <a data-t="Press" href="https://www.anu.edu.au/students/student-life/events-stories/anu-hackathon-produces-innovative-ai-enabled-healthcare-solutions" target="_blank" rel="noopener"><span class="ft"><b>ANU hackathon produces innovative AI-enabled healthcare solutions</b><small>We ran my university's first non-stop 24 hour hackathon, focused on medtech solutions and backed by a large cash prize. None of us slept, and the university wrote about it.</small></span><em class="tg">Press</em><time>Oct 2024</time></a>
+      <div data-t="Award"><span class="ft"><b>Study Abroad Travel Grant</b><small>Awarded a grant by my university for an expenses paid trip to Vietnam, one of Australia's strategic partners in South East Asia, to learn about startups there.</small></span><em class="tg">Award</em><time>Oct 2024</time></div>
+      <div data-t="Award"><span class="ft"><b>Private scholarship</b><small>I did so well with the ANU Entrepreneurship Club that one of the donors at my university liked me enough to give me a scholarship.</small></span><em class="tg">Award</em><time>Oct 2024</time></div>
     </div>
   </main>
 
   <footer class="none"></footer>
 </div>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=213"></script>
 </body>
 </html>

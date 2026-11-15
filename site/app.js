@@ -1,14 +1,19 @@
 const $ = s => document.querySelector(s);
 
-/* email pill: copies the address, then confirms */
+/* email pill: click copies the address, the text rolls up to "Email copied" in blue, then rolls back */
 (() => {
   const p = $("#copy");
   if (!p) return;
+  const addr = p.querySelector(".addr");
+  const roll = document.createElement("span"); roll.className = "roll";
+  addr.replaceWith(roll);
+  const msg = document.createElement("span"); msg.className = "msg"; msg.textContent = "Email copied";
+  roll.append(addr, msg);
   let t;
   p.addEventListener("click", async () => {
     const email = p.dataset.email;
     try { await navigator.clipboard.writeText(email); }
-    catch (e) { const r = document.createRange(); r.selectNodeContents(p.querySelector(".addr")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); } catch (_) {} s.removeAllRanges(); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(addr); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); } catch (_) {} s.removeAllRanges(); }
     p.classList.add("done"); p.setAttribute("aria-label", "Email copied");
     clearTimeout(t); t = setTimeout(() => { p.classList.remove("done"); p.setAttribute("aria-label", "Copy email address"); }, 1800);
   });
@@ -50,18 +55,19 @@ const $ = s => document.querySelector(s);
     ["objects", "Apple Watch SE", "Apple", "things/img/apple-watch-se.jpg", "https://www.apple.com/apple-watch-se/"],
     ["objects", "French press", "IKEA", "things/img/french-press.jpg", "https://www.ikea.com/au/en/p/upphetta-coffee-tea-maker-glass-stainless-steel-80241388/"],
     ["tools", "Instinct", "Personal assistant", "things/img/instinct.jpg", "https://instinct.com"],
-    ["tools", "Apple Music", "Apple", "things/img/apple-music.jpg", "https://www.apple.com/apple-music/"],
-    ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.jpg", "https://www.pixelmator.com/pro/"],
+    ["tools", "Apple Music", "Music streaming", "things/img/apple-music.jpg", "https://www.apple.com/apple-music/"],
+    ["tools", "Pixelmator Pro", "Image editor", "things/img/pixelmator-pro.jpg", "https://www.pixelmator.com/pro/"],
     ["books", "Steve Jobs", "Patricia Lakin", "things/img/steve-jobs.jpg", "https://www.simonandschuster.com.au/books/Steve-Jobs/Patricia-Lakin/A-Real-Life-Story/9781481435314"],
-    ["tools", "ANZ Plus", "ANZ", "things/img/anz-plus.jpg", "https://www.anz.com.au/plus/"],
-    ["tools", "Revolut", "Revolut", "things/img/revolut.jpg", "https://www.revolut.com/"],
-    ["objects", "Mechanical pencil", "0.5mm", "things/img/mechanical-pencil.jpg", "https://www.amazon.com.au/dp/B00K2U47KM"],
-    ["objects", "NeoBas A4 notebook, blue", "myPAPERCLIP", "things/img/neobas-notebook.jpg", "https://www.paperclipstore.in/products/neobas160a4?variant=42688766607402"],
+    ["tools", "ANZ Plus", "Banking app", "things/img/anz-plus.jpg", "https://www.anz.com.au/plus/"],
+    ["tools", "Revolut", "Money app", "things/img/revolut.jpg", "https://www.revolut.com/"],
+    ["objects", "Mechanical pencil", "Muji", "things/img/mechanical-pencil.jpg", "https://www.amazon.com.au/dp/B00K2U47KM"],
+    ["objects", "NeoBas notebook, blue", "myPAPERCLIP", "things/img/neobas-notebook.jpg", "https://www.paperclipstore.in/products/neobas160a4?variant=42688766607402"],
     ["tools", "Ardia", "Browser for Mac", "things/img/ardia.jpg", "https://ardia.dev"],
-    ["objects", "Pop'lol gel pen", "Pilot, 0.7mm", "things/img/pilot-poplol-gel-pen.jpg", "https://www.officeworks.com.au/shop/officeworks/p/pilot-pop-lol-gel-pen-0-7mm-black-piblpl7bbk"],
-    ["tools", "Things", "Cultured Code", "things/img/things.jpg", "https://culturedcode.com/things/"],
-    ["places", "Intra", "Coffee, Canberra", "things/img/intra.jpg", "https://intracbr.com.au"],
-    ["places", "Research School of Social Sciences", "ANU", "things/img/rsss.jpg", "https://rsss.cass.anu.edu.au"]
+    ["objects", "Pop'lol gel pen", "Pilot", "things/img/pilot-poplol-gel-pen.jpg", "https://www.officeworks.com.au/shop/officeworks/p/pilot-pop-lol-gel-pen-0-7mm-black-piblpl7bbk"],
+    ["tools", "Things", "Task manager", "things/img/things.jpg", "https://culturedcode.com/things/"],
+    ["books", "Diary of a Wimpy Kid: The Third Wheel", "Jeff Kinney", "things/img/diary-of-a-wimpy-kid-the-third-wheel.jpg", "https://www.amazon.com.au/dp/1419705849"],
+    ["objects", "Daley St Medium Roast, ground", "Daley St", "things/img/daley-st-medium-roast-ground.jpg", "https://www.coles.com.au/product/daley-street-medium-coffee-ground-200g-3752590"],
+    ["tools", "Recordly", "Screen recorder", "things/img/recordly.jpg", "https://recordly.dev"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", places: "Places", reading: "Recently read", music: "Music" };
@@ -437,13 +443,13 @@ const $ = s => document.querySelector(s);
 
 /* hover previews of the linked websites (data-shot="image") */
 (() => {
-  const links = [...document.querySelectorAll("a[data-shot]")];
+  const links = [...document.querySelectorAll("a[data-shot], a[data-title]")];
   if (!links.length || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
   const card = document.createElement("div");
   card.className = "svp shot"; card.setAttribute("aria-hidden", "true");
-  card.innerHTML = '<div class="frm"><img alt="" width="340" height="200"></div>';
+  card.innerHTML = '<div class="frm"><img alt="" width="340" height="200"></div><div class="cap" hidden><b></b><span></span></div>';
   document.body.appendChild(card);
-  const img = card.querySelector("img");
+  const img = card.querySelector("img"), frm = card.querySelector(".frm"), cap = card.querySelector(".cap");
   let x = 0, y = 0, cx = 0, cy = 0, on = false, raf;
   const place = () => {
     const w = card.offsetWidth, h = card.offsetHeight;
@@ -455,12 +461,39 @@ const $ = s => document.querySelector(s);
   };
   links.forEach(a => {
     a.addEventListener("pointerenter", e => {
-      img.src = a.dataset.shot;
+      frm.hidden = !a.dataset.shot; if (a.dataset.shot) img.src = a.dataset.shot;
+      const rich = !!a.dataset.title;
+      card.classList.toggle("dark", rich); cap.hidden = !rich;
+      if (rich) { cap.querySelector("b").textContent = a.dataset.title; cap.querySelector("span").textContent = a.dataset.desc || ""; }
       x = e.clientX; y = e.clientY;
       if (!on) { cx = x - card.offsetWidth / 2; cy = y + 26; }
       on = true; card.classList.add("show"); cancelAnimationFrame(raf); place();
     });
     a.addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; });
     a.addEventListener("pointerleave", () => { on = false; card.classList.remove("show"); });
+  });
+})();
+
+
+/* Featured page tag filter */
+(() => {
+  const ff = document.getElementById("ff"), fl = document.getElementById("fl");
+  if (!ff || !fl) return;
+  ff.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    ff.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    fl.querySelectorAll("[data-t]").forEach(r => { r.hidden = b.dataset.f !== "all" && r.dataset.t !== b.dataset.f; });
+  });
+})();
+
+
+/* Projects page tag filter */
+(() => {
+  const pf = document.getElementById("pf"), pl = document.getElementById("pl");
+  if (!pf || !pl) return;
+  pf.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    pf.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    pl.querySelectorAll("[data-t]").forEach(r => { r.hidden = b.dataset.f !== "all" && r.dataset.t !== b.dataset.f; });
   });
 })();
