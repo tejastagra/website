@@ -495,5 +495,6 @@ const $ = s => document.querySelector(s);
     const b = e.target.closest("button"); if (!b) return;
     pf.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
     pl.querySelectorAll("[data-t]").forEach(r => { r.hidden = b.dataset.f !== "all" && r.dataset.t !== b.dataset.f; });
+    const sn = document.getElementById("slopnote"); if (sn) sn.hidden = b.dataset.f !== "AI slop";
   });
 })();

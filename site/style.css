@@ -891,3 +891,5 @@ h2.sec + p{max-width:680px}
 .plist .pr{align-items:start;padding:18px 0}
 .plist .pr em,.plist .pr i{margin-top:2px}
 .plhint{display:none}
+.slopnote{margin:2px 0 18px;padding:12px 16px;border-radius:12px;background:var(--card);color:var(--mute);font-size:14px;line-height:1.55;max-width:none}
+.slopnote[hidden]{display:none}
