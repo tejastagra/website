@@ -43,6 +43,7 @@ const $ = s => document.querySelector(s);
   const shuffled = (window.MUSIC || []).map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
   const music = shuffled.map(m => ({ c: "music", t: m.t, s: m.a, img: m.img, href: m.url }));
   const items = music.concat([
+    // THINGS-START (managed by tools/add_thing.py)
     ["objects", "AirPods Pro 2", "Apple", "things/img/airpods-pro-2.jpg"],
     ["objects", "MacBook Pro M4", "Apple", "things/img/macbook-pro-m4.jpg"],
     ["objects", "iPhone 17 Pro, white", "Apple", "things/img/iphone-17-pro.jpg"],
@@ -51,6 +52,7 @@ const $ = s => document.querySelector(s);
     ["tools", "Instinct", ""],
     ["tools", "Apple Music", "Apple", "things/img/apple-music.png"],
     ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png"]
+    // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", music: "Music" };
   const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", music: "#9bbbd0" };

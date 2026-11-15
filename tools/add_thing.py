@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Add (or refresh) a tile on the Things page.
+
+The rule every image follows
+  1. Find the product: anything that differs from the backdrop (taken from the image corners).
+  2. Turn the backdrop white, so tiles are pure white like the rest of the page.
+  3. Crop tight to the product and scale it to ONE fixed height (62% of the tile).
+     Very wide products are capped to 86% of the tile width so they never touch the edge.
+  4. Centre it on a 640 x 640 white square and save a JPEG in site/things/img/.
+
+Usage
+  python3 tools/add_thing.py PATH_TO_IMAGE "Title" "Brand" [--cat objects|tools] [--slug my-slug]
+  python3 tools/add_thing.py --rebuild          # re-render every tile from tools/originals/
+
+The original is copied to tools/originals/<slug>.<ext>, so tiles can always be re-rendered
+if the rule changes. The tile is added to (or updated in) the THINGS block in site/app.js.
+"""
+import argparse, json, os, re, shutil, sys
+from PIL import Image, ImageChops, ImageFilter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "site")
+ORIG = os.path.join(ROOT, "tools", "originals")
+OUT = os.path.join(SITE, "things", "img")
+APP = os.path.join(SITE, "app.js")
+TILE = 640
+HEIGHT = 0.62     # product height as a share of the tile
+MAX_W = 0.86      # widest a product may be
+THRESH = 7        # how different from the backdrop counts as "product" (low, so pale products are found)
+
+def render(src, dst):
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    # backdrop colour: median of the four corner patches
+    patches = [im.crop(b) for b in ((0, 0, 12, 12), (w - 12, 0, w, 12), (0, h - 12, 12, h), (w - 12, h - 12, w, h))]
+    px = [p.resize((1, 1), Image.BOX).getpixel((0, 0)) for p in patches]
+    bg = tuple(sorted(c[i] for c in px)[len(px) // 2] for i in range(3))
+    # 1. product mask
+    diff = ImageChops.difference(im, Image.new("RGB", im.size, bg)).convert("L").filter(ImageFilter.MedianFilter(5))
+    mask = diff.point(lambda v: 255 if v > THRESH else 0)
+    box = mask.getbbox() or (0, 0, w, h)
+    # 2. backdrop to white
+    chans = [c.point(lambda v, k=k: min(255, v * 255 // max(1, bg[k]))) for k, c in enumerate(im.split())]
+    im = Image.merge("RGB", chans)
+    # 3. crop tight, scale to the fixed height (or the width cap)
+    pr = im.crop(box); pw, ph = pr.size
+    scale = min(TILE * HEIGHT / ph, TILE * MAX_W / pw)
+    pr = pr.resize((max(1, round(pw * scale)), max(1, round(ph * scale))), Image.LANCZOS)
+    # 4. centre on white
+    cv = Image.new("RGB", (TILE, TILE), (255, 255, 255))
+    cv.paste(pr, ((TILE - pr.width) // 2, (TILE - pr.height) // 2))
+    cv.save(dst, quality=90)
+
+def slugify(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+def read_things():
+    s = open(APP).read()
+    a = s.index("// THINGS-START"); b = s.index("// THINGS-END")
+    body = s[s.index("\n", a) + 1:b]
+    rows = [json.loads("[" + m.group(1) + "]") for m in re.finditer(r"^\s*\[(.*?)\],?\s*$", body, flags=re.M)]
+    return s, a, b, rows
+
+def write_things(s, a, b, rows):
+    lines = ",\n".join("    " + json.dumps(r, ensure_ascii=False) for r in rows)
+    start = s.index("\n", a) + 1
+    open(APP, "w").write(s[:start] + lines + "\n    " + s[b:])
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("image", nargs="?"); ap.add_argument("title", nargs="?"); ap.add_argument("brand", nargs="?", default="")
+    ap.add_argument("--cat", default="objects"); ap.add_argument("--slug"); ap.add_argument("--rebuild", action="store_true")
+    a = ap.parse_args()
+    os.makedirs(ORIG, exist_ok=True); os.makedirs(OUT, exist_ok=True)
+    if a.rebuild:
+        for f in sorted(os.listdir(ORIG)):
+            slug = os.path.splitext(f)[0]
+            render(os.path.join(ORIG, f), os.path.join(OUT, slug + ".jpg")); print("rendered", slug)
+        return
+    if not (a.image and a.title):
+        sys.exit(__doc__)
+    slug = a.slug or slugify(a.title)
+    ext = os.path.splitext(a.image)[1].lower() or ".jpg"
+    shutil.copy(a.image, os.path.join(ORIG, slug + ext))
+    render(a.image, os.path.join(OUT, slug + ".jpg"))
+    s, i, j, rows = read_things()
+    row = [a.cat, a.title, a.brand, f"things/img/{slug}.jpg"]
+    for k, r in enumerate(rows):
+        if r[1] == a.title: rows[k] = row; break
+    else:
+        rows.append(row)
+    write_things(s, i, j, rows)
+    print("added", a.title, "->", f"things/img/{slug}.jpg")
+
+main()
