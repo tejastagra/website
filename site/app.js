@@ -71,7 +71,8 @@ const $ = s => document.querySelector(s);
     ["objects", "Medium Roast Ground Coffee", "Daley St", "things/img/daley-st-medium-roast-ground.jpg", "https://www.coles.com.au/product/daley-street-medium-coffee-ground-200g-3752590"],
     ["tools", "Recordly", "Screen recorder", "things/img/recordly.jpg", "https://recordly.dev"],
     ["objects", "Melbourne Backpack", "Bellroy", "things/img/bellroy-melbourne-backpack.jpg", "https://bellroy.com/products/melbourne-backpack"],
-    ["objects", "U Cotton Crew Neck T-Shirt", "Uniqlo", "things/img/uniqlo-u-cotton-crew-neck-t-shirt.jpg", "https://www.uniqlo.com/au/en/products/E422992-000/00"]
+    ["objects", "U Cotton Crew Neck T-Shirt", "Uniqlo", "things/img/uniqlo-u-cotton-crew-neck-t-shirt.jpg", "https://www.uniqlo.com/au/en/products/E422992-000/00"],
+    ["objects", "Tertial Work Lamp", "IKEA", "things/img/ikea-tertial-work-lamp.jpg", "https://www.ikea.com/au/en/p/tertial-work-lamp-dark-grey-50355442/"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", places: "Places", reading: "Recently read", music: "Music" };
