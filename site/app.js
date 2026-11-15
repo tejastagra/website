@@ -56,7 +56,8 @@ const $ = s => document.querySelector(s);
     ["tools", "ANZ Plus", "ANZ", "things/img/anz-plus.jpg", "https://www.anz.com.au/plus/"],
     ["tools", "Revolut", "Revolut", "things/img/revolut.jpg", "https://www.revolut.com/"],
     ["objects", "Center of gravity mechanical pencil", "0.5mm", "things/img/mechanical-pencil.jpg", "https://www.amazon.com.au/dp/B00K2U47KM"],
-    ["objects", "NeoBas A4 notebook, blue", "myPAPERCLIP", "things/img/neobas-notebook.jpg", "https://www.paperclipstore.in/products/neobas160a4?variant=42688766607402"]
+    ["objects", "NeoBas A4 notebook, blue", "myPAPERCLIP", "things/img/neobas-notebook.jpg", "https://www.paperclipstore.in/products/neobas160a4?variant=42688766607402"],
+    ["tools", "Ardia", "Browser for Mac", "things/img/ardia.jpg", "https://ardia.dev"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", music: "Music" };
