@@ -68,7 +68,7 @@ const $ = s => document.querySelector(s);
     ["objects", "Pop'lol gel pen", "Pilot", "things/img/pilot-poplol-gel-pen.jpg", "https://www.officeworks.com.au/shop/officeworks/p/pilot-pop-lol-gel-pen-0-7mm-black-piblpl7bbk"],
     ["tools", "Things", "Task manager", "things/img/things.jpg", "https://culturedcode.com/things/"],
     ["books", "Diary of a Wimpy Kid: The Third Wheel", "Jeff Kinney", "things/img/diary-of-a-wimpy-kid-the-third-wheel.jpg", "https://www.amazon.com.au/dp/1419705849"],
-    ["objects", "Daley St Medium Roast Ground Coffee", "Daley St", "things/img/daley-st-medium-roast-ground.jpg", "https://www.coles.com.au/product/daley-street-medium-coffee-ground-200g-3752590"],
+    ["objects", "Medium Roast Ground Coffee", "Daley St", "things/img/daley-st-medium-roast-ground.jpg", "https://www.coles.com.au/product/daley-street-medium-coffee-ground-200g-3752590"],
     ["tools", "Recordly", "Screen recorder", "things/img/recordly.jpg", "https://recordly.dev"],
     ["objects", "Melbourne Backpack", "Bellroy", "things/img/bellroy-melbourne-backpack.jpg", "https://bellroy.com/products/melbourne-backpack"],
     ["objects", "U Cotton Crew Neck T-Shirt", "Uniqlo", "things/img/uniqlo-u-cotton-crew-neck-t-shirt.jpg", "https://www.uniqlo.com/au/en/products/E422992-000/00"]
