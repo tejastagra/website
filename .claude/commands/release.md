@@ -1,0 +1,8 @@
+---
+description: Check, commit and push the site (asks first)
+---
+1. Run `python3 tools/check_site.py`. Stop and report if it fails.
+2. Run `git status` and `git diff --stat` and summarise the changes in plain words.
+3. Ask Tejas to confirm before you commit and push. Do not push without a clear yes.
+4. On a yes: commit with a short message, push `main`, and say that Cloudflare Pages will rebuild.
+Never force push.

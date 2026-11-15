@@ -1,0 +1,140 @@
+# tejastagra.com
+
+Tejas Tagra's personal website. It is a plain static site: HTML, one CSS file and one JavaScript file. There is no build step and no framework, so anything you change in `site/` is exactly what goes live.
+
+This file is for whoever looks after the site. If you use Claude Code, read the "Working with Claude Code" section too.
+
+## Run it on your computer
+
+```sh
+python3 -m http.server -d site 4173
+```
+
+Then open <http://127.0.0.1:4173/>. Refresh with Shift + Cmd + R if a change does not show.
+
+## How it goes live
+
+The repository is `tejastagra/website` (private). Cloudflare Pages watches the `main` branch and rebuilds on every push.
+
+- Build command: none
+- Output directory: `site`
+- Per file limit: 25 MB (the check script warns you before you hit it)
+- The domain `tejastagra.com` is managed in Cloudflare. DNS changes happen there, not in this repository.
+
+To publish: commit to `main` and push. Always run `python3 tools/check_site.py` first.
+
+## What is in the repository
+
+```
+site/                  everything that is published
+  index.html           home page
+  experience.html      Experience
+  projects.html        Projects
+  things.html          Things (the grid is built by app.js)
+  featured.html        Featured
+  writing.html         Writing list
+  writing/             one page per blog post (old posts are archived copies)
+  things/music.js      the Music tab, one entry per song
+  things/img/          Things and Music artwork
+  img/                 logos and website previews
+  portfolio.pdf        the old Design & Tech Portfolio
+  style.css            all styling
+  app.js               all behaviour (hover cards, filters, the sunrise, Things grid)
+tools/                 scripts that make routine changes safe (see below)
+  originals/           original images behind the Things tiles
+.claude/               settings and shortcuts for Claude Code
+CLAUDE.md              standing instructions for Claude Code
+```
+
+## Rules for anything written on the site
+
+These are Tejas's standing preferences. Please keep to them.
+
+- UK English (organisation, programme, favourite).
+- No em dashes. Use a comma or a full stop.
+- No Oxford commas.
+- Keep facts separate from opinions.
+- Never invent a fact about Tejas's work, a date or a figure. If you do not know, ask him.
+- The look is calm and mostly white. Blue (`#0071e3`) marks the current role on Experience. Ask before adding animation or decoration. Tejas has removed several decorative effects before.
+- Do not put his personal photo anywhere.
+- The header and navigation must look identical on every page.
+
+## How to change each page
+
+### Experience (`site/experience.html`)
+
+Each job is a block with a logo, the organisation, the role, dates and bullets. Copy an existing block and edit it. The current role uses `class="cur"` (it turns blue). Website previews on hover come from `data-shot="img/shot-xxx.jpg"` on the link, and a text card appears if the link also has `data-title` and `data-desc`.
+
+### Projects (`site/projects.html`)
+
+One row per project. Use the script, it puts the row in the right place and fixes the filter counts:
+
+```sh
+python3 tools/add_project.py --title "Project name" --tag Work --year 2026 \
+  --desc "One or two plain sentences." [--link https://...]
+```
+
+- Tags: `Work`, `Uni`, `Personal`, `AI slop`.
+- The page is sorted newest year first, then roughly most technical first. The AI slop projects are always last. Move a row by hand if you need to.
+- The AI slop note (shown only on that filter) is the `slopnote` paragraph in the page.
+- To remove a project, delete its row and run the check script. It tells you if the counts are wrong, then correct the number in the filter button.
+
+### Featured (`site/featured.html`)
+
+A list of recognition, press, lectures and awards. Each row has a title, a short description, a tag (`Academic`, `Press`, `Lecture`, `Award`) and a month and year. Copy a row and edit it. Keep the order newest first. If you add a new tag, add a matching filter button.
+
+### Things (`site/things.html`, `site/app.js`, `site/things/music.js`)
+
+Objects, books and tools are listed between `THINGS-START` and `THINGS-END` in `app.js`. Add them with the script so every image gets the same size and white background:
+
+```sh
+pip install pillow
+python3 tools/add_thing.py PATH_TO_IMAGE "Title" "Caption" --cat objects --url https://...
+```
+
+- `--cat` is `objects`, `tools`, `books` or `places`.
+- Caption rules: objects use the company name (Apple, IKEA), books use the author, tools use a short description of what it is (Task manager).
+- Plain product shots on a clean background work best. A casual photo will not cut out well.
+- The original is kept in `tools/originals/`, so `python3 tools/add_thing.py --rebuild` can redo every tile.
+- Music is a list in `things/music.js`. Each song has `t` (title), `a` (artist), `url` (Apple Music link) and `img` (a file in `things/img/`). Use the Apple Music artwork and link.
+
+### Writing (`site/writing.html` and `site/writing/`)
+
+The list in `writing.html` is grouped by year, newest first. Each post is its own page in `writing/`. The old blog posts are archived copies with a note at the top.
+
+To add a post: copy any file in `site/writing/`, edit the title, date and body, add a row to `writing.html`, then run:
+
+```sh
+python3 tools/relink_posts.py
+```
+
+That rebuilds the Previous post and Next post links on every post.
+
+## Checks and tools
+
+| Command | What it does |
+| --- | --- |
+| `python3 tools/check_site.py` | Finds broken links and images, em dashes, wrong filter counts and over-size files |
+| `python3 tools/bump_version.py` | Makes every browser reload CSS and JavaScript. Run it after editing `style.css` or `app.js` |
+| `python3 tools/add_project.py ...` | Adds a project |
+| `python3 tools/add_thing.py ...` | Adds a Things tile |
+| `python3 tools/relink_posts.py` | Rebuilds Previous and Next links on blog posts |
+
+A GitHub Action runs `check_site.py` on every push and pull request.
+
+## Working with Claude Code
+
+`CLAUDE.md` tells Claude Code how this site works and what Tejas expects. `.claude/commands/` holds shortcuts:
+
+- `/add-project` adds a project
+- `/add-thing` adds a Things tile
+- `/check-site` runs the checks and fixes what it can
+- `/release` checks, commits and pushes (it asks you first)
+
+`.claude/settings.json` lets Claude run the scripts in `tools/` and the checks automatically, and blocks forced pushes.
+
+## Things to know
+
+- Pages are cached hard. If a change does not show, run `bump_version.py`.
+- Links to other sites open in a new tab. Local links do not.
+- Some Experience and Projects text is deliberately general. Do not add names or numbers that are not already on the page without asking Tejas.
