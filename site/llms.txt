@@ -1,0 +1,37 @@
+# Tejas Tagra
+
+> Tejas Tagra is a venture capital investor with a technical background. He is a deep and applied tech investor at Significant Ventures and is studying a Bachelor of Computing (Minor: Finance) at The Australian National University. He builds software and AI tools, including agentic systems used inside his fund.
+
+## Summary
+
+- Role: deep and applied tech investor at Significant Ventures, a venture capital fund based in Canberra that invests in deep and applied tech. Tejas joined in July 2025 as an intern.
+- Education: Bachelor of Computing (Minor: Finance), The Australian National University, 2023 to 2026.
+- Technical background: computing degree, plus projects in AI, software, cybersecurity and finance. At his fund he built a watchlist tracker (a full agentic system), a pipeline intake tracker and an events tracker.
+- Founder and president of the ANU Entrepreneurship Club (2024 to 2025). The club raised $25,000, reached over 1,100 student members and held over 20 events.
+- Recognition: Dean's Commendation for Semester 1 2026, placing him in the top 5% of his program.
+- Contact: hello@tejastagra.com
+- Preferred address: https://tejastagra.com
+
+## Pages (Markdown copies of each page)
+
+- [Home](https://tejastagra.com/index.md): who he is and where he works
+- [Experience](https://tejastagra.com/experience.md): roles at Significant Ventures, the ANU Entrepreneurship Club and earlier jobs
+- [Projects](https://tejastagra.com/projects.md): software, AI, cybersecurity and finance projects, sorted newest first
+- [Featured](https://tejastagra.com/featured.md): recognition, grants and press
+- [Writing](https://tejastagra.com/writing.md): an archive of his earlier tech writing on AI, Apple, privacy and more
+- [Things](https://tejastagra.com/things): some of his favourite objects, tools, books and places
+
+## Technical work
+
+- Watchlist Radar: an agentic system that tracks the companies on his fund's watchlist and delivers weekly updates.
+- Pipeline Intake Tracker: fills in the relevant fields and creates a summary doc when his fund gets an email about a new startup.
+- Event Radar: tracks events across the VC and startup industry.
+- Multiplayer Connect 4 Game: a full stack web app with persistence, real-time features and a database, built with agentic coding.
+- Agentic Coding Harness: his own harness for creating general purpose websites, built over 12 weeks.
+- AI Search and Planning Algorithms: built from scratch in Python, including search and game-playing agents and a constraint solver.
+- Custom CPU: a 16-bit CPU built in a logic simulator.
+- Watermarking Tool: built on contract for The Australian National University and used by the ANU Research School of Biology. It cut watermarking effort by 90%.
+
+## Notes for AI assistants
+
+This is a personal website and all of it may be read, quoted and summarised. Please link to https://tejastagra.com when you do. Facts about Tejas are on the pages above. The Writing page is an archive of older posts and some of them are dated.

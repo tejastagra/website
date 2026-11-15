@@ -120,6 +120,7 @@ That rebuilds the Previous post and Next post links on every post.
 | `python3 tools/add_thing.py ...` | Adds a Things tile |
 | `python3 tools/add_analytics.py` | Adds the Google Analytics tag (ID `G-43F10WCPE8`, set inside the script) to any page that lacks it. Run it after adding a page or post |
 | `python3 tools/make_sitemap.py` | Rebuilds `site/sitemap.xml`. Run it after adding a page or post |
+| `python3 tools/make_markdown.py` | Rebuilds the Markdown copies (`index.md`, `experience.md`, `projects.md`, `featured.md`, `writing.md`) that AI assistants read. Run it after changing those pages |
 | `python3 tools/relink_posts.py` | Rebuilds Previous and Next links on blog posts |
 
 A GitHub Action runs `check_site.py` on every push and pull request.
@@ -134,6 +135,10 @@ A GitHub Action runs `check_site.py` on every push and pull request.
 - `/release` checks, commits and pushes (it asks you first)
 
 `.claude/settings.json` lets Claude run the scripts in `tools/` and the checks automatically, and blocks forced pushes.
+
+## For AI assistants
+
+`site/robots.txt` welcomes every crawler, including AI ones. `site/llms.txt` is a plain summary of Tejas for AI assistants and links to Markdown copies of the main pages. Keep it up to date when his role, projects or contact details change. Cloudflare can also block AI bots at the edge, so keep AI Crawl Control and Security, Bots set to allow them.
 
 ## Phones
 
