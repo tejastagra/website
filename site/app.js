@@ -15,7 +15,7 @@ const $ = s => document.querySelector(s);
     try { await navigator.clipboard.writeText(email); }
     catch (e) { const r = document.createRange(); r.selectNodeContents(addr); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); } catch (_) {} s.removeAllRanges(); }
     p.classList.add("done"); p.setAttribute("aria-label", "Email copied");
-    clearTimeout(t); t = setTimeout(() => { p.classList.remove("done"); p.setAttribute("aria-label", "Copy email address"); }, 1800);
+    clearTimeout(t); t = setTimeout(() => { p.classList.remove("done"); p.setAttribute("aria-label", "Copy email address"); }, 1050);
   });
 })();
 

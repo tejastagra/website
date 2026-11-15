@@ -834,7 +834,7 @@ h2.sec + p{max-width:680px}
 
 /* "Email copied" is set in a gradient that sweeps across once */
 .pill .msg{font-weight:500;background:linear-gradient(90deg,#0071e3 0%,#5e5ce6 35%,#bf5af2 65%,#ff6482 100%);background-size:220% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.pill.done .msg{animation:copied-sweep 1.4s cubic-bezier(.3,.7,.2,1) both}
+.pill.done .msg{animation:copied-sweep .9s cubic-bezier(.3,.7,.2,1) both}
 @keyframes copied-sweep{from{background-position:0% 50%}to{background-position:100% 50%}}
 @media(max-width:900px){.tools .pill.done::after{background:linear-gradient(90deg,#0071e3,#bf5af2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
 
