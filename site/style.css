@@ -712,3 +712,4 @@ main h2.sec a:hover,.exp.long a:hover,.edu a:hover{color:inherit;border-bottom-c
 .pill .act{background:var(--blue,#0071e3);color:#fff}
 .pill.done .act{background:var(--blue,#0071e3);color:#fff}
 :root{--blue:#0071e3}
+.exp.long p{color:var(--mute)}
