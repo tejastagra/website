@@ -17,6 +17,7 @@ SITE = os.path.join(ROOT, "site")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
 SKIP_HOSTS = ("tejastagra.com", "www.tejastagra.com", "fonts.googleapis.com", "fonts.gstatic.com", "www.googletagmanager.com", "schema.org", "www.sitemaps.org")
 BLOCKED = {401, 403, 405, 406, 429, 451, 999}
+BOT_WALLS = ("amazon.",)     # these shops answer robots from data centres with 5xx errors, so a 5xx there is not proof the page is gone
 
 
 def source_files():
@@ -66,7 +67,7 @@ def main():
     dead, blocked = [], []
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         for url, (status, note) in zip(links, pool.map(probe, links)):
-            if status in BLOCKED:
+            if status in BLOCKED or (status >= 500 and any(w in url.split("/")[2] for w in BOT_WALLS)):
                 blocked.append((url, status))
             elif status == 0 or status in (404, 410) or status >= 500:
                 dead.append((url, status, note))
