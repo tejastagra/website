@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Architecture · Tejas Tagra</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+<link rel="stylesheet" href="../style.css?v=234">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="mark" href="../">Tejas Tagra</a>
+    <nav><a href="../experience.html">Experience</a><a href="../projects.html" aria-current="page">Projects</a><a href="../things.html">Things</a><a href="../writing.html">Writing</a><a href="../featured.html">Featured</a></nav>
+    <div class="tools"><button class="pill" id="copy" type="button" data-email="hello@tejastagra.com" aria-label="Copy email address"><span class="addr">hello@tejastagra.com</span></button></div>
+  </header>
+  <main class="proj">
+    <a class="back" href="../projects.html">↖ Projects</a>
+    <h1 class="title">Computer Architecture</h1>
+    <p class="sub">Semester 1 2025 · COMP2300, ANU</p>
+    <h2 class="sec">About</h2>
+    <p>COMP2300 is about what happens below the code you write: how a processor runs instructions and how software talks to hardware. I worked at both ends of that. In one assignment I extended a 16-bit CPU that I built in a logic simulator. In another I wrote assembly for a micro:bit and made it show the alphabet on its LEDs.</p>
+    <h2 class="sec">Extending a CPU</h2>
+    <p>I completed a 16-bit CPU that followed a small instruction set called QuAC, then extended it. The processor could only do four ALU operations, because the field that picks the operation was two bits wide. I widened it to three bits and added four more: XOR, NAND, multiply shift left and arithmetic shift right. That meant designing a new ALU, updating the control unit and wiring both into the CPU.</p>
+    <p>Every old program still had to run unchanged, so I kept the original instructions as they were. I tested each new operation on its own and then ran the full set of existing tests to check that nothing had broken.</p>
+    <h2 class="sec">A light show on a micro:bit</h2>
+    <p>The micro:bit project, written in ARM assembly, shows the letters A to Z one after another on its 5 by 5 LED grid. You press one button to speed it up and the other to slow it down. I built it for my young cousin, who was learning his letters, so that he could set the pace himself.</p>
+    <p>Each letter is stored as a small table of data, and a routine lights the grid one row at a time, quickly enough that your eye sees a steady picture. A timer decides when to move to the next letter and button interrupts change the speed. The first versions used random blinking and hard coded images, which were hard to change, so I rebuilt it around the lookup table.</p>
+    <h2 class="sec">What it taught me</h2>
+    <p>Every feature costs something. A new instruction needs more circuitry and more delay, and I used up the last free space in the instruction format. Good design means seeing that cost before you add it.</p>
+    <p>Keep what already works. Making the new CPU backwards compatible meant no old program broke, and that rule shaped every other choice.</p>
+    <p>Separate the data from the behaviour. Moving the letters into a table made the micro:bit program far easier to extend than my first version.</p>
+    <p>Test at every level. I checked single components, whole programs and the real device, and each level caught different mistakes.</p>
+    <p>I also learned to write down the weak points as well as the strong ones, such as button presses that register twice and frames that change abruptly. Knowing what you would fix next is part of finishing something.</p>
+  </main>
+
+  <footer class="none"></footer>
+</div>
+<script src="../app.js?v=210"></script>
+</body>
+</html>
