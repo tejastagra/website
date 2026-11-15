@@ -81,7 +81,7 @@ python3 tools/add_project.py --title "Project name" --tag Work --year 2026 \
 
 ### Featured (`site/featured.html`)
 
-A list of recognition, press, lectures and awards. Each row has a title, a short description, a tag (`Academic`, `Press`, `Lecture`, `Award`) and a month and year. Copy a row and edit it. Keep the order newest first. If you add a new tag, add a matching filter button.
+A list of recognition, press, talks and awards. Each row has a title, a short description, a tag (`Academic`, `Press`, `Talks`, `Award`, `Cybersecurity`) and a month and year. Copy a row and edit it. Keep the order newest first. If you add a new tag, add a matching filter button.
 
 ### Things (`site/things.html`, `site/app.js`, `site/things/music.js`)
 
