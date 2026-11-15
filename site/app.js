@@ -422,3 +422,33 @@ const $ = s => document.querySelector(s);
   };
   bind("sv", "svp"); bind("anu", "anup");
 })();
+
+/* hover cards for linked organisations (data-card="Title|Description") */
+(() => {
+  const links = [...document.querySelectorAll("a[data-card]")];
+  if (!links.length || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const card = document.createElement("div");
+  card.className = "svp txt"; card.setAttribute("aria-hidden", "true");
+  card.innerHTML = '<div class="cap"><b></b><span></span></div>';
+  document.body.appendChild(card);
+  let x = 0, y = 0, cx = 0, cy = 0, on = false, raf;
+  const place = () => {
+    const w = card.offsetWidth, h = card.offsetHeight;
+    const tx = Math.max(12, Math.min(innerWidth - w - 12, x - w / 2));
+    const ty = Math.min(innerHeight - h - 12, y + 26);
+    cx += (tx - cx) * .2; cy += (ty - cy) * .2;
+    card.style.left = cx + "px"; card.style.top = cy + "px";
+    if (on) raf = requestAnimationFrame(place);
+  };
+  links.forEach(a => {
+    a.addEventListener("pointerenter", e => {
+      const [t, d] = a.dataset.card.split("|");
+      card.querySelector("b").textContent = t; card.querySelector("span").textContent = d;
+      x = e.clientX; y = e.clientY;
+      if (!on) { cx = x - card.offsetWidth / 2; cy = y + 26; }
+      on = true; card.classList.add("show"); cancelAnimationFrame(raf); place();
+    });
+    a.addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; });
+    a.addEventListener("pointerleave", () => { on = false; card.classList.remove("show"); });
+  });
+})();
