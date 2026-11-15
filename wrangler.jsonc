@@ -1,0 +1,10 @@
+{
+  // Cloudflare settings for this site. The project is called "website" under Workers & Pages.
+  // "404-page" makes Cloudflare show site/404.html (with a real 404 status) for any address that does not exist.
+  "name": "website",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}

@@ -19,6 +19,7 @@ The repository is `tejastagra/website` (private). Cloudflare watches the `main` 
 - Build command: none
 - Output directory: `site`
 - Per file limit: 25 MB (the check script warns you before you hit it)
+- `wrangler.jsonc` holds the Cloudflare settings. Its `not_found_handling` makes Cloudflare show `site/404.html` for addresses that do not exist. Keep the `name` as `website`, the same as the project in the dashboard.
 - The domain `tejastagra.com` is managed in Cloudflare. DNS changes happen there, not in this repository.
 
 To publish: commit to `main` and push. Always run `python3 tools/check_site.py` first.
