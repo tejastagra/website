@@ -95,7 +95,7 @@ python3 tools/add_thing.py PATH_TO_IMAGE "Title" "Caption" --cat objects --url h
 - `--cat` is `objects`, `tools`, `books` or `places`.
 - Caption rules: objects use the company name (Apple, IKEA), books use the author, tools use a short description of what it is (Task manager).
 - Plain product shots on a clean background work best. A casual photo will not cut out well.
-- The original is kept in `tools/originals/`, so `python3 tools/add_thing.py --rebuild` can redo every tile.
+- The original is kept in `tools/originals/`, so `python3 tools/add_thing.py --rebuild` can redo every tile. White products (the Uniqlo T-shirt) keep their grey studio backdrop so they show up. They are listed in `KEEP_BACKDROP` inside the script.
 - Music is a list in `things/music.js`. Each song has `t` (title), `a` (artist), `url` (Apple Music link) and `img` (a file in `things/img/`). Use the Apple Music artwork and link.
 
 ### Writing (`site/writing.html` and `site/writing/`)

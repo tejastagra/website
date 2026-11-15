@@ -69,7 +69,9 @@ const $ = s => document.querySelector(s);
     ["tools", "Things", "Task manager", "things/img/things.jpg", "https://culturedcode.com/things/"],
     ["books", "Diary of a Wimpy Kid: The Third Wheel", "Jeff Kinney", "things/img/diary-of-a-wimpy-kid-the-third-wheel.jpg", "https://www.amazon.com.au/dp/1419705849"],
     ["objects", "Daley St Medium Roast Ground Coffee", "Daley St", "things/img/daley-st-medium-roast-ground.jpg", "https://www.coles.com.au/product/daley-street-medium-coffee-ground-200g-3752590"],
-    ["tools", "Recordly", "Screen recorder", "things/img/recordly.jpg", "https://recordly.dev"]
+    ["tools", "Recordly", "Screen recorder", "things/img/recordly.jpg", "https://recordly.dev"],
+    ["objects", "Melbourne Backpack", "Bellroy", "things/img/bellroy-melbourne-backpack.jpg", "https://bellroy.com/products/melbourne-backpack"],
+    ["objects", "Uniqlo U Cotton Crew Neck T-Shirt", "Uniqlo", "things/img/uniqlo-u-cotton-crew-neck-t-shirt.jpg", "https://www.uniqlo.com/au/en/products/E422992-000/00"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", places: "Places", reading: "Recently read", music: "Music" };
