@@ -1,6 +1,6 @@
 # Instructions for Claude Code
 
-This repository is Tejas Tagra's personal website. It is a static site in `site/` (HTML, `style.css`, `app.js`). There is no build step. Cloudflare Pages publishes `site/` from the `main` branch. Read `README.md` first for the layout and how each page works.
+This repository is Tejas Tagra's personal website. It is a static site in `site/` (HTML, `style.css`, `app.js`). There is no build step. Cloudflare publishes `site/` from the `main` branch (the project is `website` under Workers & Pages). Read `README.md` first for the layout and how each page works.
 
 ## Non-negotiable rules
 

@@ -14,7 +14,7 @@ Then open <http://127.0.0.1:4173/>. Refresh with Shift + Cmd + R if a change doe
 
 ## How it goes live
 
-The repository is `tejastagra/website` (private). Cloudflare Pages watches the `main` branch and rebuilds on every push.
+The repository is `tejastagra/website` (private). Cloudflare watches the `main` branch and rebuilds on every push. In the Cloudflare dashboard it is the project named `website` under Workers & Pages.
 
 - Build command: none
 - Output directory: `site`

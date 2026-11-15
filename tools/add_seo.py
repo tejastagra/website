@@ -3,6 +3,7 @@
 
   python3 tools/add_seo.py
 
+The home page also carries structured data (schema.org Person and WebSite) with his GitHub and LinkedIn links.
 Titles: the home page is "Tejas Tagra". Every other page is "Tejas Tagra | Page Name".
 Between <!--seo--> and <!--/seo--> in each <head> it writes the description, the canonical
 address, the favicon links and the Open Graph and Twitter share tags.
@@ -10,7 +11,7 @@ Every page uses the description below, except blog posts, which keep their own o
 The share image is site/og-image.jpg (1200 by 630). Replace that file to change the image.
 Run it again after adding a page or post.
 """
-import glob, html, os, re
+import glob, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -19,6 +20,34 @@ IMAGE = BASE + "/og-image.jpg"
 NAME = "Tejas Tagra"
 DESCRIPTION = "Tejas Tagra is a deep and applied tech investor at Significant Ventures. He studied computing at The Australian National University and brings a technical background to investing."
 START, END = "<!--seo-->", "<!--/seo-->"
+
+# Structured data for the home page: tells search engines and AI assistants who Tejas is.
+PERSON = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": BASE + "/#person",
+            "name": NAME,
+            "url": BASE + "/",
+            "email": "hello@tejastagra.com",
+            "jobTitle": "Deep and Applied Tech Investor",
+            "description": DESCRIPTION,
+            "worksFor": {"@type": "Organization", "name": "Significant Ventures", "url": "https://www.significant.vc/"},
+            "alumniOf": {"@type": "CollegeOrUniversity", "name": "The Australian National University", "url": "https://www.anu.edu.au/"},
+            "knowsAbout": ["Venture capital", "Deep tech", "Applied technology", "Startups", "Software engineering", "Artificial intelligence", "Agentic coding", "Finance"],
+            "sameAs": ["https://github.com/tejastagra", "https://www.linkedin.com/in/tejastagra/"],
+        },
+        {
+            "@type": "WebSite",
+            "@id": BASE + "/#website",
+            "name": NAME,
+            "url": BASE + "/",
+            "inLanguage": "en-GB",
+            "publisher": {"@id": BASE + "/#person"},
+        },
+    ],
+}
 
 
 def page_name(title):
@@ -74,8 +103,10 @@ def run():
             f'<meta name="twitter:title" content="{title}">',
             f'<meta name="twitter:description" content="{desc}">',
             f'<meta name="twitter:image" content="{IMAGE}">',
-            END,
         ]
+        if is_home:
+            lines.append('<script type="application/ld+json">' + json.dumps(PERSON, ensure_ascii=False) + "</script>")
+        lines.append(END)
         out = out.replace("</head>", "\n".join(lines) + "\n</head>", 1)
         if out != src:
             open(page, "w", encoding="utf-8").write(out)
