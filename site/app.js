@@ -497,25 +497,3 @@ const $ = s => document.querySelector(s);
     pl.querySelectorAll("[data-t]").forEach(r => { r.hidden = b.dataset.f !== "all" && r.dataset.t !== b.dataset.f; });
   });
 })();
-
-
-/* projects: the description floats beside the pointer instead of opening inside the row */
-(() => {
-  const list = document.getElementById("pl");
-  if (!list || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-  const tip = document.createElement("div"); tip.className = "plhint"; tip.setAttribute("aria-hidden", "true");
-  document.body.appendChild(tip);
-  const place = e => {
-    const w = tip.offsetWidth, h = tip.offsetHeight;
-    tip.style.left = Math.min(innerWidth - w - 12, e.clientX + 18) + "px";
-    tip.style.top = Math.min(innerHeight - h - 12, e.clientY + 16) + "px";
-  };
-  list.addEventListener("pointerover", e => {
-    const row = e.target.closest(".pr"); if (!row) return;
-    const t = row.querySelector(".pt small"); if (!t) return;
-    tip.innerHTML = "<b>" + row.querySelector(".pt b").textContent + "</b>" + t.textContent;
-    place(e); tip.classList.add("show");
-  });
-  list.addEventListener("pointermove", e => { if (tip.classList.contains("show")) place(e); });
-  list.addEventListener("pointerleave", () => tip.classList.remove("show"));
-})();
