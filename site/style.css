@@ -910,3 +910,4 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .filters button[aria-pressed=true],.filters button:active{color:#fff}
 .flist time,.plist .pr i{color:#6a655c}
 .flist .ft small,.plist .pt small{color:#6a655c}
+.proj h2.sec + p,.proj .sub + p{max-width:none}
