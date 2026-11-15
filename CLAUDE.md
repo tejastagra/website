@@ -8,9 +8,8 @@ This repository is Tejas Tagra's personal website. It is a static site in `site/
 2. **House style for all text.** UK English. No em dashes. No Oxford commas. Plain, short sentences in Tejas's voice. Facts are kept separate from opinions.
 3. **Keep the look calm and mostly white.** Do not add animation, effects, custom cursors or decoration without asking. He has asked for several to be removed.
 4. **Header and navigation are identical on every page** and never animate.
-5. **No personal photos of Tejas.**
-6. **Do not publish anything that is not asked for.** Projects, roles and dates are chosen by Tejas. A cybersecurity finding about the university are parked on purpose (see README). Do not add them.
-7. **Never push to `main` without being asked.** Never force push.
+5. **Do not publish anything that is not asked for.** Projects, roles and dates are chosen by Tejas. A cybersecurity finding about the university are parked on purpose (see README). Do not add them.
+6. **Never push to `main` without being asked.** Never force push.
 
 ## How to make common changes
 

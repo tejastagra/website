@@ -1015,3 +1015,5 @@ h2.sec + p{max-width:680px}
 @media(max-width:720px){.lost{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}.song{gap:16px;margin-top:40px}.song .cover{width:96px;height:96px}}
 
 .tl .n{grid-column:1/-1;grid-row:2;color:var(--mute);font-size:14px;line-height:1.5}
+
+@media(max-width:720px){.tl .n{grid-row:3;margin-top:4px}}
