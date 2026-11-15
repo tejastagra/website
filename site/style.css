@@ -713,3 +713,14 @@ main h2.sec a:hover,.exp.long a:hover,.edu a:hover{color:inherit;border-bottom-c
 .pill.done .act{background:var(--blue,#0071e3);color:#fff}
 :root{--blue:#0071e3}
 .exp.long p{color:var(--mute)}
+
+/* one organisation, several roles */
+.exp.long.multi{display:block}
+.exp.long.multi .org{display:block;font-size:19px;font-weight:600;letter-spacing:-.015em;margin-bottom:6px}
+.exp.long.multi .role{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0 0 22px;position:relative}
+.exp.long.multi .role::before{content:"";position:absolute;left:4px;top:25px;width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid var(--faint)}
+.exp.long.multi .role + .role::after,.exp.long.multi .role:first-of-type::after{content:"";position:absolute;left:8px;top:36px;bottom:-14px;width:1px;background:#d4d2cc}
+.exp.long.multi .role + .role::after{display:none}
+.exp.long.multi .role b{font-size:17px;font-weight:600;letter-spacing:-.011em}
+.exp.long.multi .role time{grid-column:2;grid-row:1;color:var(--mute);font-size:13px}
+.exp.long.multi .role .d{grid-column:1;margin-top:2px}
