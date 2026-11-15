@@ -780,3 +780,6 @@ h2.sec .olg{vertical-align:-3px}
 .rt{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
 .sub + p{max-width:680px}
 @media(max-width:560px){.rows a:has(.rt){grid-template-columns:64px 1fr}.rt{display:none}}
+
+/* note on archived posts */
+.archive-note{max-width:none;margin:0 0 32px;padding:12px 16px;border-radius:12px;background:var(--card);color:var(--mute);font-size:14px;line-height:1.55}
