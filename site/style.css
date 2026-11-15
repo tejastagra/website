@@ -734,3 +734,15 @@ main h2.sec a:hover,.exp.long a:hover,.edu a:hover{color:inherit;border-bottom-c
 .exp.long.multi .org{display:flex;align-items:center}
 .exp.long.multi .org .olg{vertical-align:0}
 h2.sec .olg{vertical-align:-3px}
+
+/* organisation above the role */
+.exp.long > .org{grid-column:1;grid-row:1;display:flex;align-items:center;font-size:19px;font-weight:600;letter-spacing:-.015em}
+.exp.long > time{grid-column:2;grid-row:1}
+.exp.long > b.rl{grid-column:1;grid-row:2;font-size:16px;font-weight:500;letter-spacing:-.011em;margin-top:4px}
+.exp.long .olg{vertical-align:0}
+.exp.long.multi .role .d{font-size:15px;font-weight:500;color:var(--mute);margin:0}
+.exp.long.multi .role b{margin-top:2px}
+.exp.long.multi .role{grid-template-rows:auto auto}
+.exp.long.multi .role .d{grid-row:1}
+.exp.long.multi .role b{grid-row:2}
+.olg[src*="anuec"],.olg[src*="jsw"]{border-radius:5px}
