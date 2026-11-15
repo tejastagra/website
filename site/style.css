@@ -832,11 +832,9 @@ h2.sec + p{max-width:680px}
 .pill.done .msg{transform:none;opacity:1}
 @media(max-width:900px){.pill .roll{display:none}.tools .pill::after{content:"Email";font-size:13px}.tools .pill.done::after{content:"Copied"}}
 
-/* "Email copied" is set in a gradient that sweeps across once */
-.pill .msg{font-weight:500;background:linear-gradient(90deg,#0071e3 0%,#2997ff 50%,#0071e3 100%);background-size:220% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.pill.done .msg{animation:copied-sweep .9s cubic-bezier(.3,.7,.2,1) both}
-@keyframes copied-sweep{from{background-position:0% 50%}to{background-position:100% 50%}}
-@media(max-width:900px){.tools .pill.done::after{background:linear-gradient(90deg,#0071e3,#2997ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+/* "Email copied" is set in solid Apple blue */
+.pill .msg{font-weight:500;color:#0071e3}
+@media(max-width:900px){.tools .pill.done::after{color:#0071e3}}
 
 .flist > a,.flist > div{grid-template-columns:1fr 96px 104px}
 /* writing: back button and previous / next */
