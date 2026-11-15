@@ -683,3 +683,23 @@ main h2.sec a:hover,.exp.long a:hover,.edu a:hover{border-bottom-color:currentCo
 .tl li.prev b{font-weight:400;color:var(--mute);font-size:15px}
 .tl li.prev time{color:var(--faint)}
 .tl li.prev::before{border-color:var(--faint)}
+
+/* Apple blue accent and tighter spacing on the experience page */
+:root{--blue:#0071e3}
+.curtag{background:var(--blue)}
+.tl li.cur::before{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+.tl li.cur b{color:var(--blue)}
+.tl li.cur time{color:var(--blue)}
+.tl::before{background:linear-gradient(var(--blue),#d4d2cc)}
+.exp.long li::before{background:var(--blue);opacity:.55}
+main h2.sec a:hover,.exp.long a:hover,.edu a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.exp.long .d{color:var(--blue)}
+.exp.long .d a{color:inherit}
+h2.sec{margin:48px 0 10px}
+h2.sec:first-of-type{margin-top:36px}
+.exp.long{padding:20px 0}
+.exp.long:first-child{padding-top:8px}
+.tl{margin-top:6px}
+.tl li{padding:6px 0}
+.edu p{margin-bottom:9px}
+.co .d{margin-bottom:0}
