@@ -1,6 +1,8 @@
-# Experience · Tejas Tagra
+# Tejas Tagra | Experience · Tejas Tagra
 
 > Markdown copy of https://tejastagra.com/experience for AI assistants. Contact: hello@tejastagra.com. Summary of the whole site: https://tejastagra.com/llms.txt
+
+# Experience
 
 Work and things I have led. I like experimenting with new tools and I like to lead.
 

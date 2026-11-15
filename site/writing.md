@@ -1,6 +1,8 @@
-# Writing · Tejas Tagra
+# Tejas Tagra | Writing · Tejas Tagra
 
 > Markdown copy of https://tejastagra.com/writing for AI assistants. Contact: hello@tejastagra.com. Summary of the whole site: https://tejastagra.com/llms.txt
+
+# Writing
 
 I used to write a tech blog, but I shut down the website I wrote on. This page is an archive of my older writing. I am looking forward to writing again here, and this time about more than just tech.
 

@@ -120,6 +120,8 @@ That rebuilds the Previous post and Next post links on every post.
 | `python3 tools/add_thing.py ...` | Adds a Things tile |
 | `python3 tools/add_analytics.py` | Adds the Google Analytics tag (ID `G-43F10WCPE8`, set inside the script) to any page that lacks it. Run it after adding a page or post |
 | `python3 tools/make_sitemap.py` | Rebuilds `site/sitemap.xml`. Run it after adding a page or post |
+| `python3 tools/add_seo.py` | Writes every page title (`Tejas Tagra` on home, `Tejas Tagra \| Page Name` elsewhere), the description, canonical address, favicon links and share tags. Change the description or share image inside the script and in `og-image.jpg` |
+| `python3 tools/make_favicon.py` | Redraws the favicon (the blue dot) and the iPhone icon |
 | `python3 tools/make_markdown.py` | Rebuilds the Markdown copies (`index.md`, `experience.md`, `projects.md`, `featured.md`, `writing.md`) that AI assistants read. Run it after changing those pages |
 | `python3 tools/relink_posts.py` | Rebuilds Previous and Next links on blog posts |
 

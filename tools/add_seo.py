@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Writes the page titles and the search and share tags into every page. Safe to run again.
+
+  python3 tools/add_seo.py
+
+Titles: the home page is "Tejas Tagra". Every other page is "Tejas Tagra | Page Name".
+Between <!--seo--> and <!--/seo--> in each <head> it writes the description, the canonical
+address, the favicon links and the Open Graph and Twitter share tags.
+Every page uses the description below, except blog posts, which keep their own opening line.
+The share image is site/og-image.jpg (1200 by 630). Replace that file to change the image.
+Run it again after adding a page or post.
+"""
+import glob, html, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "site")
+BASE = "https://tejastagra.com"
+IMAGE = BASE + "/og-image.jpg"
+NAME = "Tejas Tagra"
+DESCRIPTION = "Tejas Tagra is a deep and applied tech investor at Significant Ventures. He studied computing at The Australian National University and brings a technical background to investing."
+START, END = "<!--seo-->", "<!--/seo-->"
+
+
+def page_name(title):
+    """The page's own name, whichever way the title is written now."""
+    t = title.strip()
+    if t.startswith(NAME + " | "):
+        return t[len(NAME) + 3:]
+    if t.endswith(" · " + NAME):
+        return t[: -len(NAME) - 3]
+    return t
+
+
+def run():
+    changed = 0
+    for page in sorted(glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True)):
+        src = open(page, encoding="utf-8").read()
+        rel = os.path.relpath(page, SITE).replace(os.sep, "/")
+        is_home = rel == "index.html"
+        is_post = rel.startswith("writing/")
+        # read the page's own description first, so a re-run keeps it
+        m = re.search(r'<meta name="description" content="([^"]*)">', src)
+        own = re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+        out = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", src, flags=re.S)
+        out = re.sub(r'<meta name="description" content="[^"]*">\n?', "", out)
+        out = re.sub(r'<link rel="icon" href="data:[^"]*">\n?', "", out)
+
+        old_title = re.search(r"<title>(.*?)</title>", out, flags=re.S).group(1)
+        name = page_name(old_title)
+        title = NAME if is_home else f"{NAME} | {name}"
+        out = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>", out, count=1, flags=re.S)
+
+        desc = own if (is_post and own) else html.escape(DESCRIPTION, quote=True)
+        path = "/" + rel[:-5] if not is_home else "/"
+        url = BASE + path
+        lines = [
+            START,
+            f'<meta name="description" content="{desc}">',
+            f'<link rel="canonical" href="{url}">',
+            '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+            '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+            f'<meta property="og:site_name" content="{NAME}">',
+            f'<meta property="og:type" content="{"article" if is_post else "website"}">',
+            f'<meta property="og:title" content="{title}">',
+            f'<meta property="og:description" content="{desc}">',
+            f'<meta property="og:url" content="{url}">',
+            f'<meta property="og:image" content="{IMAGE}">',
+            '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">',
+            f'<meta property="og:image:alt" content="{NAME}">',
+            '<meta property="og:locale" content="en_GB">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{title}">',
+            f'<meta name="twitter:description" content="{desc}">',
+            f'<meta name="twitter:image" content="{IMAGE}">',
+            END,
+        ]
+        out = out.replace("</head>", "\n".join(lines) + "\n</head>", 1)
+        if out != src:
+            open(page, "w", encoding="utf-8").write(out)
+            changed += 1
+    print(f"Titles and tags written to {changed} page(s).")
+
+
+run()

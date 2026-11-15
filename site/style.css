@@ -833,10 +833,10 @@ h2.sec + p{max-width:680px}
 @media(max-width:900px){.pill .roll{display:none}.tools .pill::after{content:"Email";font-size:13px}.tools .pill.done::after{content:"Copied"}}
 
 /* "Email copied" is set in a gradient that sweeps across once */
-.pill .msg{font-weight:500;background:linear-gradient(90deg,#0071e3 0%,#5e5ce6 35%,#bf5af2 65%,#ff6482 100%);background-size:220% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.pill .msg{font-weight:500;background:linear-gradient(90deg,#0071e3 0%,#2997ff 50%,#0071e3 100%);background-size:220% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .pill.done .msg{animation:copied-sweep .9s cubic-bezier(.3,.7,.2,1) both}
 @keyframes copied-sweep{from{background-position:0% 50%}to{background-position:100% 50%}}
-@media(max-width:900px){.tools .pill.done::after{background:linear-gradient(90deg,#0071e3,#bf5af2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
+@media(max-width:900px){.tools .pill.done::after{background:linear-gradient(90deg,#0071e3,#2997ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}
 
 .flist > a,.flist > div{grid-template-columns:1fr 96px 104px}
 /* writing: back button and previous / next */
@@ -980,4 +980,9 @@ h2.sec + p{max-width:680px}
   .homelist b{display:block;font-weight:500;font-size:17px;letter-spacing:-.011em}
   .homelist small{display:block;margin-top:2px;font-size:14px;color:var(--mute)}
   .homelist i{font-style:normal;font-size:22px;line-height:1;color:var(--mute)}
+}
+
+/* phones: while the menu is open, the page behind it is hidden so nothing shows around the sheet */
+@media(max-width:720px){
+  body.menu-open .home > :not(header),body.menu-open .wrap > :not(header){visibility:hidden}
 }

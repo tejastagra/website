@@ -1,6 +1,8 @@
-# Featured · Tejas Tagra
+# Tejas Tagra | Featured · Tejas Tagra
 
 > Markdown copy of https://tejastagra.com/featured for AI assistants. Contact: hello@tejastagra.com. Summary of the whole site: https://tejastagra.com/llms.txt
+
+# Featured
 
 Recognition, grants and press
 
