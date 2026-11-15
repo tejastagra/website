@@ -879,7 +879,7 @@ h2.sec + p{max-width:680px}
 .plist .pt small{min-width:0;flex:1;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plist .pr em{justify-self:start;font-style:normal;font-size:12px;color:var(--mute);background:var(--card);padding:2px 10px;border-radius:99px;white-space:nowrap}
 .plist .pr i{font-style:normal;font-size:14px;color:var(--mute);text-align:right;white-space:nowrap}
-.plist .pr:hover .pt b{color:var(--blue)}
+.plist a.pr:hover .pt b{color:var(--blue)}
 .plist .pr[hidden]{display:none}
 @media(max-width:700px){.plist .pr{grid-template-columns:1fr auto;gap:4px 12px}.plist .pt{flex-direction:column;gap:3px}.plist .pt small{white-space:normal}.plist .pr i{grid-column:1/-1;text-align:left}}
 

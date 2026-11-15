@@ -19,7 +19,7 @@ This repository is Tejas Tagra's personal website. It is a static site in `site/
 - Music: edit `site/things/music.js`, using the Apple Music artwork and link. Check the song is on Apple Music first.
 - New blog post: copy a file in `site/writing/`, add a row to `site/writing.html`, then `python3 tools/relink_posts.py`.
 - After editing `style.css` or `app.js`: `python3 tools/bump_version.py`.
-- New page or blog post: also run `python3 tools/add_analytics.py` so it gets the Google Analytics tag.
+- New page or blog post: also run `python3 tools/add_analytics.py` so it gets the Google Analytics tag, and `python3 tools/make_sitemap.py` to refresh the sitemap.
 - Before finishing any task: `python3 tools/check_site.py`. Fix everything it reports.
 
 ## How to work
