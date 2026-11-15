@@ -47,8 +47,8 @@ const $ = s => document.querySelector(s);
     ["objects", "AirPods Pro 2", "Apple", "things/img/airpods-pro-2.jpg", "https://www.apple.com/airpods-pro/"],
     ["objects", "MacBook Pro M4", "Apple", "things/img/macbook-pro-m4.jpg", "https://www.apple.com/macbook-pro/"],
     ["objects", "iPhone 17 Pro, white", "Apple", "things/img/iphone-17-pro.jpg", "https://www.apple.com/iphone-17-pro/"],
-    ["objects", "Apple Watch SE", "Apple", "", "https://www.apple.com/apple-watch-se/"],
-    ["objects", "French press", "IKEA", "", "https://www.ikea.com/au/en/cat/coffee-tea-makers-26095/"],
+    ["objects", "Apple Watch SE", "Apple", "things/img/apple-watch-se.jpg", "https://www.apple.com/apple-watch-se/"],
+    ["objects", "French press", "IKEA", "things/img/french-press.jpg", "https://www.ikea.com/au/en/p/upphetta-coffee-tea-maker-glass-stainless-steel-80241388/"],
     ["tools", "Instinct", ""],
     ["tools", "Apple Music", "Apple", "things/img/apple-music.png", "https://www.apple.com/apple-music/"],
     ["tools", "Pixelmator Pro", "Apple", "things/img/pixelmator-pro.png", "https://www.pixelmator.com/pro/"]

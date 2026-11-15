@@ -29,7 +29,10 @@ MAX_W = 0.86      # widest a product may be
 THRESH = 7        # how different from the backdrop counts as "product" (low, so pale products are found)
 
 def render(src, dst):
-    im = Image.open(src).convert("RGB")
+    im = Image.open(src)
+    if im.mode in ("RGBA", "LA", "P"):          # transparent cutouts: flatten onto white first
+        im = im.convert("RGBA"); flat = Image.new("RGBA", im.size, (255, 255, 255, 255)); flat.alpha_composite(im); im = flat
+    im = im.convert("RGB")
     w, h = im.size
     # backdrop colour: median of the four corner patches
     patches = [im.crop(b) for b in ((0, 0, 12, 12), (w - 12, 0, w, 12), (0, h - 12, 12, h), (w - 12, h - 12, w, h))]
