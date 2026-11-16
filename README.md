@@ -66,7 +66,8 @@ These are Tejas's standing preferences. Please keep to them.
 - Keep facts separate from opinions.
 - Never invent a fact about Tejas's work, a date or a figure. If you do not know, ask him.
 - The look is calm and mostly white. Blue (`#0071e3`) marks the current role on Experience. Ask before adding animation or decoration. Tejas has removed several decorative effects before.
-- Do not put his personal photo anywhere.
+- Photos of Tejas are allowed on the Photos tab of Things only. Captions are one plain line and nothing is invented.
+- Never add Claude as a co-author or mention Claude in commits. Commit with the GitHub noreply email.
 - The header and navigation must look identical on every page.
 
 ## How to change each page
@@ -106,6 +107,14 @@ python3 tools/add_thing.py PATH_TO_IMAGE "Title" "Caption" --cat objects --url h
 - Caption rules: objects use the company name (Apple, IKEA), books use the author, tools use a short description of what it is (Task manager).
 - Plain product shots on a clean background work best. A casual photo will not cut out well.
 - The original is kept in `tools/originals/`, so `python3 tools/add_thing.py --rebuild` can redo every tile. White products (the Uniqlo T-shirt) keep their grey studio backdrop so they show up. They are listed in `KEEP_BACKDROP` inside the script.
+- **Photos tab.** Photos are listed between `PHOTOS-START` and `PHOTOS-END` in `app.js`. Add one with the script:
+
+  ```sh
+  python3 tools/add_photo.py PATH_TO_IMAGE "One line caption" --story "Hover story" --position 3 --crop 0.5,0.3
+  ```
+
+  It makes the square tile (`site/things/img/photo-NAME.jpg`), a full size copy (`site/photos/NAME.jpg`) and keeps the original in `tools/originals/`. The story shows in the dark hover card on desktop and in a pop up when you tap a photo on a phone. Then run `/refresh`. Same name again replaces the photo. HEIC photos need converting to JPEG first.
+- **Search engines and AI.** The Photos tab is built by JavaScript, so three more things carry the photos: a plain `<noscript>` list in `things.html` (written by `make_photos_seo.py`), `ImageGallery` data on Things and the `image` list on the home page's Person data (both written by `add_seo.py`), and the full size photos listed in `sitemap.xml` (written by `make_sitemap.py`). Each photo's `alt` text is its caption plus its story. `check_site.py` fails if a photo file is missing or unused or if these are out of date.
 - Music is a list in `things/music.js`. Each song has `t` (title), `a` (artist), `url` (Apple Music link) and `img` (a file in `things/img/`). Use the Apple Music artwork and link.
 
 ### Writing (`site/writing.html` and `site/writing/`)
@@ -127,6 +136,8 @@ That rebuilds the Previous post and Next post links on every post.
 | `python3 tools/check_site.py` | Finds broken links and images, em dashes, wrong filter counts, over-size files, a missing analytics tag or search tags, out-of-date sitemap or Markdown copies, and a broken 404 setup |
 | `python3 tools/bump_version.py` | Makes every browser reload CSS and JavaScript. Run it after editing `style.css` or `app.js` |
 | `python3 tools/add_project.py ...` | Adds a project |
+| `python3 tools/add_photo.py ...` | Adds a photo to the Photos tab of Things (tile, full size copy, row in `app.js`) |
+| `python3 tools/make_photos_seo.py` | Writes the plain photo list into `things.html` for crawlers that do not run JavaScript. `--check` only tests it |
 | `python3 tools/add_thing.py ...` | Adds a Things tile. `ZOOM` and `KEEP_BACKDROP` inside the script adjust single tiles |
 | `python3 tools/add_analytics.py` | Adds the Google Analytics tag (ID `G-43F10WCPE8`, set inside the script) to any page that lacks it. Run it after adding a page or post |
 | `python3 tools/make_sitemap.py` | Rebuilds `site/sitemap.xml`. Run it after adding a page or post. `--check` only tests it |
@@ -152,6 +163,7 @@ Open the Actions tab on GitHub to see them or to run one by hand. GitHub emails 
 
 - `/add-project` adds a project
 - `/add-thing` adds a Things tile
+- `/add-photo` adds a photo to the Photos tab
 - `/refresh` rebuilds everything generated from the pages (tags, sitemap, Markdown copies) and runs the checks
 - `/check-site` runs the checks and fixes what it can
 - `/release` checks, commits and pushes (it asks you first)
@@ -162,9 +174,13 @@ Open the Actions tab on GitHub to see them or to run one by hand. GitHub emails 
 
 `site/robots.txt` welcomes every crawler, including AI ones. `site/llms.txt` is a plain summary of Tejas for AI assistants and links to Markdown copies of the main pages. Keep it up to date when his role, projects or contact details change. Cloudflare can also block AI bots at the edge, so keep AI Crawl Control and Security, Bots set to allow them.
 
+## Dark mode
+
+The site follows the device setting. The round half filled button in the header (`#theme`) switches it by hand and remembers the choice in the browser. The dark colours are at the end of `style.css`, written twice: once inside `prefers-color-scheme: dark` for the device setting and once under `:root[data-theme="dark"]` for the button. Change both together. The dark background is `#0b0b0a`. The EC logo has a dark version (`img/anuec-dark.png`, shown through the `lt` and `dk` classes), and the IB logo is transparent so it works on both. Check any visual change in both modes.
+
 ## Phones
 
-At 720px wide and under, the header shows the wordmark, an Email button and a menu button. The menu button opens the navigation as a full white sheet, and the page behind it is hidden while it is open. The Email button opens the mail app on phones and touch screens and copies the address on desktop. The home page lists the five pages as rows under the intro, and hides the clock. Everything under the header fades in over 0.35 seconds. Devices that cannot hover (`hover:none`) get no hover look, so a tap does not leave grey or blue behind. The 404 page shows its quick-link buttons on phones only. The button is the `menu` element in every page's header and its behaviour is at the end of `app.js`. All phone styles are in blocks at the end of `style.css`, headed "phones". Check any layout change at 375px wide as well as on desktop.
+At 720px wide and under, the header shows the wordmark, an Email button and a menu button. The menu button opens the navigation as a full white sheet, and the page behind it is hidden while it is open. The Email button opens the mail app on phones and touch screens and copies the address on desktop. The home page lists the five pages as rows under the intro, and hides the clock. Everything under the header fades in over 0.35 seconds. Devices that cannot hover (`hover:none`) get no hover look, so a tap does not leave grey or blue behind. The 404 page shows its quick-link buttons on phones only. The button is the `menu` element in every page's header and its behaviour is at the end of `app.js`. All phone styles are in blocks at the end of `style.css`, headed "phones". Check any layout change at 375px wide as well as on desktop. Tapping a photo on Things opens a pop up (`.sheet` in `style.css`, the code is in the Things block of `app.js`). Thin strips at its top and bottom edges colour Safari's status bar and toolbar to match, so keep them.
 
 ## Things to know
 

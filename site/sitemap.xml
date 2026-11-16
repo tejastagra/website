@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://tejastagra.com/</loc></url>
   <url><loc>https://tejastagra.com/experience</loc></url>
   <url><loc>https://tejastagra.com/projects</loc></url>
-  <url><loc>https://tejastagra.com/things</loc></url>
+  <url><loc>https://tejastagra.com/things</loc><image:image><image:loc>https://tejastagra.com/photos/darius-building.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/cin-talk.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/hackanu-1.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/desk.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/anu-sign.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/networking.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/anuec-team.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/anuec-exec.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/hcmc-hex.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/anuec-talk.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/notion-workshop.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/anuec-coffee.jpg</image:loc></image:image><image:image><image:loc>https://tejastagra.com/photos/dbis-mun.jpg</image:loc></image:image></url>
   <url><loc>https://tejastagra.com/writing</loc></url>
   <url><loc>https://tejastagra.com/featured</loc></url>
   <url><loc>https://tejastagra.com/writing/apple-pay-explain</loc></url>

@@ -21,7 +21,7 @@
 - [Projects](https://tejastagra.com/projects.md): software, AI, cybersecurity and finance projects, sorted newest first
 - [Featured](https://tejastagra.com/featured.md): recognition, grants and press
 - [Writing](https://tejastagra.com/writing.md): an archive of his earlier tech writing on AI, Apple, privacy and more
-- [Things](https://tejastagra.com/things): some of his favourite objects, tools, books and places
+- [Things](https://tejastagra.com/things): some of his favourite objects, tools, books and places, plus a Photos tab of moments from university and work (full size photos are listed in the sitemap and in the page's structured data)
 
 ## Technical work
 

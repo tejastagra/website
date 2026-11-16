@@ -120,10 +120,27 @@ if os.path.exists(fp):
         bad(f"featured.html: filter button '{t}' has no rows")
 
 # 11 generated files
-for tool in ("make_sitemap.py", "make_markdown.py"):
+for tool in ("make_sitemap.py", "make_markdown.py", "make_photos_seo.py"):
     r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", tool), "--check"], capture_output=True, text=True)
     if r.returncode != 0:
         bad((r.stdout or r.stderr).strip() or f"{tool} --check failed")
+
+# 11b Things photos: every row has its tile and full size file, and no photo file is left unused
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import photos_lib
+used = set()
+for p in photos_lib.read_photos():
+    for key in ("tile", "full"):
+        used.add(p[key])
+        if not os.path.exists(os.path.join(SITE, p[key])):
+            bad(f"app.js photo '{p['title']}' points to {p[key]}, which does not exist")
+    if not p["title"].strip():
+        bad("a photo in app.js has no caption")
+    if "\u2014" in p["title"] + p["story"]:
+        bad(f"photo '{p['title']}' has an em dash")
+for f in glob.glob(os.path.join(SITE, "photos", "*.jpg")) + glob.glob(os.path.join(SITE, "things", "img", "photo-*.jpg")):
+    if os.path.relpath(f, SITE) not in used:
+        bad(f"{os.path.relpath(f, SITE)} is not used by any photo in app.js")
 
 # 12 the 404 page and Cloudflare
 if not os.path.exists(os.path.join(SITE, "404.html")):

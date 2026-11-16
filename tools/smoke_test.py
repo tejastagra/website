@@ -115,6 +115,12 @@ for u in urls:
     if s != 200:
         bad(f"sitemap address {u} answered {s}")
 
+# 7. the photo files listed in the sitemap (for Google Images) load as images
+for u in re.findall(r"<image:loc>([^<]+)</image:loc>", text(b)):
+    s, h, ib = fetch(u.replace("https://tejastagra.com", BASE), tries=2)
+    if s != 200:
+        bad(f"photo {u} answered {s}")
+
 if problems:
     print(f"{len(problems)} problem(s) on {BASE}:")
     for p in problems:

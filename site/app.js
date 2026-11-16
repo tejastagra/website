@@ -75,21 +75,23 @@ const $ = s => document.querySelector(s);
     ["objects", "Tertial Work Lamp", "IKEA", "things/img/ikea-tertial-work-lamp.jpg", "https://www.ikea.com/au/en/p/tertial-work-lamp-dark-grey-50355442/"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
-  /* photos: [category, title, (unused), image, no link, story shown on hover] */
+  /* photos: [category, title, (unused), tile image, no link, story shown on hover, full size image for search engines] */
   const photos = [
-    ["photos", "Last day of my undergraduate degree", "", "things/img/photo-darius-building.jpg", "", "My last day at university. This photo is from the School of Computing, where all my classes usually are."],
-    ["photos", "Spoke to 300 people about student startups", "", "things/img/photo-cin-talk.jpg", "", "I spoke about student startups at the CBRIN First Wednesday Connect event, after the Deputy Vice-Chancellor of The Australian National University."],
-    ["photos", "Hosting my last club event as President", "", "things/img/photo-hackanu-1.jpg", "", "Hosting my last ANU Entrepreneurship Club event as President."],
-    ["photos", "My first office", "", "things/img/photo-desk.jpg", "", "This was my first office. I started in September 2024. I sat at this desk for 10 hours a day. I did that for 6 months."],
-    ["photos", "My first day of uni", "", "things/img/photo-anu-sign.jpg", "", "July 2023. I was pretty dumb when I first got to uni."],
-    ["photos", "Networking event", "", "things/img/photo-networking.jpg", "", ""],
-    ["photos", "ANUEC Team Feb 2025", "", "things/img/photo-anuec-team.jpg", "", "My team after hosting the largest event possible. Over 300 people joined us."],
-    ["photos", "ANUEC Core Team 2024", "", "things/img/photo-anuec-exec.jpg", "", "Shrey is missing here. This photo also has people from RSM. They were the first corporate sponsor I got on board."],
-    ["photos", "Uni trip to Vietnam to learn about startups", "", "things/img/photo-hcmc-hex.jpg", "", "I went on an all expenses paid trip to Vietnam to learn more about entrepreneurship. I got uni credits for a short 14 day course. I partied really hard with my friends from NZ."],
-    ["photos", "Addressing UN Women Canberra Chapter", "", "things/img/photo-anuec-talk.jpg", "", "I hosted an event for women in startups in collaboration with them. I was honoured to speak on the same stage as an Australian ambassador."],
-    ["photos", "Hosting a Notion workshop", "", "things/img/photo-notion-workshop.jpg", "", "I was a Notion campus ambassador for a year. It is not the gig I am most proud of, but it was fun. I hosted a workshop with over 50 people."],
-    ["photos", "Free coffee marketing stunt", "", "things/img/photo-anuec-coffee.jpg", "", "We offered free coffee to everyone passing by on campus for the ANU Entrepreneurship Club. All they had to do was give us their email. We built a large mailing list. It led to a lot of conversions."],
-    ["photos", "Hosting my first Model UN", "", "things/img/photo-dbis-mun.jpg", "", "This is the role people look up to in Model UN. I was Secretary-General of my school's inaugural conference, with over 100 delegates. I laid the groundwork, and it is now one of the most prestigious conferences."]
+    // PHOTOS-START (managed by tools/add_photo.py)
+    ["photos", "Last day of my undergraduate degree", "", "things/img/photo-darius-building.jpg", "", "My last day at university. This photo is from the School of Computing, where all my classes usually are.", "photos/darius-building.jpg"],
+    ["photos", "Spoke to 300 people about student startups", "", "things/img/photo-cin-talk.jpg", "", "I spoke about student startups at the CBRIN First Wednesday Connect event, after the Deputy Vice-Chancellor of The Australian National University.", "photos/cin-talk.jpg"],
+    ["photos", "Hosting my last club event as President", "", "things/img/photo-hackanu-1.jpg", "", "Hosting my last ANU Entrepreneurship Club event as President.", "photos/hackanu-1.jpg"],
+    ["photos", "My first office", "", "things/img/photo-desk.jpg", "", "This was my first office. I started in September 2024. I sat at this desk for 10 hours a day. I did that for 6 months.", "photos/desk.jpg"],
+    ["photos", "My first day of uni", "", "things/img/photo-anu-sign.jpg", "", "July 2023. I was pretty dumb when I first got to uni.", "photos/anu-sign.jpg"],
+    ["photos", "My first work event", "", "things/img/photo-networking.jpg", "", "Canberra Innovation Network showcase day. In the photo are Michele Troni, Petr Adámek and Nina Kuzmina. I work with Michele and Nina.", "photos/networking.jpg"],
+    ["photos", "ANUEC Team Feb 2025", "", "things/img/photo-anuec-team.jpg", "", "My team after hosting the largest event possible. Over 300 people joined us.", "photos/anuec-team.jpg"],
+    ["photos", "ANUEC Core Team 2024", "", "things/img/photo-anuec-exec.jpg", "", "Shrey is missing here. This photo also has people from RSM. They were the first corporate sponsor I got on board.", "photos/anuec-exec.jpg"],
+    ["photos", "Uni trip to Vietnam to learn about startups", "", "things/img/photo-hcmc-hex.jpg", "", "I went on an all expenses paid trip to Vietnam to learn more about entrepreneurship. I got uni credits for a short 14 day course. I partied really hard with my friends from NZ.", "photos/hcmc-hex.jpg"],
+    ["photos", "Addressing UN Women Canberra Chapter", "", "things/img/photo-anuec-talk.jpg", "", "I hosted an event for women in startups in collaboration with them. I was honoured to speak on the same stage as an Australian ambassador.", "photos/anuec-talk.jpg"],
+    ["photos", "Hosting a Notion workshop", "", "things/img/photo-notion-workshop.jpg", "", "I was a Notion campus ambassador for a year. It is not the gig I am most proud of, but it was fun. I hosted a workshop with over 50 people.", "photos/notion-workshop.jpg"],
+    ["photos", "Free coffee marketing stunt", "", "things/img/photo-anuec-coffee.jpg", "", "We offered free coffee to everyone passing by on campus for the ANU Entrepreneurship Club. All they had to do was give us their email. We built a large mailing list. It led to a lot of conversions.", "photos/anuec-coffee.jpg"],
+    ["photos", "Hosting my first Model UN", "", "things/img/photo-dbis-mun.jpg", "", "This is the role people look up to in Model UN. I was Secretary-General of my school's inaugural conference, with over 100 delegates. I laid the groundwork, and it is now one of the most prestigious conferences.", "photos/dbis-mun.jpg"]
+    // PHOTOS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4], story: a[5] }));
   items.push(...photos);
   const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", places: "Places", reading: "Recently read", music: "Music", photos: "Photos" };

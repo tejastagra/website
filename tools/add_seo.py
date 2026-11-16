@@ -11,7 +11,7 @@ Every page uses the description below, except blog posts, which keep their own o
 The share image is site/og-image.jpg (1200 by 630). Replace that file to change the image.
 Run it again after adding a page or post.
 """
-import glob, html, json, os, re
+import glob, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -54,6 +54,29 @@ PERSON = {
 PAGE_DESCRIPTIONS = {
     "experience": "Tejas Tagra's roles: Significant Ventures since July 2025, founder and president of the ANU Entrepreneurship Club (2024 to 2025) and earlier work at the Marine Megafauna Research Group and JSW One.",
 }
+
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import photos_lib
+
+
+def person_with_photos():
+    """The Person block, with the Things photos listed as his images (so search engines connect them to his name)."""
+    p = json.loads(json.dumps(PERSON))
+    p["@graph"][0]["image"] = [photos_lib.url(x["full"]) for x in photos_lib.read_photos()]
+    return p
+
+
+def photo_gallery():
+    return {
+        "@context": "https://schema.org",
+        "@type": "ImageGallery",
+        "@id": BASE + "/things#photos",
+        "name": "Photos",
+        "url": BASE + "/things",
+        "about": {"@id": BASE + "/#person"},
+        "image": photos_lib.image_objects(),
+    }
 
 
 def page_name(title):
@@ -113,7 +136,9 @@ def run():
             f'<meta name="twitter:image" content="{IMAGE}">',
         ]
         if is_home:
-            lines.append('<script type="application/ld+json">' + json.dumps(PERSON, ensure_ascii=False) + "</script>")
+            lines.append('<script type="application/ld+json">' + json.dumps(person_with_photos(), ensure_ascii=False) + "</script>")
+        if rel == "things.html":
+            lines.append('<script type="application/ld+json">' + json.dumps(photo_gallery(), ensure_ascii=False) + "</script>")
         lines.append(END)
         out = out.replace("</head>", "\n".join(lines) + "\n</head>", 1)
         if out != src:

@@ -7,6 +7,10 @@
 URLs have no .html because Cloudflare serves the clean address and redirects the old one.
 """
 import glob, os, sys
+from xml.sax.saxutils import escape
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import photos_lib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -18,8 +22,14 @@ urls += [f"{BASE}/{n}" for n in top if os.path.exists(os.path.join(SITE, n + ".h
 posts = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(SITE, "writing", "*.html")))
 urls += [f"{BASE}/writing/{n}" for n in posts]
 
-xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-xml += [f"  <url><loc>{u}</loc></url>" for u in urls]
+xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+for u in urls:
+    if u == BASE + "/things":
+        # the Things photos, so Google Images finds them (full size files)
+        imgs = "".join(f"<image:image><image:loc>{escape(photos_lib.url(p['full']))}</image:loc></image:image>" for p in photos_lib.read_photos())
+        xml.append(f"  <url><loc>{u}</loc>{imgs}</url>")
+    else:
+        xml.append(f"  <url><loc>{u}</loc></url>")
 xml.append("</urlset>")
 text = "\n".join(xml) + "\n"
 path = os.path.join(SITE, "sitemap.xml")
