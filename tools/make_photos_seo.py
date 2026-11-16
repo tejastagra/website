@@ -8,7 +8,6 @@ with the same captions, stories and full size photo addresses. Safe to run again
   python3 tools/make_photos_seo.py --check  # exits 1 if it is out of date
 """
 import html, os, re, sys
-from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import photos_lib as L
@@ -19,7 +18,7 @@ START, END = "<!--photos-static-->", "<!--/photos-static-->"
 def build():
     items = []
     for p in L.read_photos():
-        w, h = Image.open(os.path.join(L.SITE, p["full"])).size
+        w, h = L.jpeg_size(os.path.join(L.SITE, p["full"]))
         alt = html.escape(L.alt_text(p), quote=True)
         cap = html.escape(p["title"])
         story = f" {html.escape(p['story'])}" if p["story"] else ""
