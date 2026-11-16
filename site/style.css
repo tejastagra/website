@@ -1021,10 +1021,12 @@ h2.sec + p{max-width:680px}
 
 /* Dark mode. Follows the device setting, and the header button (data-theme) overrides it. Keep the two copies the same. */
 @media (prefers-color-scheme: dark){
-:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b0b0a;--ink:#f2f1ee;--mute:#8e8a82;--faint:#4a4843;--line:#242321;--card:#151514}
+:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b0b0a;--ink:#f2f1ee;--mute:#8e8a82;--faint:#4a4843;--line:#242321;--card:#151514;--blue:#5aa9ff}
 :root:not([data-theme="light"]){background:#0b0b0a}
 :root:not([data-theme="light"]) header:not(.hh) nav a:hover,:root:not([data-theme="light"]) .home .cols a:hover,:root:not([data-theme="light"]) .back:hover{background:#1c1b1a}
-:root:not([data-theme="light"]) .curtag,:root:not([data-theme="light"]) .opt-label a.cur{color:#0b0b0a}
+:root:not([data-theme="light"]) .curtag{background:rgba(90,169,255,.16);color:#7bbcff}
+:root:not([data-theme="light"]) .opt-label a.cur{color:#0b0b0a}
+:root:not([data-theme="light"]) .pill .msg,:root:not([data-theme="light"]) .tools .pill.done::after{color:var(--blue)}
 :root:not([data-theme="light"]) .opt-label{background:rgba(11,11,10,.85)}
 :root:not([data-theme="light"]) .tl::before{background:linear-gradient(var(--blue),#3a3835)}
 :root:not([data-theme="light"]) .tl li::before{background:var(--bg)}
@@ -1042,11 +1044,17 @@ h2.sec + p{max-width:680px}
 :root:not([data-theme="light"]) .bt .k{color:rgba(242,241,238,.5)}
 :root:not([data-theme="light"]) .bt .s,:root:not([data-theme="light"]) .t-clock .clock .n,:root:not([data-theme="light"]) .pv span{color:rgba(242,241,238,.62)}
 :root:not([data-theme="light"]) .bt .arr{color:rgba(242,241,238,.35)}
+:root:not([data-theme="light"]) img.lt{display:none}
+:root:not([data-theme="light"]) img.dk{display:inline}
+:root:not([data-theme="light"]) .filters button small{opacity:.85}
+:root:not([data-theme="light"]) .filters button[aria-pressed=true] small{opacity:.9}
 }
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0b0a;--ink:#f2f1ee;--mute:#8e8a82;--faint:#4a4843;--line:#242321;--card:#151514}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b0b0a;--ink:#f2f1ee;--mute:#8e8a82;--faint:#4a4843;--line:#242321;--card:#151514;--blue:#5aa9ff}
 :root[data-theme="dark"]{background:#0b0b0a}
 :root[data-theme="dark"] header:not(.hh) nav a:hover,:root[data-theme="dark"] .home .cols a:hover,:root[data-theme="dark"] .back:hover{background:#1c1b1a}
-:root[data-theme="dark"] .curtag,:root[data-theme="dark"] .opt-label a.cur{color:#0b0b0a}
+:root[data-theme="dark"] .curtag{background:rgba(90,169,255,.16);color:#7bbcff}
+:root[data-theme="dark"] .opt-label a.cur{color:#0b0b0a}
+:root[data-theme="dark"] .pill .msg,:root[data-theme="dark"] .tools .pill.done::after{color:var(--blue)}
 :root[data-theme="dark"] .opt-label{background:rgba(11,11,10,.85)}
 :root[data-theme="dark"] .tl::before{background:linear-gradient(var(--blue),#3a3835)}
 :root[data-theme="dark"] .tl li::before{background:var(--bg)}
@@ -1064,8 +1072,16 @@ h2.sec + p{max-width:680px}
 :root[data-theme="dark"] .bt .k{color:rgba(242,241,238,.5)}
 :root[data-theme="dark"] .bt .s,:root[data-theme="dark"] .t-clock .clock .n,:root[data-theme="dark"] .pv span{color:rgba(242,241,238,.62)}
 :root[data-theme="dark"] .bt .arr{color:rgba(242,241,238,.35)}
+:root[data-theme="dark"] img.lt{display:none}
+:root[data-theme="dark"] img.dk{display:inline}
+:root[data-theme="dark"] .filters button small{opacity:.85}
+:root[data-theme="dark"] .filters button[aria-pressed=true] small{opacity:.9}
 .tools .theme{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border-radius:99px;background:var(--card);color:var(--mute);transition:none}
 .tools .theme:hover{color:var(--ink)}
 .tools{gap:10px}
 @media(max-width:720px){.tools .theme{width:34px;height:34px}}
 html.no-anim *,html.no-anim *::before,html.no-anim *::after{transition:none !important}
+img.dk{display:none}
+:root[data-theme="light"] img.lt{display:inline}
+:root[data-theme="light"] img.dk{display:none}
+.olg[src*="anuec-dark"]{border-radius:0}
