@@ -1,4 +1,4 @@
-# Tejas Tagra | Writing · Tejas Tagra
+# Tejas Tagra's Writing · Tejas Tagra
 
 > Markdown copy of https://tejastagra.com/writing for AI assistants. Contact: hello@tejastagra.com. Summary of the whole site: https://tejastagra.com/llms.txt
 

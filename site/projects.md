@@ -1,4 +1,4 @@
-# Tejas Tagra | Projects · Tejas Tagra
+# Tejas Tagra's Projects · Tejas Tagra
 
 > Markdown copy of https://tejastagra.com/projects for AI assistants. Contact: hello@tejastagra.com. Summary of the whole site: https://tejastagra.com/llms.txt
 

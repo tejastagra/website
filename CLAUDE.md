@@ -42,7 +42,7 @@ This repository is Tejas Tagra's personal website. It is a static site in `site/
 - Things images are rendered by `tools/add_thing.py`: white square, product at a fixed height. Do not crop by hand.
 - Cloudflare rejects any file over 25 MB.
 - `wrangler.jsonc` tells Cloudflare to show `site/404.html` for missing addresses. Keep `"name": "website"`. The 404 page picks a random song from `things/music.js`.
-- The favicon is the blue dot (`tools/make_favicon.py`). The share image is `site/og-image.jpg`, 1200 by 630. The page title is `Tejas Tagra` on the home page and `Tejas Tagra | Page Name` elsewhere (`tools/add_seo.py`).
+- The favicon is the blue dot (`tools/make_favicon.py`). The share image is `site/og-image.jpg`, 1200 by 630. The page title is `Tejas Tagra` on the home page and `Tejas Tagra's Page Name` on main pages and `Tejas Tagra | Post Title` on blog posts (Google hides a `Tejas Tagra |` prefix) (`tools/add_seo.py`).
 - White products on Things (the Uniqlo tee) keep their grey backdrop. `KEEP_BACKDROP` and `ZOOM` in `tools/add_thing.py` handle single tiles. Product titles do not repeat the brand, because the caption has it.
 - Redirects for `www` and `blog` are set in the Cloudflare dashboard, not in this repository.
 - On phones, hover styles are switched off for touch (`hover:none`). Do not add a hover style without that in mind.

@@ -4,7 +4,7 @@
   python3 tools/add_seo.py
 
 The home page also carries structured data (schema.org Person and WebSite) with his GitHub and LinkedIn links.
-Titles: the home page is "Tejas Tagra". Every other page is "Tejas Tagra | Page Name".
+Titles: the home page is "Tejas Tagra". Main pages are "Tejas Tagra's Page Name" (Google strips a "Tejas Tagra |" prefix). Blog posts are "Tejas Tagra | Post Title".
 Between <!--seo--> and <!--/seo--> in each <head> it writes the description, the canonical
 address, the favicon links and the Open Graph and Twitter share tags.
 Every page uses the description below, except blog posts, which keep their own opening line.
@@ -82,6 +82,8 @@ def photo_gallery():
 def page_name(title):
     """The page's own name, whichever way the title is written now."""
     t = title.strip()
+    if t.startswith(NAME + "'s "):
+        return t[len(NAME) + 3:]
     if t.startswith(NAME + " | "):
         return t[len(NAME) + 3:]
     if t.endswith(" · " + NAME):
@@ -107,7 +109,9 @@ def run():
 
         old_title = re.search(r"<title>(.*?)</title>", out, flags=re.S).group(1)
         name = page_name(old_title)
-        title = NAME if is_home else f"{NAME} | {name}"
+        # Google drops "Tejas Tagra |" from a title because the site name shows above it, leaving only
+        # "Featured". A possessive is not treated as a separator, so the name stays in the title link.
+        title = NAME if is_home else (f"{NAME} | {name}" if is_post else f"{NAME}'s {name}")
         out = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>", out, count=1, flags=re.S)
 
         desc = own if (is_post and own) else html.escape(PAGE_DESCRIPTIONS.get(rel[:-5], DESCRIPTION), quote=True)
