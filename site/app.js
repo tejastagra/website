@@ -522,3 +522,28 @@ const $ = s => document.querySelector(s);
   matchMedia("(min-width:721px)").addEventListener("change", e => { if (e.matches) set(false); });
   addEventListener("pageshow", () => set(false));
 })();
+
+/* light and dark toggle: starts from the device setting, remembers the choice */
+(() => {
+  const b = $("#theme");
+  if (!b) return;
+  const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+  const paint = () => {
+    const d = isDark();
+    b.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode");
+    b.setAttribute("aria-pressed", d);
+    const m = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (m) m.content = d ? "#0b0b0a" : "#ffffff";
+  };
+  b.addEventListener("click", () => {
+    root.classList.add("no-anim");
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    paint();
+    root.offsetHeight;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-anim")));
+  });
+  mq.addEventListener("change", paint);
+  paint();
+})();

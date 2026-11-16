@@ -43,3 +43,4 @@ This repository is Tejas Tagra's personal website. It is a static site in `site/
 - White products on Things (the Uniqlo tee) keep their grey backdrop. `KEEP_BACKDROP` and `ZOOM` in `tools/add_thing.py` handle single tiles. Product titles do not repeat the brand, because the caption has it.
 - Redirects for `www` and `blog` are set in the Cloudflare dashboard, not in this repository.
 - On phones, hover styles are switched off for touch (`hover:none`). Do not add a hover style without that in mind.
+- Dark mode: the header has a light and dark button (`#theme`) on every page. It follows the device setting until pressed, then remembers the choice in the browser. The dark colours live at the end of `style.css` in two copies (one for the device setting, one for the button). Change both together. Dark background is `#0b0b0a`.
