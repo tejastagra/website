@@ -141,7 +141,7 @@ const $ = s => document.querySelector(s);
   /* phones: tap a photo to see it larger with its caption and story */
   const sheet = document.createElement("div");
   sheet.className = "sheet"; sheet.hidden = true;
-  sheet.innerHTML = '<div class="sheet-bg"></div><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="sheet-x">Close</button><img alt=""><b></b><p></p></div>';
+  sheet.innerHTML = '<div class="sheet-bg"></div><div class="sheet-edge"></div><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="sheet-x">Close</button><img alt=""><b></b><p></p></div>';
   document.body.append(sheet);
   const sImg = sheet.querySelector("img"), sB = sheet.querySelector("b"), sP = sheet.querySelector("p"), sX = sheet.querySelector(".sheet-x");
   let from = null, saved = null;
@@ -149,7 +149,8 @@ const $ = s => document.querySelector(s);
   const tint = on => {
     if (on) {
       const m = getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [255, 255, 255];
-      const c = "#" + m.slice(0, 3).map(v => Math.round(v * 0.7).toString(16).padStart(2, "0")).join("");
+      const c = "#" + m.slice(0, 3).map(v => Math.round(v * 0.55).toString(16).padStart(2, "0")).join("");
+      sheet.style.setProperty("--edge", c);
       const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
       saved = metas.map(x => [x, x.content]);
       if (!metas.length) { const n = document.createElement("meta"); n.name = "theme-color"; document.head.append(n); saved = [[n, null]]; }
