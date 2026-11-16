@@ -75,13 +75,30 @@ const $ = s => document.querySelector(s);
     ["objects", "Tertial Work Lamp", "IKEA", "things/img/ikea-tertial-work-lamp.jpg", "https://www.ikea.com/au/en/p/tertial-work-lamp-dark-grey-50355442/"]
     // THINGS-END
   ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4] })));
-  const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", places: "Places", reading: "Recently read", music: "Music" };
-  const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", places: "var(--project)", reading: "var(--writing)", music: "#9bbbd0" };
+  /* photos: [category, title, (unused), image, no link, story shown on hover] */
+  const photos = [
+    ["photos", "Last day of my undergraduate degree", "", "things/img/photo-darius-building.jpg", "", "My last day at university. This photo is from the School of Computing, where all my classes usually are."],
+    ["photos", "Spoke to 300 people about student startups", "", "things/img/photo-cin-talk.jpg", "", "I spoke about student startups at the CBRIN First Wednesday Connect event, after the Deputy Vice-Chancellor of The Australian National University."],
+    ["photos", "Hosting my last club event as President", "", "things/img/photo-hackanu-1.jpg", "", "Hosting my last ANU Entrepreneurship Club event as President."],
+    ["photos", "My first office", "", "things/img/photo-desk.jpg", "", "This was my first office. I started in September 2024. I sat at this desk for 10 hours a day. I did that for 6 months."],
+    ["photos", "My first day of uni", "", "things/img/photo-anu-sign.jpg", "", "July 2023. I was pretty dumb when I first got to uni."],
+    ["photos", "Networking event", "", "things/img/photo-networking.jpg", "", ""],
+    ["photos", "ANUEC Team Feb 2025", "", "things/img/photo-anuec-team.jpg", "", "My team after hosting the largest event possible. Over 300 people joined us."],
+    ["photos", "ANUEC Core Team 2024", "", "things/img/photo-anuec-exec.jpg", "", "Shrey is missing here. This photo also has people from RSM. They were the first corporate sponsor I got on board."],
+    ["photos", "Uni trip to Vietnam to learn about startups", "", "things/img/photo-hcmc-hex.jpg", "", "I went on an all expenses paid trip to Vietnam to learn more about entrepreneurship. I got uni credits for a short 14 day course. I partied really hard with my friends from NZ."],
+    ["photos", "Addressing UN Women Canberra Chapter", "", "things/img/photo-anuec-talk.jpg", "", "I hosted an event for women in startups in collaboration with them. I was honoured to speak on the same stage as an Australian ambassador."],
+    ["photos", "Hosting a Notion workshop", "", "things/img/photo-notion-workshop.jpg", "", "I was a Notion campus ambassador for a year. It is not the gig I am most proud of, but it was fun. I hosted a workshop with over 50 people."],
+    ["photos", "Free coffee marketing stunt", "", "things/img/photo-anuec-coffee.jpg", "", "We offered free coffee to everyone passing by on campus for the ANU Entrepreneurship Club. All they had to do was give us their email. We built a large mailing list. It led to a lot of conversions."],
+    ["photos", "Hosting my first Model UN", "", "things/img/photo-dbis-mun.jpg", "", "This is the role people look up to in Model UN. I was Secretary-General of my school's inaugural conference, with over 100 delegates. I laid the groundwork, and it is now one of the most prestigious conferences."]
+  ].map(a => ({ c: a[0], t: a[1], s: a[2], img: a[3], href: a[4], story: a[5] }));
+  items.push(...photos);
+  const labels = { all: "All", books: "Books", tools: "Tools", objects: "Objects", places: "Places", reading: "Recently read", music: "Music", photos: "Photos" };
+  const dots = { books: "var(--writing)", tools: "var(--project)", objects: "var(--work)", places: "var(--project)", photos: "var(--work)", reading: "var(--writing)", music: "#9bbbd0" };
   const filters = $("#filters");
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   grid.innerHTML = items.map((it, i) => {
     const tag = it.href ? `a href="${esc(it.href)}" target="_blank" rel="noopener" aria-label="${esc(it.t)}"` : "div";
-    return `<${tag} class="tile" data-c="${it.c}" style="--dot:${dots[it.c]};animation-delay:${Math.min(i, 24) * 30}ms"><div class="art">${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.t)}" ${i > 11 ? 'loading="lazy"' : ""}>` : `<em>${esc(it.t[0])}</em>`}${it.href ? "<i>↗</i>" : ""}</div><b>${esc(it.t)}</b><span>${esc(it.s)}</span></${it.href ? "a" : "div"}>`;
+    return `<${tag} class="tile" data-c="${it.c}"${it.story ? ` data-story="${esc(it.story)}" tabindex="0"` : ""} style="--dot:${dots[it.c]};animation-delay:${Math.min(i, 24) * 30}ms"><div class="art">${it.img ? `<img src="${esc(it.img)}" alt="${esc(it.story ? it.t + ". " + it.story : it.t)}" ${i > 11 ? 'loading="lazy"' : ""}>` : `<em>${esc(it.t[0])}</em>`}${it.href ? "<i>↗</i>" : ""}</div><b>${esc(it.t)}</b><span>${esc(it.s)}</span></${it.href ? "a" : "div"}>`;
   }).join("");
   const cats = Object.keys(labels).filter(k => k === "all" || items.some(i => i.c === k));
   filters.innerHTML = cats.map(k => {
@@ -104,6 +121,50 @@ const $ = s => document.querySelector(s);
     apply(b.dataset.f);
   });
   apply(location.hash.slice(1));
+  /* hover card with the story behind a photo */
+  const tip = document.createElement("div");
+  tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.append(tip);
+  const place = (x, y) => {
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + 16)) + "px";
+    tip.style.top = Math.max(12, Math.min(innerHeight - h - 12, y + 20)) + "px";
+  };
+  const sheetMode = () => matchMedia("(hover:none), (max-width:720px)").matches;
+  const show = (t, x, y) => { if (sheetMode()) return; tip.textContent = t.dataset.story; place(x, y); tip.classList.add("show"); };
+  grid.querySelectorAll("[data-story]").forEach(t => {
+    t.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(t, e.clientX, e.clientY); });
+    t.addEventListener("pointermove", e => { if (e.pointerType !== "touch") place(e.clientX, e.clientY); });
+    t.addEventListener("pointerleave", () => tip.classList.remove("show"));
+    t.addEventListener("focus", () => { const b = t.getBoundingClientRect(); show(t, b.left + 40, b.top); });
+    t.addEventListener("blur", () => tip.classList.remove("show"));
+  });
+  /* phones: tap a photo to see it larger with its caption and story */
+  const sheet = document.createElement("div");
+  sheet.className = "sheet"; sheet.hidden = true;
+  sheet.innerHTML = '<div class="sheet-bg"></div><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="sheet-x">Close</button><img alt=""><b></b><p></p></div>';
+  document.body.append(sheet);
+  const sImg = sheet.querySelector("img"), sB = sheet.querySelector("b"), sP = sheet.querySelector("p"), sX = sheet.querySelector(".sheet-x");
+  let from = null;
+  const closeSheet = () => {
+    if (sheet.hidden) return;
+    sheet.classList.remove("on"); document.body.classList.remove("sheet-open");
+    setTimeout(() => { sheet.hidden = true; }, 220);
+    if (from) from.focus({ preventScroll: true });
+  };
+  grid.addEventListener("click", e => {
+    const t = e.target.closest('.tile[data-c="photos"]');
+    if (!t || !sheetMode()) return;
+    from = t; tip.classList.remove("show");
+    const img = t.querySelector("img");
+    sImg.src = img.src; sImg.alt = img.alt;
+    sB.textContent = t.querySelector("b").textContent;
+    sP.textContent = t.dataset.story || ""; sP.hidden = !t.dataset.story;
+    sheet.hidden = false; document.body.classList.add("sheet-open");
+    requestAnimationFrame(() => { sheet.classList.add("on"); sX.focus({ preventScroll: true }); });
+  });
+  sheet.querySelector(".sheet-bg").addEventListener("click", closeSheet);
+  sX.addEventListener("click", closeSheet);
+  addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 })();
 
 /* two local times, ticking */
@@ -522,6 +583,7 @@ const $ = s => document.querySelector(s);
   matchMedia("(min-width:721px)").addEventListener("change", e => { if (e.matches) set(false); });
   addEventListener("pageshow", () => set(false));
 })();
+
 
 /* light and dark toggle: starts from the device setting, remembers the choice */
 (() => {
