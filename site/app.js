@@ -144,9 +144,24 @@ const $ = s => document.querySelector(s);
   sheet.innerHTML = '<div class="sheet-bg"></div><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="sheet-x">Close</button><img alt=""><b></b><p></p></div>';
   document.body.append(sheet);
   const sImg = sheet.querySelector("img"), sB = sheet.querySelector("b"), sP = sheet.querySelector("p"), sX = sheet.querySelector(".sheet-x");
-  let from = null;
+  let from = null, saved = null;
+  /* Safari tints its status bar from the theme colour and is slow to follow the page, so set it to the dimmed colour at the same moment */
+  const tint = on => {
+    if (on) {
+      const m = getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [255, 255, 255];
+      const c = "#" + m.slice(0, 3).map(v => Math.round(v * 0.7).toString(16).padStart(2, "0")).join("");
+      const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+      saved = metas.map(x => [x, x.content]);
+      if (!metas.length) { const n = document.createElement("meta"); n.name = "theme-color"; document.head.append(n); saved = [[n, null]]; }
+      saved.forEach(([x]) => { x.content = c; });
+    } else if (saved) {
+      saved.forEach(([x, v]) => { if (v === null) x.remove(); else x.content = v; });
+      saved = null;
+    }
+  };
   const closeSheet = () => {
     if (sheet.hidden) return;
+    tint(false);
     sheet.classList.remove("on"); document.body.classList.remove("sheet-open");
     setTimeout(() => { sheet.hidden = true; }, 220);
     if (from) from.focus({ preventScroll: true });
@@ -159,6 +174,7 @@ const $ = s => document.querySelector(s);
     sImg.src = img.src; sImg.alt = img.alt;
     sB.textContent = t.querySelector("b").textContent;
     sP.textContent = t.dataset.story || ""; sP.hidden = !t.dataset.story;
+    tint(true);
     sheet.hidden = false; document.body.classList.add("sheet-open");
     requestAnimationFrame(() => { sheet.classList.add("on"); sX.focus({ preventScroll: true }); });
   });
