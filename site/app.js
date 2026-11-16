@@ -141,7 +141,7 @@ const $ = s => document.querySelector(s);
   /* phones: tap a photo to see it larger with its caption and story */
   const sheet = document.createElement("div");
   sheet.className = "sheet"; sheet.hidden = true;
-  sheet.innerHTML = '<div class="sheet-bg"></div><div class="sheet-edge"></div><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="sheet-x">Close</button><img alt=""><b></b><p></p></div>';
+  sheet.innerHTML = '<div class="sheet-bg"></div><div class="sheet-edge"></div><div class="sheet-box" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="sheet-x">Close</button><img alt=""><b></b><p></p></div><div class="sheet-edge-b"></div>';
   document.body.append(sheet);
   const sImg = sheet.querySelector("img"), sB = sheet.querySelector("b"), sP = sheet.querySelector("p"), sX = sheet.querySelector(".sheet-x");
   let from = null, saved = null;
