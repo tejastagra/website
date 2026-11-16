@@ -50,6 +50,12 @@ PERSON = {
 }
 
 
+# Pages that get their own description in search results (everything else uses DESCRIPTION).
+PAGE_DESCRIPTIONS = {
+    "experience": "Tejas Tagra's roles: Significant Ventures since July 2025, founder and president of the ANU Entrepreneurship Club (2024 to 2025) and earlier work at the Marine Megafauna Research Group and JSW One.",
+}
+
+
 def page_name(title):
     """The page's own name, whichever way the title is written now."""
     t = title.strip()
@@ -81,7 +87,7 @@ def run():
         title = NAME if is_home else f"{NAME} | {name}"
         out = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>", out, count=1, flags=re.S)
 
-        desc = own if (is_post and own) else html.escape(DESCRIPTION, quote=True)
+        desc = own if (is_post and own) else html.escape(PAGE_DESCRIPTIONS.get(rel[:-5], DESCRIPTION), quote=True)
         path = "/" + rel[:-5] if not is_home else "/"
         url = BASE + path
         lines = [

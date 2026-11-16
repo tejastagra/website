@@ -1085,3 +1085,17 @@ img.dk{display:none}
 :root[data-theme="light"] img.lt{display:inline}
 :root[data-theme="light"] img.dk{display:none}
 .olg[src*="anuec-dark"]{border-radius:0}
+
+/* Things: photo pop up on phones */
+.sheet{position:fixed;inset:0;z-index:200}
+.sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .2s}
+.sheet-box{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;padding:16px 20px 32px;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -1px 0 var(--line);transform:translateY(24px);opacity:0;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .2s}
+.sheet.on .sheet-bg{opacity:1}
+.sheet.on .sheet-box{transform:none;opacity:1}
+.sheet-x{display:block;margin:0 0 12px auto;padding:6px 14px;border:0;border-radius:99px;background:var(--card);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.sheet-box img{display:block;width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:14px;margin:0 auto}
+.sheet-box b{display:block;margin-top:16px;font-weight:500;font-size:17px;line-height:1.35}
+.sheet-box p{margin:8px 0 0;color:var(--mute);font-size:15px;line-height:1.55}
+body.sheet-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.sheet-bg,.sheet-box{transition:none}}
