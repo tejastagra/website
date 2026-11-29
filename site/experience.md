@@ -10,7 +10,8 @@ Work and things I have led. I like experimenting with new tools and I like to le
 
 VC fund investing in deep and applied tech
 
-- From Jul 2025: **Intern**
+- From Dec 2026: **Investment Analyst**
+- Jul 2025 to Nov 2026: **Intern**
 
 ## Earlier
 
