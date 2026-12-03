@@ -56,6 +56,64 @@ PAGE_DESCRIPTIONS = {
 }
 
 
+# Posts with their own title, description, share image and Article data (structured data helps Google and AI assistants
+# see who wrote it and what it cites). Keyed by page path without .html.
+POSTS = {
+    "writing/bitcoin-post-quantum": {
+        "title": "Cryptocurrencies in a post-quantum world | Tejas Tagra",
+        "headline": "Cryptocurrencies in a post-quantum world",
+        "desc": "What a post-quantum world could mean for Bitcoin: how its signatures work, why upgrading it is hard and the 6 million BTC behind exposed public keys.",
+        "image": BASE + "/writing/img/bitcoin-post-quantum-cover.jpg",
+        "alt": "Dark green halftone photograph of a brass padlock and steel chain on weathered wood, with the title Cryptocurrencies in a post-quantum world and the text A piece by Tejas Tagra",
+        "published": "2026-12-03",
+        "keywords": ["Bitcoin", "Post-quantum cryptography", "Quantum computing", "Shor's algorithm", "ECDSA", "Schnorr signatures", "ML-DSA", "BIP-360", "BIP-361", "RSA"],
+        "cites": [
+            ("CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities", "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"),
+            ("NIST FIPS 204: Module-Lattice-Based Digital Signature Standard", "https://csrc.nist.gov/pubs/fips/204/final"),
+            ("BIP-340: Schnorr Signatures for secp256k1", "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki"),
+            ("BIP-360", "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"),
+            ("BIP-361", "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"),
+            ("CoinDesk: Bitcoin's Quantum Security Challenge", "https://www.coindesk.com/tech/2026/11/22/bitcoin-s-quantum-security-challenge-extends-to-bridges-custodians-and-millions-of-coins"),
+            ("Gidney and Ekerå (2021): How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", "https://arxiv.org/abs/1905.09749"),
+            ("Gidney (2025): How to factor 2048 bit RSA integers with less than a million noisy qubits", "https://arxiv.org/abs/2505.15917"),
+        ],
+    },
+}
+
+
+def post_graph(url, c):
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BlogPosting",
+                "@id": url + "#article",
+                "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+                "headline": c["headline"],
+                "description": c["desc"],
+                "image": {"@type": "ImageObject", "url": c["image"], "width": 1200, "height": 630, "caption": c["alt"]},
+                "datePublished": c["published"],
+                "dateModified": c["published"],
+                "inLanguage": "en-GB",
+                "author": {"@id": BASE + "/#person"},
+                "publisher": {"@id": BASE + "/#person"},
+                "isPartOf": {"@id": BASE + "/#website"},
+                "keywords": ", ".join(c["keywords"]),
+                "citation": [{"@type": "CreativeWork", "name": n, "url": u} for n, u in c["cites"]],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": NAME, "item": BASE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "Writing", "item": BASE + "/writing"},
+                    {"@type": "ListItem", "position": 3, "name": c["headline"], "item": url},
+                ],
+            },
+            {k: v for k, v in PERSON["@graph"][0].items()},
+        ],
+    }
+
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import photos_lib
 
@@ -112,9 +170,15 @@ def run():
         # Google drops "Tejas Tagra |" from a title because the site name shows above it, leaving only
         # "Featured". A possessive is not treated as a separator, so the name stays in the title link.
         title = NAME if is_home else (f"{NAME} | {name}" if is_post else f"{NAME}'s {name}")
+        custom = POSTS.get(rel[:-5])
+        if custom:
+            title = custom["title"]
         out = re.sub(r"<title>.*?</title>", lambda _: f"<title>{title}</title>", out, count=1, flags=re.S)
 
         desc = own if (is_post and own) else html.escape(PAGE_DESCRIPTIONS.get(rel[:-5], DESCRIPTION), quote=True)
+        image, alt = IMAGE, NAME
+        if custom:
+            desc, image, alt = html.escape(custom["desc"], quote=True), custom["image"], html.escape(custom["alt"], quote=True)
         path = "/" + rel[:-5] if not is_home else "/"
         url = BASE + path
         lines = [
@@ -129,16 +193,27 @@ def run():
             f'<meta property="og:title" content="{title}">',
             f'<meta property="og:description" content="{desc}">',
             f'<meta property="og:url" content="{url}">',
-            f'<meta property="og:image" content="{IMAGE}">',
+            f'<meta property="og:image" content="{image}">',
             '<meta property="og:image:width" content="1200">',
             '<meta property="og:image:height" content="630">',
-            f'<meta property="og:image:alt" content="{NAME}">',
+            f'<meta property="og:image:alt" content="{alt}">',
             '<meta property="og:locale" content="en_GB">',
             '<meta name="twitter:card" content="summary_large_image">',
             f'<meta name="twitter:title" content="{title}">',
             f'<meta name="twitter:description" content="{desc}">',
-            f'<meta name="twitter:image" content="{IMAGE}">',
+            f'<meta name="twitter:image" content="{image}">',
         ]
+        if custom:
+            lines += [
+                f'<meta name="author" content="{NAME}">',
+                f'<meta property="article:published_time" content="{custom["published"]}">',
+                f'<meta property="article:modified_time" content="{custom["published"]}">',
+                f'<meta property="article:author" content="{BASE}/">',
+                '<meta property="article:section" content="Technology">',
+                f'<meta name="twitter:image:alt" content="{alt}">',
+                '<meta name="robots" content="index, follow, max-image-preview:large">',
+                '<script type="application/ld+json">' + json.dumps(post_graph(url, custom), ensure_ascii=False) + "</script>",
+            ]
         if is_home:
             lines.append('<script type="application/ld+json">' + json.dumps(person_with_photos(), ensure_ascii=False) + "</script>")
         if rel == "things.html":

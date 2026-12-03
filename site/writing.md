@@ -6,6 +6,10 @@
 
 I used to write a tech blog, but I shut down the website I wrote on. This page is an archive of my older writing. I am looking forward to writing again here, and this time about more than just tech.
 
+### 2026
+
+- 3 Dec: [Cryptocurrencies in a post-quantum world](https://tejastagra.com/writing/bitcoin-post-quantum) (9 min read)
+
 ### 2025
 
 - 19 Jan: [How Apple Pay Works Behind the Scenes](https://tejastagra.com/writing/apple-pay-explain) (2 min read)

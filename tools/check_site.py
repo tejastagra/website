@@ -102,7 +102,7 @@ for page in pages:
     title = re.search(r"<title>(.*?)</title>", html, re.S)
     title = title.group(1) if title else ""
     want_home = page == os.path.join(SITE, "index.html")
-    if (want_home and title != "Tejas Tagra") or (not want_home and not title.startswith(("Tejas Tagra's ", "Tejas Tagra | "))):
+    if (want_home and title != "Tejas Tagra") or (not want_home and not title.startswith(("Tejas Tagra's ", "Tejas Tagra | ")) and not title.endswith(" | Tejas Tagra")):   # custom post titles (POSTS in add_seo.py) end with the name
         bad(f"{name}: title should be 'Tejas Tagra' on the home page, \"Tejas Tagra's Page Name\" on main pages and 'Tejas Tagra | Post Title' on posts. Run: python3 tools/add_seo.py")
     for needle, label in (('name="description"', "description"), ('rel="canonical"', "canonical address"), ('property="og:image"', "share image tag"), ('name="twitter:card"', "Twitter card tag")):
         if needle not in html:
