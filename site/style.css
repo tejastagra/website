@@ -1109,3 +1109,5 @@ body.sheet-open{overflow:hidden}
 .post .body figure.hero img{border-radius:8px;width:100%}
 .post .body p.source{font-size:13px;line-height:1.5;color:var(--mute);margin:-.4em 0 1.8em}
 .post .body p.source a{text-decoration-color:var(--line)}
+.post .body figure.hero figcaption{text-align:left;max-width:none;margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+.post .body figure.hero figcaption a{text-decoration-color:var(--line)}
