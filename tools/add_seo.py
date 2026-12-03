@@ -77,6 +77,7 @@ POSTS = {
             ("Project Eleven", "https://www.projecteleven.com/"),
             ("Fireblocks: Post-Quantum Bitcoin", "https://www.fireblocks.com/blog/post-quantum-bitcoin-pqb-launch"),
             ("Blockstream's quantum research", "https://blockstream.com/quantum"),
+            ("SHRINCS: an efficient hash-based signature scheme for Bitcoin (first draft)", "https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8"),
             ("Gidney and Ekerå (2021): How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", "https://arxiv.org/abs/1905.09749"),
             ("Gidney (2025): How to factor 2048 bit RSA integers with less than a million noisy qubits", "https://arxiv.org/abs/2505.15917"),
         ],
