@@ -8,7 +8,7 @@ I used to write a tech blog, but I shut down the website I wrote on. This page i
 
 ### 2026
 
-- 3 Dec: [Cryptocurrencies in a post-quantum world](https://tejastagra.com/writing/bitcoin-post-quantum) (9 min read)
+- 3 Dec: [Cryptocurrencies in a post-quantum world](https://tejastagra.com/writing/bitcoin-post-quantum) (11 min read)
 
 ### 2025
 

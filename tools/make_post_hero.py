@@ -55,33 +55,22 @@ hero = img.resize((W, H), Image.LANCZOS)
 hero.save(HERO, quality=88, optimize=True)
 print("wrote", HERO, os.path.getsize(HERO) // 1024, "KB")
 
-# 4. share image (1200 by 630): title and byline on cream paper at the left, the halftone padlock at the right
-CW, CH, PANEL = 1200, 630, 520
-card = Image.new("RGB", (CW, CH))
+# 4. share image (1200 by 630): white card, a wide rounded halftone picture on top, title and byline underneath
+CW, CH, M, PH = 1200, 630, 48, 400
+card = Image.new("RGB", (CW, CH), "white")
+pw = CW - 2 * M
+pic = hero.crop((0, 140, 2000, 140 + round(2000 * PH / pw))).resize((pw, PH), Image.LANCZOS)
+mask = Image.new("L", (pw * 4, PH * 4), 0)
+ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw * 4 - 1, PH * 4 - 1), radius=22 * 4, fill=255)
+card.paste(pic, (M, M), mask.resize((pw, PH), Image.LANCZOS))
 cd = ImageDraw.Draw(card)
-for y in range(CH):
-    k = y / CH
-    cd.line((0, y, CW, y), fill=tuple(round(p + (q - p) * k) for p, q in zip(PAPER_TOP, PAPER_BOT)))
-random.seed(7)
-for _ in range(9000):
-    x, y, r = random.uniform(0, PANEL), random.uniform(0, CH), random.uniform(0.4, 0.8)
-    cd.ellipse((x - r, y - r, x + r, y + r), fill=GRAIN)
-pic = hero.crop((700, 0, 1780, 1000)).resize((CW - PANEL, CH), Image.LANCZOS)
-card.paste(pic, (PANEL, 0))
 inter = lambda w, size: ImageFont.truetype(os.path.expanduser("~/Library/Fonts/Inter-%s.otf" % w), size)
-title_font, y, line, lines = inter("Bold", 42), 140, "", []
-for wd in "Cryptocurrencies in a post-quantum world".split():
-    trial = (line + " " + wd).strip()
-    if cd.textlength(trial, font=title_font) <= PANEL - 72 - 28:
-        line = trial
-    else:
-        lines.append(line); line = wd
-lines.append(line)
-for ln in lines:
-    cd.text((72, y), ln, font=title_font, fill=(27, 26, 24), anchor="ls")
-    y += 54
-GREY = (58, 58, 56)
-cd.text((72, 500), "A piece by", font=inter("Regular", 40), fill=GREY, anchor="ls")
-cd.text((72, 552), "Tejas Tagra", font=inter("Bold", 40), fill=GREY, anchor="ls")
+FEATURES = ["ss01", "cv11"]          # the same Inter alternates the website turns on
+
+def draw(xy, text, font, fill):
+    cd.text(xy, text, font=font, fill=fill, anchor="ls", features=FEATURES)   # default letter spacing
+
+draw((M + 4, 518), "Cryptocurrencies in a post-quantum world", inter("SemiBold", 42), (27, 26, 24))
+draw((M + 4, 574), "Tejas Tagra", inter("Regular", 28), (58, 58, 56))
 card.save(COVER, quality=90, optimize=True)
 print("wrote", COVER)

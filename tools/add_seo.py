@@ -64,7 +64,7 @@ POSTS = {
         "headline": "Cryptocurrencies in a post-quantum world",
         "desc": "What a post-quantum world could mean for Bitcoin: how its signatures work, why upgrading it is hard and the 6 million BTC behind exposed public keys.",
         "image": BASE + "/writing/img/bitcoin-post-quantum-cover.jpg",
-        "alt": "Dark green halftone photograph of a brass padlock and steel chain on weathered wood, with the title Cryptocurrencies in a post-quantum world and the text A piece by Tejas Tagra",
+        "alt": "Dark green halftone photograph of a brass padlock and steel chain on weathered wood, with the title Cryptocurrencies in a post-quantum world and the name Tejas Tagra",
         "published": "2026-12-03",
         "keywords": ["Bitcoin", "Post-quantum cryptography", "Quantum computing", "Shor's algorithm", "ECDSA", "Schnorr signatures", "ML-DSA", "BIP-360", "BIP-361", "RSA"],
         "cites": [
@@ -74,6 +74,8 @@ POSTS = {
             ("BIP-360", "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"),
             ("BIP-361", "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"),
             ("CoinDesk: Bitcoin's Quantum Security Challenge", "https://www.coindesk.com/tech/2026/11/22/bitcoin-s-quantum-security-challenge-extends-to-bridges-custodians-and-millions-of-coins"),
+            ("The Block: Project Eleven raises $20 million Series A to prepare crypto networks for post-quantum threats", "https://www.theblock.co/news/deals/2026-01-14-project-eleven-series-a-funding-crypto-quantum-threats-385583"),
+            ("Blockstream: SHRINCS, 324-byte stateful post-quantum signatures with static backups", "https://blog.blockstream.com/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/"),
             ("Gidney and Ekerå (2021): How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits", "https://arxiv.org/abs/1905.09749"),
             ("Gidney (2025): How to factor 2048 bit RSA integers with less than a million noisy qubits", "https://arxiv.org/abs/2505.15917"),
         ],
