@@ -8,7 +8,7 @@ This repository is Tejas Tagra's personal website. It is a static site in `site/
 2. **House style for all text.** UK English. No em dashes. No Oxford commas. Plain, short sentences in Tejas's voice. Facts are kept separate from opinions.
 3. **Keep the look calm and mostly white.** Do not add animation, effects, custom cursors or decoration without asking. He has asked for several to be removed.
 4. **Header and navigation are identical on every page** and never animate.
-5. **Do not publish anything that is not asked for.** Projects, roles and dates are chosen by Tejas. A cybersecurity finding about the university are parked on purpose (see README). Do not add them.
+5. **Do not publish anything that is not asked for.** Projects, roles and dates are chosen by Tejas. A cybersecurity finding about the university is parked on purpose (see README). Do not add it.
 6. **Never push to `main` without being asked.** Never force push unless Tejas asks for it by name.
 7. **Never add Claude as a co-author or mention Claude in commit messages or pull requests.** No `Co-Authored-By` lines, no "Generated with" lines. Commits use the git email `29814366+tejastagra@users.noreply.github.com`, so check `git config user.email` before committing.
 8. **Always check phone width (375px) after any change, as well as desktop, and say so in the summary.** Check dark mode as well after a visual change.
