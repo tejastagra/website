@@ -14,7 +14,6 @@ AI Slop. I was just getting started with vibe coding. These are low effort apps 
 - **Capture the Flag** (Uni, 2026): Did my first cybersecurity CTF. Broke programs through buffer overflows, format strings and file path tricks, and broke weak cryptography, including a modified AES and a forged message authenticator.
 - **First Open Source Contribution** (Uni, 2026): Learned how to make my first contribution to an open source repository. I asked to be assigned an issue, worked on the code and opened a pull request.
 - **Watchlist Radar** (Work, 2026): Created a full agentic system that tracks the companies on my fund's watchlist and delivers weekly updates on their progress, by compiling feeds from various market intelligence tools.
-- **Pipeline Intake Tracker** (Work, 2026): Created a pipeline intake tracker. When my fund gets an email about a new startup, it automatically fills in the relevant fields and creates a summary doc, so the investment team can process it with ease.
 - **Event Radar** (Work, 2026): Created an events tracker for everything happening in the VC and startup industry, so nobody in my fund has to do that manual work again.
 - **Quantitative Portfolio Analysis** (Uni, 2026): Built optimal portfolios across five asset classes under real investing constraints, then tested ten momentum portfolios against the Fama-French factors.
 - **User Research Studies** (Uni, 2026): Learned how to take feedback from users and collect on the ground data about rough prototypes. I made the prototypes over 12 weeks as part of a university course.

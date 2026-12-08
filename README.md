@@ -186,7 +186,7 @@ At 720px wide and under, the header shows the wordmark, an Email button and a me
 
 - Pages are cached hard. If a change does not show, run `bump_version.py`.
 - Links to other sites open in a new tab. Local links do not.
-- The `www.tejastagra.com` and `blog.tejastagra.com` redirects live in the Cloudflare dashboard (Rules, Redirect Rules), not in this repository. `blog` sends people to the Writing page.
+- The `www.tejastagra.com` and `blog.tejastagra.com` redirects live in the Cloudflare dashboard (Rules, Redirect Rules), not in this repository. `www` keeps the path and `blog` sends people to the Writing page.
 - Google Analytics is in a property for tejastagra.com. The tag is added by `add_analytics.py`.
 - Some Experience and Projects text is deliberately general. Do not add names or numbers that are not already on the page without asking Tejas.
 - Parked on purpose: one cybersecurity finding about the university has not been reported to the university or fixed. Do not add it to Featured until Tejas says it is fixed. Delete this note afterwards.
