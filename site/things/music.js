@@ -312,12 +312,6 @@ window.MUSIC=[
   "img": "things/img/m61.jpg"
  },
  {
-  "t": "dancing in the kitchen",
-  "a": "LANY",
-  "url": "https://music.apple.com/us/album/dancing-in-the-kitchen/1575772342?i=1575772351&uo=4",
-  "img": "things/img/m62.jpg"
- },
- {
   "t": "Barsaat",
   "a": "Banjaare",
   "url": "https://music.apple.com/us/album/barsaat/6785497625?i=6785497626&uo=4",
