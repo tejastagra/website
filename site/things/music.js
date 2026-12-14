@@ -12,12 +12,6 @@ window.MUSIC=[
   "img": "things/img/m01.jpg"
  },
  {
-  "t": "Iski Uski",
-  "a": "Akriti Kakar",
-  "url": "https://music.apple.com/us/album/iski-uski/1074828947?i=1074829990&uo=4",
-  "img": "things/img/m03.jpg"
- },
- {
   "t": "Piya Ghar Aaya",
   "a": "Fareed Ayaz Abu Muhammad Qawwal",
   "url": "https://music.apple.com/us/album/piya-ghar-aaya-coke-studio-season-11/1802062993?i=1802063668&uo=4",
@@ -210,12 +204,6 @@ window.MUSIC=[
   "img": "things/img/m36.jpg"
  },
  {
-  "t": "Naina",
-  "a": "Pritam",
-  "url": "https://music.apple.com/us/album/naina/1531115973?i=1531116192&uo=4",
-  "img": "things/img/m38.jpg"
- },
- {
   "t": "Mitwa",
   "a": "Caralisa Monteiro",
   "url": "https://music.apple.com/us/album/mitwa/305752278?i=305752291&uo=4",
@@ -238,12 +226,6 @@ window.MUSIC=[
   "a": "Javed Ali",
   "url": "https://music.apple.com/us/album/saudebazi-encore/1071225066?i=1071225510&uo=4",
   "img": "things/img/m46.jpg"
- },
- {
-  "t": "Mast Magan",
-  "a": "Arijit Singh",
-  "url": "https://music.apple.com/us/album/mast-magan-from-2-states/1193103366?i=1193103473&uo=4",
-  "img": "things/img/m47.jpg"
  },
  {
   "t": "Kya Mujhe Pyaar Hai",
@@ -440,7 +422,7 @@ window.MUSIC=[
  {
   "t": "Isn't She Lovely",
   "a": "Stevie Wonder",
-  "url": "https://music.apple.com/us/album/isnt-she-lovely/1440788438?i=1440788554&uo=4",
+  "url": "https://music.apple.com/au/album/isnt-she-lovely/6829015491?i=6829016315",
   "img": "things/img/n12.jpg"
  },
  {
@@ -634,5 +616,41 @@ window.MUSIC=[
   "a": "Drake",
   "url": "https://music.apple.com/us/album/gods-plan/1406109769?i=1406109863&uo=4",
   "img": "things/img/gods-plan.jpg"
+ },
+ {
+  "t": "Mustt Mustt",
+  "a": "Nusrat Fateh Ali Khan",
+  "url": "https://music.apple.com/au/album/mustt-mustt/1653379088?i=1653379095&uo=4",
+  "img": "things/img/mustt-mustt.jpg"
+ },
+ {
+  "t": "Nothing Without You",
+  "a": "Nusrat Fateh Ali Khan",
+  "url": "https://music.apple.com/au/album/nothing-without-you-feat-tery-bina/1653379088?i=1653379457&uo=4",
+  "img": "things/img/mustt-mustt.jpg"
+ },
+ {
+  "t": "Nit Khair Manga",
+  "a": "Nusrat Fateh Ali Khan",
+  "url": "https://music.apple.com/au/album/nit-khair-manga/1783567583?i=1783567584&uo=4",
+  "img": "things/img/nit-khair-manga.jpg"
+ },
+ {
+  "t": "Ashke",
+  "a": "Karan Aujla & MXRCI",
+  "url": "https://music.apple.com/au/album/ashke/6814002539?i=6814002647&uo=4",
+  "img": "things/img/ashke.jpg"
+ },
+ {
+  "t": "Marea (We’ve Lost Dancing)",
+  "a": "Fred again.. & The Blessed Madonna",
+  "url": "https://music.apple.com/au/album/marea-weve-lost-dancing/1560355896?i=1560355914&uo=4",
+  "img": "things/img/marea.jpg"
+ },
+ {
+  "t": "Sanson Ki Mala - Diljit",
+  "a": "Sabr",
+  "url": "https://music.apple.com/au/album/sanson-ki-mala-diljit/6814294695?i=6814294696&uo=4",
+  "img": "things/img/sanson-ki-mala-diljit.jpg"
  }
 ];
