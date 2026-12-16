@@ -31,4 +31,4 @@ jobs:
           echo "The deploy did not appear within about 10 minutes. Check Cloudflare (Workers & Pages, website, Deployments)."
           exit 1
       - name: Test the live site
-        run: python3 tools/smoke_test.py
+        run: python3 manage.py smoke

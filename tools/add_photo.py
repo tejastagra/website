@@ -11,7 +11,7 @@ What it makes
 --position is 1 for first. The default is the end. --crop X,Y says where the square sits on the photo
 (0 to 1, default 0.5,0.5). Use 0.5,0.3 to favour the top of a tall photo, or 0.2,0.5 to favour the left.
 Captions are one plain line. The story shows on hover (desktop) and in the pop up (phones). Leave it out if there is none.
-After adding, run /refresh (or the generators it lists) so search tags and the sitemap include the photo.
+After adding, run python3 manage.py refresh --bump so search tags and the sitemap include the photo.
 HEIC photos: convert to JPEG first.
 """
 import argparse, json, os, re, shutil, sys
@@ -54,7 +54,7 @@ def main():
     s = s[:lo] + ",\n".join(lines) + "\n" + s[hi:]
     open(L.APP, "w", encoding="utf-8").write(s)
     print(f"Photo '{a.caption}' is number {pos + 1} of {len(lines)}.")
-    print("Next: python3 tools/make_photos_seo.py, add_seo.py, make_sitemap.py, bump_version.py, check_site.py (or /refresh).")
+    print("Next: python3 manage.py refresh --bump")
 
 
 main()

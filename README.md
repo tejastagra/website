@@ -2,12 +2,12 @@
 
 Tejas Tagra's personal website. It is a plain static site: HTML, one CSS file and one JavaScript file. There is no build step and no framework, so anything you change in `site/` is exactly what goes live.
 
-This file is for whoever looks after the site. If you use Claude Code, read the "Working with Claude Code" section too.
+This file is for whoever looks after the site. Read [AGENTS.md](AGENTS.md) for the editing rules. Any editor or agent with a shell can use the same commands.
 
 ## Run it on your computer
 
 ```sh
-python3 -m http.server -d site 4173
+python3 manage.py preview
 ```
 
 Then open <http://127.0.0.1:4173/>. Refresh with Shift + Cmd + R if a change does not show.
@@ -52,8 +52,8 @@ site/                  everything that is published
 wrangler.jsonc         Cloudflare settings (see "How it goes live")
 tools/                 scripts that make routine changes safe (see below)
   originals/           original images behind the Things tiles and the share image
-.claude/               settings and shortcuts for Claude Code
-CLAUDE.md              standing instructions for Claude Code
+manage.py              shared command line for the tools
+AGENTS.md              standing instructions for contributors and agents
 ```
 
 ## Rules for anything written on the site
@@ -67,7 +67,7 @@ These are Tejas's standing preferences. Please keep to them.
 - Never invent a fact about Tejas's work, a date or a figure. If you do not know, ask him.
 - The look is calm and mostly white. Blue (`#0071e3`) marks the current role on Experience. Ask before adding animation or decoration. Tejas has removed several decorative effects before.
 - Photos of Tejas are allowed on the Photos tab of Things only. Captions are one plain line and nothing is invented.
-- Never add Claude as a co-author or mention Claude in commits. Commit with the GitHub noreply email.
+- Keep agent names and attribution out of commits and pull requests. Commit with the GitHub noreply email.
 - The header and navigation must look identical on every page.
 
 ## How to change each page
@@ -113,7 +113,7 @@ python3 tools/add_thing.py PATH_TO_IMAGE "Title" "Caption" --cat objects --url h
   python3 tools/add_photo.py PATH_TO_IMAGE "One line caption" --story "Hover story" --position 3 --crop 0.5,0.3
   ```
 
-  It makes the square tile (`site/things/img/photo-NAME.jpg`), a full size copy (`site/photos/NAME.jpg`) and keeps the original in `tools/originals/`. The story shows in the dark hover card on desktop and in a pop up when you tap a photo on a phone. Then run `/refresh`. Same name again replaces the photo. HEIC photos need converting to JPEG first.
+  It makes the square tile (`site/things/img/photo-NAME.jpg`), a full size copy (`site/photos/NAME.jpg`) and keeps the original in `tools/originals/`. The story shows in the dark hover card on desktop and in a pop up when you tap a photo on a phone. Then run `python3 manage.py refresh --bump`. Same name again replaces the photo. HEIC photos need converting to JPEG first.
 - **Search engines and AI.** The Photos tab is built by JavaScript, so three more things carry the photos: a plain `<noscript>` list in `things.html` (written by `make_photos_seo.py`), `ImageGallery` data on Things and the `image` list on the home page's Person data (both written by `add_seo.py`), and the full size photos listed in `sitemap.xml` (written by `make_sitemap.py`). Each photo's `alt` text is its caption plus its story. `check_site.py` fails if a photo file is missing or unused or if these are out of date.
 - Music is a list in `things/music.js`. Each song has `t` (title), `a` (artist), `url` (Apple Music link) and `img` (a file in `things/img/`). Use the Apple Music artwork and link.
 
@@ -155,20 +155,31 @@ Three GitHub Actions run for you:
 - **Check outside links** (`links.yml`) runs `check_links.py` every Sunday night and on demand, and goes red if a link has died.
 
 Open the Actions tab on GitHub to see them or to run one by hand. GitHub emails you when one fails.
- After changing pages, run the generators in the table, or `/refresh` in Claude Code, so the check passes.
 
-## Working with Claude Code
+## Shared maintenance commands
 
-`CLAUDE.md` tells Claude Code how this site works and what Tejas expects. `.claude/commands/` holds shortcuts:
+Run `python3 manage.py --help` from the repository root. Python 3.12 matches CI. Preview, refresh and validation use the standard library. Install Pillow for image work with `python3 -m pip install Pillow` in a virtual environment.
 
-- `/add-project` adds a project
-- `/add-thing` adds a Things tile
-- `/add-photo` adds a photo to the Photos tab
-- `/refresh` rebuilds everything generated from the pages (tags, sitemap, Markdown copies) and runs the checks
-- `/check-site` runs the checks and fixes what it can
-- `/release` checks, commits and pushes (it asks you first)
+| Task | Command |
+| --- | --- |
+| Preview locally | `python3 manage.py preview` |
+| Add content | `python3 manage.py add-project --help`, `add-photo --help` or `add-thing --help` |
+| Update post navigation | `python3 manage.py relink` |
+| Rebuild after editing pages | `python3 manage.py refresh` |
+| Rebuild after changing app.js or style.css, including new photos and tiles | `python3 manage.py refresh --bump` |
+| Validate without regenerating | `python3 manage.py check` |
+| Check external links or production | `python3 manage.py links` or `python3 manage.py smoke` |
 
-`.claude/settings.json` lets Claude run the scripts in `tools/` and the checks automatically, runs the check after every file edit, and blocks forced pushes.
+Content commands take the same arguments as their individual scripts. Run refresh afterwards. It runs analytics, search tags, the plain photo list, sitemap and Markdown generators in order, then validates the site. Use `--bump` once per set of asset changes. A failure stops the sequence. Fix the cause and rerun. Review the diff before committing.
+
+Each script in `tools/` works independently. Register a new standalone task in `TOOLS` in `manage.py`. Add a generator to `GENERATORS` in dependency order and cover its output in `tools/check_site.py`.
+
+## Release
+
+1. Run the relevant refresh command and check the site. Review the home page, Projects, one post and any changed pages on desktop and at 375px. Check both themes for visual changes.
+2. Review `git status --short`, `git diff --stat` and `git config user.email`. Stage only the requested files. Check `git diff --cached`.
+3. Only when Tejas has asked for publication, commit and push to main. No maintenance command publishes changes.
+4. Run `gh run list --limit 3` or open GitHub Actions. Check the site and smoke test runs for the pushed commit. Verify the live pages.
 
 ## For AI assistants
 
