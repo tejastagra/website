@@ -8,6 +8,7 @@ Throughout high school, university and work I have built projects across design 
 
 AI Slop. I was just getting started with vibe coding. These are low effort apps that each took under an hour to build, before agentic coding was a thing.
 
+- **[Flowers](https://methodicalarchivist.com)** (Personal, 2026): Came across some generative art on Instagram Reels and wanted to make something artistic myself. I used a technique called 3D pointillism to create interactive flowers out of thousands of tiny dots.
 - **Multiplayer Connect 4 Game** (Uni, 2026): My final project as part of my degree, where I used agentic coding to build a full stack web app with persistence, real-time features, a database and more.
 - **Agentic Coding Harness** (Uni, 2026): Over 12 weeks of my Agentic Coding Studio course at university, I built my own agentic coding harness for creating general purpose artifacts.
 - **AI Search and Planning Algorithms** (Uni, 2026): Built AI algorithms from scratch in Python: search and game-playing agents, a constraint solver and a planner that turns planning problems into logic.
